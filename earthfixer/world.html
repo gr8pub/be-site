@@ -10,7 +10,7 @@
 <meta name="description" content="A daily puzzle about your own country, from World Bank figures, with a link to its news.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,12 +20,13 @@
 <a class="big" href="#game"><picture><source srcset="quiz-still.png" media="(prefers-reduced-motion: reduce)"><img src="quiz.gif" alt="" width="56" height="56"></picture><span>Play the quiz and pass it on</span></a>
 <a class="big" href="index.html"><picture><source srcset="join-still.png" media="(prefers-reduced-motion: reduce)"><img src="join.gif" alt="" width="56" height="56"></picture><span>Join us or volunteer</span></a>
 <p><label for="country">Country</label><br><select id="country"></select></p>
-<p class="mute">Guessed from your device's time zone, so a VPN won't change it. Pick any country in the menu.</p>
+<p class="mute">Guessed from your device's time zone, so a VPN won't change it. Pick any country in the menu. A new country can take up to a minute to load, because the figures come from an outside service.</p>
 <section id="game">
 <p id="incoming" hidden><strong>Someone sent you their half.</strong> Have your own go first. Then you'll see how they did.</p>
 <p class="mute" id="note" hidden></p>
 <h2 id="q">Loading the figures.</h2>
 <div id="opts" role="group" aria-label="Your answer"></div>
+<p id="again" aria-live="polite"></p>
 <div id="result" aria-live="polite" hidden>
 <p id="verdict"></p>
 <p id="proof"></p>
@@ -73,10 +74,10 @@
 <p><a href="play.html">This week's checked story</a></p>
 </footer>
 </main>
-<script src="zones.js?v=7"></script>
-<script src="party.js?v=7"></script>
-<script src="chain.js?v=7"></script>
-<script src="world.js?v=7"></script>
-<script src="report.js?v=7"></script>
+<script src="zones.js?v=9"></script>
+<script src="party.js?v=9"></script>
+<script src="chain.js?v=9"></script>
+<script src="world.js?v=9"></script>
+<script src="report.js?v=9"></script>
 </body>
 </html>
