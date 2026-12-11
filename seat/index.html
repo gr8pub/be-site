@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved You a Seat</title>
+<meta name="claude:search" content="Saved You a Seat is a small daily party game: a tap-to-clear puzzle, three this-or-that guesses about someone you know, and one story question to talk about. A friend code lets a second person play back.">
+<style>
+:root{--bg:#10251f;--card:#f6efe0;--ink:#1d211c;--accent:#b8402a;--gold:#e9b949;--soft:#5d6459}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:430px;margin:0 auto;padding:16px}
+header{color:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
+#main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
+h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
+button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+.go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
+.go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
+.choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
+.or{display:block;text-align:center;color:var(--soft);padding:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:2px solid transparent;background:#fff;font-size:26px;padding:0;min-width:0}
+.tile.want{border-color:var(--gold);background:#fff3cf}
+.status{font-weight:600;text-align:center} .quiet{color:var(--soft);font-size:15px}
+.card{font:600 21px/1.4 Georgia,serif;background:#fff;border-left:5px solid var(--gold);padding:16px;border-radius:8px}
+.big{font-size:44px;text-align:center;margin:0;color:var(--accent)}
+details{margin-top:14px} summary{cursor:pointer;color:var(--accent)}
+.reveal{list-style:none;padding:0} .reveal li{border-top:1px solid #d8cfba;padding:10px 0} .talk{color:var(--accent)}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #9b957f;margin:4px 0}
+textarea{font-size:14px;resize:none;word-break:break-all}
+footer{color:#c9d3cc;font-size:13px;margin-top:12px}
+.how{padding-left:20px;font-size:15px;margin:0 0 12px}
+.bar{height:10px;background:#e2d9c2;border-radius:6px;overflow:hidden;margin-bottom:10px} .fill{height:100%;width:0;background:var(--gold);transition:width .4s}
+.boardwrap{position:relative}
+.feedback{text-align:center;color:var(--accent);font-weight:600;min-height:1.5em;margin:0}
+.float{position:absolute;transform:translateX(-50%);font:700 30px Georgia,serif;color:var(--accent);text-shadow:0 0 6px #fff,0 0 6px #fff;pointer-events:none;animation:rise .9s ease-out forwards}
+.tile.pop{animation:pop .26s ease-in forwards} .tile.drop{animation:drop .3s ease-out} .tile.shake{animation:shake .3s}
+.bump{animation:bump .35s} .star{display:inline-block} .star.won{animation:bump .5s both}
+.behind{margin:10px 0;font-size:15px} .behind ul{padding-left:20px} a{color:var(--accent)}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+@keyframes drop{from{transform:translateY(-14px);opacity:.2}}
+@keyframes rise{to{top:-40px;opacity:0}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes bump{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px} .dots span{width:9px;height:9px;border-radius:50%;background:#d8cfba} .dots .done{background:var(--gold)} .dots .now{background:var(--accent);transform:scale(1.4)}
+.slide{animation:slide .28s ease-out} .turn{animation:slide .4s ease-out both} .choice.small{padding:11px;margin-top:8px}
+.meters{list-style:none;padding:0} .meters .fill{display:block;transition:width .6s} .meters .bar{margin:4px 0 10px}
+.pill{padding:9px 18px;margin-right:8px;border:2px solid var(--accent);background:#fff;color:var(--accent)} .pill[aria-pressed=true]{background:var(--accent);color:#fff}
+.legal{font-size:13px;color:var(--soft);border-top:1px solid #d8cfba;padding-top:10px;margin-top:16px} .seats{columns:2}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.crack{animation:crack .45s ease-out} .pill{margin-bottom:6px;margin-right:6px;padding:9px 13px}
+@keyframes crack{0%{transform:scale(.6) rotate(-4deg);opacity:0}70%{transform:scale(1.05) rotate(1deg)}}
+.why{border-top:1px solid #d8cfba;margin-top:14px} .why h3{font:600 18px Georgia,serif;margin:12px 0 4px} .why p{margin:4px 0}
+.scene{margin:-6px -6px 14px} .scene svg{display:block;width:100%;height:auto}
+.flake{animation:fall 7s linear infinite} .bulb{animation:twinkle 2.6s ease-in-out infinite} .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite alternate}
+.glow{animation:twinkle 1.8s ease-in-out infinite} .steam{animation:steam 3s ease-in-out infinite} .steam.two{animation-delay:-1s} .steam.three{animation-delay:-2s}
+.saved{animation:twinkle 3s ease-in-out infinite} .spark{transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite}
+.courses li{animation:slide .45s ease-out both} .courses li:nth-child(2){animation-delay:.15s} .courses li:nth-child(3){animation-delay:.3s}
+@keyframes fall{to{transform:translateY(212px)}}
+@keyframes twinkle{50%{opacity:.45}}
+@keyframes flicker{from{transform:scale(.9,1.08) rotate(-3deg)}to{transform:scale(1.08,.94) rotate(3deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes spark{50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Saved You a Seat</h1><span id="date"></span></header>
+<main id="main"><noscript>This game needs JavaScript.</noscript></main>
+<footer>Alpha test: tell whoever sent you this what broke or bored you. No account, no adverts, no tracking, nothing stored. A friend link carries your first name (if you add it) and your picks, so send it only to people you choose. A table code carries your name and five scores.</footer>
+</div>
+<script>
+// All wording is original to this project.
+// Course 2: guess, then ask. Three tiers, light to deeper. Each line: choice|choice|the question to ask them afterwards.
+const TIERS = [`A slow breakfast|An early start|What does your ideal first hour look like?
+Cooking the meal|Washing up after|Which kitchen job would you happily never do again?
+Old favourite film|Something new|Which film could you watch every year, and why that one?
+Phone call|Voice note|Who do you most like hearing from, and what do you talk about?
+A planned day out|Wandering with no plan|What was the best day out you never planned?
+Music while you cook|Quiet while you cook|What song makes you stop what you're doing?
+Window seat by yourself|Middle of the chatter|Where do you like to sit at a gathering, and why there?
+Home-made present|Chosen from a shop|What present have you kept the longest?
+Long walk after lunch|Nap after lunch|What's your perfect hour after a big meal?
+Board game|Cards|Which game did you play most growing up?
+Try the strange dish|Stick with what you know|What food did you learn to love late?
+Tidy the table now|Sit and talk first|What small habit do you wish people noticed?
+Photos on the wall|Photos in a box|Which photo of yourself do you like best?
+Host|Guest|Who makes you feel most welcome, and how do they do it?
+Arrive early|Arrive when it's lively|What makes the first ten minutes of a visit easy for you?
+Reading something|Watching something|What did you read or watch lately that stayed with you?
+Sweet treat|Cheese and crackers|What taste takes you straight back somewhere?
+Seaside|Woods|Which place do you picture when you want to feel calm?
+Market stall|Department store|What's the best thing you ever found by chance?
+Dancing|Watching the dancing|When did you last enjoy looking silly?
+Garden|Kitchen|Where in a home do you feel most yourself?
+Train journey|Car journey|Which journey do you still tell people about?
+Paper list|Keep it in your head|What do you never forget, however busy you are?
+Morning person|Evening person|When in the day are you at your best?
+Big celebration|Quiet one|How did your family mark a good day when you were small?
+Letter|Surprise visit|What's the nicest surprise anyone has sprung on you?
+Fix it yourself|Ask someone who knows|What can you do that others come to you for?
+Fireworks|Stars|What's something you saw once and still think about?
+Soup|Roast|Who made the best version of your comfort food?
+Take the photo|Be in the photo|Which moment do you wish somebody had photographed?`,
+`Praise in private|Praise in front of others|What compliment has stayed with you?
+Advice|Just listening|When you're stuck, what actually helps?
+Help with a job|Company while you do it|What job would feel lighter with someone beside you?
+Be asked first|Be surprised|When has someone read you exactly right?
+An afternoon of their time|A well-chosen present|What did someone give you that cost nothing?
+Check in often|Be there when it counts|Who turned up for you when it mattered?
+Teach something|Learn something|What would you love to be taught, and by whom?
+Keep a tradition|Start a new one|Which tradition would you be sad to lose?
+Talk over a task|Talk face to face|Where do your best conversations happen?
+Plan the future|Swap old stories|Which story do you like telling most, and what's in it for you?
+One close friend|A wide circle|How did you meet a friend you'd never have predicted?
+Say it straight|Say it gently|What's some honest advice you were glad to get?
+Do it together|Share it out|When were you part of a team you loved?
+Invite them round|Go to theirs|What makes a home feel easy to visit?
+Remember dates|Remember details|What small thing has someone remembered about you?
+Cheer them on|Roll up your sleeves|What are you working towards that I could cheer on?
+Laugh about it|Talk it through|What can you laugh about now that you couldn't then?
+Quiet company|Lively company|When do you most want people around?
+A job well done|A good time had|What are you quietly proud of this year?
+Make the call|Wait for theirs|Who would you like to be in touch with again?
+Cook for someone|Be cooked for|Who has fed you when you needed it?
+Say thanks aloud|Show it by doing|Who do you owe a thank you, and what for?
+Try something brave|Get really good at something|What would you try if nobody was marking it?
+Be useful|Be fun|What do you like people to count on you for?
+Ask for directions|Find your own way|When did getting lost turn out well?
+Share the news at once|Sit with it first|Who do you tell first when something good happens?
+Save for later|Enjoy it now|What are you glad you didn't put off?
+Mentor a beginner|Join as a beginner|When were you last new at something?
+Go back somewhere loved|Go somewhere new|Where would you take me if we had one day?
+Mend it|Replace it|What do you own that has a history?`,
+`Be understood|Be admired|What do people often miss about you?
+Time to yourself|Time with your people|What fills you back up after a hard week?
+Talk when upset|Be left a while|How can I tell you need company?
+Look back|Look ahead|What are you hoping for next year?
+Be known for kindness|Be known for courage|When did someone's kindness change your day?
+Offer help|Ask for help|What would you like help with, if asking were easy?
+Stay near your roots|Strike out|What did your upbringing give you that you still use?
+Peace and quiet|A good argument made up after|What have you changed your mind about?
+Know where you stand|Be given the benefit of the doubt|When have you felt properly trusted?
+Make something that lasts|Make someone's day|What would you like to leave behind you?
+Be needed|Be chosen|When did you last feel you belonged?
+Certainty|Surprise|What turned out better than you feared?
+Forgive and move on|Talk it out first|What does a good apology sound like to you?
+Hold on to old friends|Make room for new ones|Which friendship would you like to give more time?
+Be listened to|Be made to laugh|When did you last feel really heard?
+Give advice to your younger self|Take some from them|What would your younger self be pleased about?
+Lead|Back someone good|Who would you follow anywhere, and why?
+A calm life|A full life|What does a good ordinary day look like now?
+Speak up|Pick your moment|When are you glad you spoke up?
+Be thanked|Be asked back|What makes you feel your effort counted?
+Teach the young|Learn from them|What has someone younger shown you?
+Keep memories|Make more|Which day would you live again to notice more?
+Share a worry|Share a hope|What's a hope you don't say much?
+Be strong for others|Let others be strong for you|Who steadies you?
+A promise kept|A rule bent for kindness|What value would you not trade?
+Say what you want|Hope they guess|What would you like to be asked more often?
+Finish what's started|Begin the thing dreamed of|What do you still want to have a go at?
+Home as a place|Home as people|What does home mean to you?
+Close the year quietly|See it out with a crowd|What from this year do you want to keep?
+Be remembered for stories|Be remembered for deeds|What story about you should survive?`].map(s => s.split('\n').map(l => l.split('|')));
+// Three depths. A day serves one of each, lightest first. Any card may be passed.
+const STORIES = [
+`What smell takes you straight back somewhere?
+What did you eat as a child that nobody makes now?
+Which song do you pretend not to like?
+What is the oddest thing you are quietly good at?
+Which room from your past could you still walk around with your eyes shut?
+What was the first thing you bought with your own money?
+What word or phrase only makes sense in your family or friend group?
+What is your most useless piece of knowledge?
+Which small thing made this week better?
+What game did you invent as a child?
+What is the worst meal you have cooked with total confidence?
+Where would you take a visitor that no guidebook lists?
+What did you believe far longer than you should have?
+Which everyday object would you hate to lose?
+What was your first job and what did it teach you?
+What would your shop sell if you had to open one tomorrow?
+Which season is secretly yours, and why?
+What is a rule from your childhood home that others find strange?
+What is the best thing you ever found?
+Which film or book do you quote without noticing?
+What is your signature move at a party?
+What did you want to be at eight years old?
+What is the longest journey you remember as a child?
+Which pet, yours or not, do you still think about?
+What do you always end up doing at family gatherings?
+What is a tiny luxury you would defend?
+What weather did your best day have?
+Which nickname have you had, and who started it?
+What can you make from almost nothing in the fridge?
+What is the most fun you have had for free?`,
+`Who taught you something you still use every week?
+What did you change your mind about this year?
+Which stranger did you a kindness you still remember?
+What are you better at than you were a year ago?
+What tradition would you rescue if you could?
+When did you last feel properly proud of someone here or at home?
+What advice did you ignore and later wish you had not?
+What is something you tried once and want to try again?
+Who would you like to hear from, and what stops the call?
+What do people often get wrong about your work or your days?
+Which hard thing turned out to be useful?
+What would you do with one completely free month?
+What did your grandparents, or someone their age, do that amazes you?
+Which friend did you meet by pure accident?
+What have you stopped worrying about?
+What do you wish you had asked someone earlier?
+When did a plan failing lead to something good?
+What makes you lose track of time?
+Which problem near where you live would you fix first?
+What is a compliment you have never forgotten?
+What did you learn from being the new person?
+What would you like to be known for among your neighbours?
+Which habit of someone you love have you picked up?
+What took courage that looked small from outside?
+What would you teach a room of people for one hour?
+Which place made you feel at home unexpectedly?
+What do you want more of next year?
+Who made you laugh most this year?
+What is one thing you want to finish?
+When did someone trust you before you felt ready?`,
+`Who would you thank tonight if you could, and for what?
+What do you hope the youngest person you know never has to learn the hard way?
+When have you felt you truly belonged?
+What would you like the people here to ask you about more often?
+What are you carrying that would be lighter if shared? Say only what you want to.
+Which moment would you live again just to pay closer attention?
+What does a good day look like for you now, compared with ten years ago?
+What have you forgiven that surprised you?
+What do you admire in the person to your left, or the person who sent you this?
+What is a hope you rarely say out loud?
+Who believed in you, and how did they show it?
+What would you want said about your kindness?
+What have you been putting off that matters to you?
+When did you last feel really listened to?
+What did a difficult year give you?
+What would you protect for the people who come after you?
+Which friendship do you want to repair or restart?
+What are you grateful your younger self did?
+What does home mean to you?
+Where do you find calm when things are loud?
+What would you do if you knew people would help?
+Which value did you inherit, and which did you choose?
+What question are you living with right now?
+Who is alone this season that this group could include?
+What small act would make someone's week, and could you do it?
+What has someone here done for you that they may not know mattered?
+What do you want to remember about today?
+When did you surprise yourself with how strong you were?
+What would you like to be asked in a year from now?
+What good thing started because of one conversation?`
+].map(s => s.split('\n'));
+
+const TWISTS = ['', 'Answer in twenty words or fewer.', 'Someone else guesses your answer first.',
+  'Answer as your ten-year-old self would, then as you.', 'Whoever listens may ask exactly one follow-up.',
+  'Add one detail you have never mentioned.', 'Finish by passing the question to a person of your choice.'];
+const TILES = ['🍊','🌰','⭐','🔔','🍪','🍒'];
+const MODES = [
+  {id:'plain', name:'Plain table', rule:'Tap two or more matching neighbours.'},
+  {id:'diag', name:'Corners count', rule:'Today diagonal neighbours match too.'},
+  {id:'wrap', name:'Round table', rule:'Today the left and right edges touch.'},
+  {id:'star', name:'Candle night', rule:'A candle joins any group beside it.'},
+  {id:'rise', name:'Rising bread', rule:'Today tiles float upwards.'},
+];
+
+// Original drawing for this game: lights, snow, candle, steam and one chair kept free. Static markup only, no user text.
+function scene(){
+  const bulbs = [[14,18],[48,29],[84,35],[120,31],[154,19],[188,30],[222,36],[258,31],[292,20],[326,27]];
+  const colours = ['#ffd45e','#ff6b52','#7ee0a1','#8fc7ff'];
+  const snow = [[28,0],[62,2.6],[97,1.1],[133,3.8],[171,.4],[206,2],[241,4.4],[277,1.6],[309,3.1],[46,5],[190,5.6],[262,.9]];
+  const chair = (x, saved) => `<g transform="translate(${x} 78)"${saved ? ' class="saved"' : ''}>
+    <path d="M4 52V6q0-6 6-6h24q6 0 6 6v46" fill="none" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 8v40M22 8v40M32 8v40" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="2.5"/></g>`;
+  const box = document.createElement('div'); box.className = 'scene';
+  box.innerHTML = `<svg viewBox="0 0 340 200" role="img" aria-label="A festive table with twinkling lights, a candle, a steaming pot and one chair saved for you">
+  <rect width="340" height="200" rx="14" fill="#17352c"/>
+  ${snow.map(([x, d], i) => `<circle class="flake" cx="${x}" cy="-6" r="${i % 3 ? 1.8 : 2.8}" fill="#fff" style="animation-delay:-${d}s"/>`).join('')}
+  <path d="M0 12 Q42 40 84 32 T154 16 Q200 44 258 28 T340 24" fill="none" stroke="#0b1d17" stroke-width="2"/>
+  ${bulbs.map(([x, y], i) => `<g class="bulb" style="animation-delay:-${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 4}" r="9" fill="${colours[i % 4]}" opacity=".25"/><ellipse cx="${x}" cy="${y + 4}" rx="3.6" ry="5" fill="${colours[i % 4]}"/></g>`).join('')}
+  ${chair(42)}${chair(148, true)}${chair(254)}
+  <path class="spark" d="M170 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9a8"/>
+  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-24 0z" fill="#b8402a"/>
+  <g transform="translate(92 96)"><rect x="-5" y="12" width="10" height="28" rx="2" fill="#fff7e6"/><circle class="glow" cy="2" r="17" fill="#ffd45e" opacity=".25"/><path class="flame" d="M0-10C7 0 7 8 0 11-7 8-7 0 0-10z" fill="#ffb52e"/><ellipse cy="41" rx="13" ry="4" fill="#d9a441"/></g>
+  <g transform="translate(222 108)"><path d="M0 8h52v18q0 10-10 10H10Q0 36 0 26z" fill="#2f6f8f"/><rect x="-4" y="5" width="60" height="6" rx="3" fill="#3d87aa"/><circle cx="26" cy="3" r="4" fill="#d9a441"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M14-4q-7-8 0-15t0-14"/><path class="steam two" d="M28-6q7-8 0-15t0-14"/><path class="steam three" d="M42-4q-7-8 0-15t0-14"/></g></g>
+  <circle cx="145" cy="138" r="9" fill="#ff9a2e"/><circle cx="160" cy="140" r="8" fill="#ffab3d"/><path d="M145 129q4-6 9-4-2 5-9 4" fill="#4f9a55"/>
+  <path d="M184 128h18l-3 15h-12z" fill="#6fae7b"/><path d="M202 131q9 2 0 8" fill="none" stroke="#6fae7b" stroke-width="3"/>
+  </svg>`;
+  return box;
+}
+
+// Pure game logic: no DOM, so the same code is played by the test bots.
+const W = 6, H = 6, MOVES = 10, EPOCH = Date.UTC(2026, 11, 1);
+
+function hash(s){ let h = 2166136261; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dayNumber(iso){ const [y,m,d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m-1, d) - EPOCH) / 864e5); }
+const mod = (n, m) => ((n % m) + m) % m;
+
+// Walk a fixed shuffle of a list, k items a day, so nothing repeats until the list is used up.
+function dealt(list, day, k, salt){
+  const cycle = Math.floor(list.length / k), r = rng(hash(salt));
+  const order = list.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const at = mod(day, cycle) * k;
+  return order.slice(at, at + k).map(i => list[i]);
+}
+
+function newTile(g){ if (g.mode === 'star' && g.next() < 0.07) return -1; return Math.floor(g.next() * g.kinds); }
+function neighbours(g, i){
+  const x = i % W, y = Math.floor(i / W), out = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+    if (!dx && !dy) continue;
+    if (dx && dy && g.mode !== 'diag') continue;
+    let nx = x + dx; const ny = y + dy;
+    if (g.mode === 'wrap') nx = mod(nx, W);
+    if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
+  }
+  return out;
+}
+function groupAt(g, i){
+  const kind = g.board[i];
+  if (kind < 0) return [];                     // candles are not tapped on their own
+  const seen = new Set([i]), stack = [i];
+  while (stack.length){ const c = stack.pop();
+    for (const n of neighbours(g, c)) if (!seen.has(n) && g.board[n] === kind){ seen.add(n); stack.push(n); } }
+  if (g.mode === 'star') for (const c of [...seen]) for (const n of neighbours(g, c)) if (g.board[n] < 0) seen.add(n);
+  return [...seen];
+}
+function moves(g){ const done = new Set(), out = [];
+  for (let i = 0; i < W*H; i++){ if (done.has(i) || g.board[i] < 0) continue;
+    const grp = groupAt(g, i); grp.forEach(c => done.add(c)); if (grp.length >= 2) out.push({at:i, cells:grp}); }
+  return out; }
+// Points: wanted tiles cleared, plus a bonus for big groups (5+), so planning pays.
+function worth(g, cells){ const hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+  return hits + (hits ? Math.max(0, cells.length - 4) : 0); }
+function play(g, cells){
+  g.score += worth(g, cells); g.left--;
+  const gone = new Set(cells);
+  for (let x = 0; x < W; x++){
+    const col = [];
+    for (let y = 0; y < H; y++) if (!gone.has(y*W + x)) col.push(g.board[y*W + x]);
+    while (col.length < H) g.mode === 'rise' ? col.push(newTile(g)) : col.unshift(newTile(g));
+    for (let y = 0; y < H; y++) g.board[y*W + x] = col[y];
+  }
+  let guard = 0;
+  while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+}
+function start(seed, mode, kinds, want){
+  const g = {mode, kinds, want, score:0, left:MOVES, next:rng(seed), board:[]};
+  g.board = Array.from({length:W*H}, () => newTile(g));
+  let guard = 0; while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+  return g;
+}
+function randomRun(g, r){ while (g.left > 0){ const m = moves(g); if (!m.length) break; play(g, m[Math.floor(r() * m.length)].cells); } return g.score; }
+// Takes the best immediate points, preferring the larger group on a tie.
+function lookahead(g){ while (g.left > 0){ const m = moves(g); if (!m.length) break;
+  m.sort((a, b) => (worth(g, b.cells) - worth(g, a.cells)) || (b.cells.length - a.cells.length)); play(g, m[0].cells); } return g.score; }
+// The day calibrates itself: play it 200 times at random, set the target above the typical result,
+// and never above what the simple lookahead player actually reaches, so every board is winnable.
+function puzzle(iso){
+  const day = dayNumber(iso), r = rng(hash('mode' + iso));
+  const mode = MODES[mod(day, MODES.length)], kinds = mode.id === 'diag' ? 6 : 5;
+  const a = Math.floor(r() * kinds), b = (a + 1 + Math.floor(r() * (kinds - 1))) % kinds;
+  const seed = hash('board' + iso), want = [a, b];
+  const scores = [], bot = rng(seed ^ 0x9e3779b9);
+  for (let i = 0; i < 200; i++) scores.push(randomRun(start(seed, mode.id, kinds, want), bot));
+  scores.sort((p, q) => p - q);
+  const target = Math.min(scores[Math.floor(scores.length * 0.65)] + 1, lookahead(start(seed, mode.id, kinds, want)));
+  return {iso, day, mode, kinds, want, seed, target};
+}
+const fresh = p => start(p.seed, p.mode.id, p.kinds, p.want);
+function today(iso, n = 0){
+  const day = dayNumber(iso);
+  return { n, pairs: TIERS.map((deck, i) => dealt(deck, day + n, 1, 'tier' + i)[0]),
+    stories: STORIES.map((deck, i) => dealt(deck, day, 1, 'story' + i)[0]),
+    twist: TWISTS[mod(day, TWISTS.length)] };
+}
+// A friend link carries only the date, a first name, six bits and which set of questions was used. It lives after the # so it is never sent to a server.
+function packLink(iso, name, mine, guess, n = 0){ return '#t=' + [iso, encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E'), mine.join(''), guess.join(''), n].join('~'); }
+function readLink(h){
+  const m = /^#t=(\d{4}-\d{2}-\d{2})~([^~]{0,200})~([01]{3})~([01]{3})(?:~(\d{1,2}))?$/.exec(h || ''); if (!m) return null;
+  let name; try { name = decodeURIComponent(m[2]).slice(0, 20); } catch { return null; }
+  return {iso:m[1], name, mine:[...m[3]].map(Number), guess:[...m[4]].map(Number), n:Number(m[5] || 0)};
+}
+
+// Optional table-mix round. Ten statements from the public-domain IPIP pool, two per trait, as worded in the Mini-IPIP.
+// A ten-statement taster is not a validated test, and the seating rules below are house rules, not research findings.
+const TRAITS = [
+  {key:'Chatty', low:'listener', high:'talker'},
+  {key:'Warm', low:'direct', high:'tender'},
+  {key:'Orderly', low:'easy-going', high:'organised'},
+  {key:'Calm', low:'feels it strongly', high:'unruffled'},
+  {key:'Curious', low:'practical', high:'dreamer'},
+];
+// [statement, trait, reversed]
+const ITEMS = [
+  ['I am the life of the party',0,false], ["I sympathise with others' feelings",1,false], ['I get chores done right away',2,false],
+  ['I get upset easily',3,true], ['I have a vivid imagination',4,false], ["I don't talk a lot",0,true],
+  ['I am not really interested in others',1,true], ['I make a mess of things',2,true], ['I am relaxed most of the time',3,false],
+  ['I am not interested in abstract ideas',4,true]];
+function score(answers){ const s = [0,0,0,0,0]; ITEMS.forEach(([, t, rev], i) => s[t] += rev ? 6 - answers[i] : answers[i]); return s; }
+function packSeat(name, s){ return '#m=' + encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E') + '~' + s.join('.'); }
+function readSeats(text){
+  const out = [], re = /#m=([^~\s]{0,200})~((?:10|[2-9])(?:\.(?:10|[2-9])){4})(?![\d.])/g; let m;
+  while ((m = re.exec(text || ''))) { try { out.push({name:decodeURIComponent(m[1]).slice(0, 20) || 'Guest', s:m[2].split('.').map(Number)}); } catch {} }
+  return out;
+}
+// Alternate the chattiest with the quietest round the table.
+function seating(people){
+  const q = people.slice().sort((a, b) => b.s[0] - a.s[0]), order = [];
+  while (q.length){ order.push(q.shift()); if (q.length) order.push(q.pop()); }
+  return order;
+}
+// Eight or more: two tables with talkers shared out evenly. Nobody is left out.
+function tables(people){
+  if (people.length < 8) return [seating(people)];
+  const sorted = people.slice().sort((a, b) => b.s[0] - a.s[0]), two = [[], []];
+  sorted.forEach((p, i) => two[[0,1,1,0][i % 4]].push(p));
+  return two.map(seating);
+}
+const mean = (people, t) => people.reduce((a, p) => a + p.s[t], 0) / people.length;
+function tableTips(people){
+  const talkers = people.filter(p => p.s[0] >= 7).length, tips = [];
+  if (!talkers) tips.push('No natural floor-holders here. Bring a game or the story cards.');
+  else if (talkers * 2 > people.length) tips.push('Lots of talkers. Pass a spoon: whoever holds it has the floor.');
+  else tips.push('A fair spread of talkers and listeners. Let a listener pick the first story.');
+  if (mean(people, 1) < 6) tips.push('A direct crowd. Agree one topic that is off the table.');
+  if (mean(people, 3) < 6) tips.push('Feelings may run high. Plan a walk between courses.');
+  if (mean(people, 2) >= 7) tips.push('Plenty of organisers. Give each one a single job.');
+  return tips;
+}
+
+const LEGAL = "Just for fun. This is not a psychological assessment and cannot predict how anyone will behave. We do not warrant anyone's behaviour or decorum and, as far as the law allows, accept no liability for how a meal goes.";
+const legal = () => el('p', {class:'legal'}, LEGAL);
+const deeper = () => el('p', {class:'quiet'}, el('a', {href:'https://ipip.ori.org', target:'_blank', rel:'noopener'}, 'Dig deeper: the public-domain item pool behind these questions'));
+function dots(i, n){ return el('div', {class:'dots', 'aria-hidden':'true'}, ...Array.from({length:n}, (_, k) => el('span', {class:k < i ? 'done' : k === i ? 'now' : ''}))); }
+
+function mixIntro(){
+  show(heading("Who's at your table?"),
+    el('p', {}, 'Ten quick taps (the "Big Five" traits). Then ask your guests to do the same and send you their codes, so you can seat a table that is lively and civil.'),
+    el('p', {class:'quiet'}, 'Adults only. Optional. Answers stay on your phone; your code carries only your name and five scores.'),
+    button('Start', () => mixAsk(0, [])), button('I have codes from guests', mixTable, 'plain'), button('Too fiddly? Use the seat-swap bell', bell, 'plain'), legal());
+}
+function mixAsk(i, answers){
+  const pick = v => { answers[i] = v; if (i < ITEMS.length - 1) return mixAsk(i + 1, answers); state.seat = score(answers); mixResult(); };
+  show(dots(i, ITEMS.length), heading(ITEMS[i][0]),
+    el('div', {class:'slide'}, ...[['Very like me',5],['A bit like me',4],['In between',3],['Not much',2],['Not me at all',1]].map(([t, v]) => button(t, () => pick(v), 'choice small'))));
+}
+function meters(s){
+  return el('ul', {class:'meters'}, ...TRAITS.map((t, i) => { const f = el('span', {class:'fill'}); setTimeout(() => f.style.width = (s[i] - 2) / 8 * 100 + '%', 60 + i * 120);
+    return el('li', {}, el('strong', {}, t.key), ' ', el('span', {class:'quiet'}, s[i] >= 7 ? t.high : s[i] <= 5 ? t.low : 'in between'), el('div', {class:'bar'}, f)); }));
+}
+function mixResult(){
+  const input = el('input', {id:'seatname', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':'your guest code'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    out.value = `My seat at the table (Saved You a Seat). Do yours and send it back:\n${hosted ? location.href.split('#')[0].split('?')[0] : ''}\n${packSeat(state.name, state.seat)}`; return out.value; };
+  input.addEventListener('input', make);
+  show(heading('Your seat'), meters(state.seat), deeper(),
+    el('p', {}, 'Send this to the people coming. The more codes you collect, the better the mix.'),
+    el('label', {for:'seatname'}, 'Your first name'), input, out, copyButton(make, out, note), note,
+    button('Build my table', mixTable, 'plain'), legal());
+  make();
+}
+function copyButton(make, box, note){
+  return button('Send or copy', async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = 'Copied.'; }
+    catch (e) { box.select(); note.textContent = 'Select the message above and copy it.'; } });
+}
+function mixTable(){
+  const box = el('textarea', {id:'codes', rows:'5'}), result = el('div', {'aria-live':'polite'});
+  if (state.codes) box.value = state.codes;
+  const build = () => { state.codes = box.value;
+    const guests = readSeats(box.value), people = (state.seat ? [{name:state.name || 'You', s:state.seat}] : []).concat(guests);
+    if (people.length < 2) return result.replaceChildren(el('p', {}, 'Add at least one guest code (two people in all).'));
+    const sets = tables(people);
+    result.replaceChildren(
+      ...sets.map((order, n) => el('div', {}, el('h3', {}, sets.length > 1 ? `Table ${n+1}, seat in this order` : 'Seat in this order'), el('ol', {class:'seats'}, ...order.map(p => el('li', {}, p.name))))),
+      el('ul', {}, ...tableTips(people).map(t => el('li', {}, t))),
+      people.length < 6 ? el('p', {class:'quiet'}, 'Send your code to a few more people for a better mix.') : null,
+      button('After the meal: report back', () => mixReport(people.length), 'plain'));
+  };
+  show(heading('Build your table'), el('label', {for:'codes'}, 'Paste guest messages here, one after another. Only add people who sent you their code.'), box,
+    button('Seat them', build), result, legal());
+}
+function mixReport(count){
+  const got = {};
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':'table report'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = `Table report (Saved You a Seat): ${count} people. Lively: ${got.lively || '?'}. Civil: ${got.civil || '?'}. Did the seating help? ${got.helped || '?'}.`;
+  const row = (key, label) => { const btns = ['Yes','Partly','No'].map(v => el('button', {type:'button', class:'pill', 'aria-pressed':'false', onclick:e => { got[key] = v; btns.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, v));
+    return el('div', {}, el('p', {}, label), ...btns); };
+  show(heading('How did it go?'), row('lively', 'Was it lively?'), row('civil', 'Did it stay civil?'), row('helped', 'Did the seating help?'),
+    el('p', {}, 'Send this to whoever shared the game with you. No names are in it.'), out, copyButton(make, out, note), note, button('Back to the start', home, 'plain'), legal());
+  make();
+}
+
+// Written for this game. "Spice" means cheekier teasing about holiday habits, never about who someone is, and nothing sexual.
+const COOKIES = [
+`You will be asked to "just taste this" and it will become a second lunch.
+A drawer near you contains forty batteries. Two work.
+Your next nap has been approved by the committee.
+The remote is under the person who says they haven't seen it.
+You will lose a board game with enormous dignity.
+Someone will describe a film's whole plot and forget the ending.
+The last roast potato is thinking about you too.
+Your socks will not match, and history will forgive you.
+A great mystery awaits: who finished the nice biscuits and kept the tin?
+You will say "I'm not hungry" and then supervise the cheese.
+The dog knows exactly who drops food. Choose your seat.
+You will wrap a present using only hope and tape.
+Fortune favours whoever sits near the gravy.
+Your paper hat will fit nobody, least of all you.
+A child will beat you at something and explain it slowly.
+The kettle sees all. The kettle says: another one.
+You will find the end of the sticky tape by spring.
+Someone loves your cooking enough to ask what it is.
+Today's exercise: walking to the fridge with purpose.
+You will untangle the fairy lights and emerge a wiser being.`,
+`Your "quick story" has been scheduled for three working days.
+You will offer to help once the washing up is safely done.
+That gift you "love" is already planning its journey to someone else.
+You are one sherry away from explaining the economy.
+Someone is about to ask when you're getting round to it.
+Your dancing will be remembered. That is the problem.
+You will read the rules aloud and still get them your way.
+"I'll only have a small one," you said, holding a bucket.
+The group chat has a second group chat. Think about that.
+You are not arguing. You are repeating, with volume.
+Your phone is at nine percent and so is your patience.
+You will pretend to know the second verse.
+Someone has noticed you re-gifting. They gave it to you.
+Your diet starts Monday. Monday has heard this before.
+You bring great energy to a room, then fall asleep in it.
+A relative will praise your sibling. Breathe through your nose.
+You will take credit for a shop-bought dessert.
+The thermostat war has a new casualty, and it's your cardigan.
+You said no presents. You were testing them.
+You will say "last game" four more times.`,
+`You are the reason the invitation said a time to leave.
+Your cooking is brave. The smoke alarm is braver.
+You've told that story so often the cat can finish it.
+Your gift wrapping looks like it lost a fight.
+You are not "fashionably late". You are just late, in a jumper.
+Some people light up a room. You reorganise its dishwasher.
+Your quiz knowledge peaked in a year nobody asks about.
+You carve like someone settling an old score.
+Your singing has been described, mostly to the neighbours.
+You don't snore. You host a small engine overnight.
+You cheat at charades and you're not even good at it.
+Your "famous recipe" is famous for different reasons.
+You volunteered to drive purely to win every argument sober.
+You said you'd keep it short. Bless your optimism.
+The family voted. You're on bins.
+Your Wi-Fi advice has set this household back years.
+You've never refilled a water jug and the table knows.
+Your poker face is a full weather report.
+You treat the buffet like it owes you money.
+You are the plot twist nobody ordered, and we saved you a seat anyway.`
+].map(s => s.split('\n'));
+const SPICE = ['Mild', 'Zesty', 'Chilli'];
+const decks = [[], [], []];
+function drawCookie(level){
+  if (!decks[level].length){ const d = COOKIES[level].slice(); for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } decks[level] = d; }
+  return decks[level].pop();
+}
+
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
+let bellTick = null;
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+const heading = t => el('h2', {tabindex:'-1'}, t);
+const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
+const pad = n => String(n).padStart(2, '0');
+function localIso(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+const params = new URLSearchParams(location.search);
+let friend = readLink(location.hash);
+// Links only work when the game is hosted on its own address. Inside a preview frame, send a code to paste instead.
+const hosted = /^(https?|file):$/.test(location.protocol) && window.top === window;
+let iso = friend ? friend.iso : (/^\d{4}-\d{2}-\d{2}$/.test(params.get('d') || '') ? params.get('d') : localIso());
+const state = {name:'', mine:[], guess:[], score:null, p:null, d:today(iso, friend ? friend.n : 0)};
+function useCode(text){ const f = readLink((/#t=\S+/.exec(text) || [''])[0]); if (!f) return false;
+  friend = f; iso = f.iso; state.d = today(iso, friend.n); state.mine = []; state.guess = []; state.p = null; home(); return true; }
+
+function home(){
+  state.p = state.p || puzzle(iso);
+  $('#date').textContent = new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'});
+  if (friend) return show(scene(), heading(`${friend.name || 'Someone'} saved you a seat`),
+    el('p', {}, 'They answered three questions and guessed what you would say. First answer for yourself, then guess them.'),
+    button('Sit down', () => ask(0, 'mine')));
+  show(scene(), heading('Three courses, five minutes'),
+    el('ol', {class:'courses'}, el('li', {}, 'Game (if company is boring): Clear the table: a small puzzle, just you.'),
+      el('li', {}, 'For know-it-alls (read the room): guess what they would pick.'), el('li', {}, 'One story or a joke: something worth saying out loud.')),
+    button('No table yet? Invite someone', invite, 'plain'),
+    el('p', {class:'quiet'}, `Today: ${state.p.mode.name}.`),
+    button('Start', board), button('Skip to the questions', () => ask(0, 'mine'), 'plain'), button("Who's at your table?", mixIntro, 'plain'), bellButton(), cookieButton(), button('Together or alone? The research', preamble, 'plain'), codeBox());
+}
+
+function cookies(){
+  const card = el('p', {class:'card', 'aria-live':'polite'});
+  const next = () => fillCard(card, drawCookie(state.spice || 0));
+  show(heading('Fortune cookies'), el('p', {}, 'Pick your spice, then crack as many as you like.'), spicePills(next), card,
+    button('Crack another 🥠', next), button('Back to the start', home, 'plain'));
+  next();
+}
+const cookieButton = () => button('Fortune cookies 🥠', cookies, 'plain');
+
+const SWAPS = ['Every other person: move two chairs to your left.', 'The two tallest: swap seats.', 'Whoever cooked: choose any chair. Its owner takes yours.',
+  'Everyone move one chair to your right.', 'The youngest adult and the oldest: swap seats.', 'Both ends of the table: swap with someone in the middle.'];
+function bell(){
+  let audio = null, round = 0;
+  const big = el('p', {class:'big', role:'timer'}), move = el('p', {class:'card', 'aria-live':'assertive'}), stop = button('Stop', bell, 'plain');
+  function ring(){ try { [0, 0.35, 0.7].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + d;
+        o.frequency.value = 880; g.gain.setValueAtTime(0.25, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.3); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3); }); } catch (e) {} }
+  function start(mins){
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+    let end = Date.now() + mins * 60000;
+    const tick = () => { let left = Math.round((end - Date.now()) / 1000);
+      if (left <= 0) { ring(); fillCard(move, SWAPS[round++ % SWAPS.length] + ' Passing is fine.'); end = Date.now() + mins * 60000; left = mins * 60; }
+      big.textContent = `${Math.floor(left / 60)}:${pad(left % 60)}`; };
+    show(heading('Seat-swap bell'), el('p', {}, `A bell every ${mins} minutes. Keep this screen on and the sound up.`), big, move, stop);
+    fillCard(move, 'Sit anywhere. The first move comes with the first bell.'); tick(); bellTick = setInterval(tick, 500);
+  }
+  show(heading('Seat-swap bell'), el('p', {}, 'No codes, no guessing. The bell rings, someone moves, a new conversation starts.'),
+    ...[10, 20, 30].map(m => button(`Every ${m} minutes`, () => start(m), 'choice small')), button('Back to the start', home, 'plain'));
+}
+const bellButton = () => button('Seat-swap bell 🔔', bell, 'plain');
+
+// The step before the game: get people to the same table. Nothing typed here is stored or sent anywhere by the page.
+function invite(){
+  let what = 'a pot of soup';
+  const when = el('input', {id:'when', maxlength:'60', placeholder:'Sunday, 1pm', autocomplete:'off'});
+  const out = el('textarea', {rows:'7', readonly:'', 'aria-label':'invitation'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = `I'm putting on ${what}${when.value.trim() ? ', ' + when.value.trim() : ''}. I've saved you a seat. Come as you are, and if you know someone who'd otherwise eat alone, ask me about bringing them. Can you make it?`
+    + (hosted ? `\nA little game for the table: ${location.href.split('#')[0].split('?')[0]}` : '');
+  const kinds = [['a pot of soup','Soup'], ['a cup of tea and something sweet','Tea'], ['a bring-a-dish supper','Bring a dish'], ['a walk with a flask','Walk']].map(([v, label], i) =>
+    el('button', {type:'button', class:'pill', 'aria-pressed':String(!i), onclick:e => { what = v; kinds.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, label));
+  when.addEventListener('input', make);
+  show(heading('Set a table first'), el('p', {}, 'Small is fine. Two people count. Pick one, then send it to someone by name.'),
+    el('div', {role:'group', 'aria-label':'what to put on'}, ...kinds), el('label', {for:'when'}, 'When?'), when, out, copyButton(make, out, note), note,
+    el('p', {class:'quiet'}, 'Invite people you know, or meet somewhere public. Keep your address out of group posts.'), button('Back to the start', home, 'plain'));
+  make();
+}
+
+// Shown first. Figures and quotes were checked against the linked pages on 11 December 2026.
+function preamble(){
+  const src = (href, text) => el('p', {class:'quiet'}, el('a', {href, target:'_blank', rel:'noopener'}, text));
+  const block = (h, body, ...more) => el('section', {class:'why'}, el('h3', {}, h), el('p', {}, body), ...more);
+  show(scene(), heading('A little more together today?'),
+    el('p', {}, 'Or not. Company and quiet are both worth something. Pick what suits you.'),
+    button('Invite someone', invite), button('Go to the game', home, 'plain'),
+    block('For company', 'In a survey of 2,000 UK adults, people who ate with others more often reported being happier and more trusting. The author reads the direction as running "from eating together to bondedness". A survey cannot prove that, and he says experiments are needed.',
+      src('https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515', 'Dunbar 2017, Breaking Bread')),
+    block('For the hesitant', 'Chicago commuters asked to chat to a stranger had a better journey than those asked to sit alone, though others had predicted the opposite. As the authors put it, "strangers in close proximity routinely ignore each other." That was trains and buses, not your in-laws.',
+      src('https://faculty.haas.berkeley.edu/jschroeder/Publications/Epley%26Schroeder2014.pdf', 'Epley and Schroeder 2014, Mistakenly Seeking Solitude')),
+    block('For the not very social', 'Time alone calmed strong feelings, good and bad, and could ease stress when people chose it. In the authors\' words, "solitude generally has a deactivation effect". These were students, mostly alone for 15 minutes.',
+      src('https://durham-repository.worktribe.com/preview/1290143/29272.pdf', 'Nguyen, Ryan and Deci 2018, Solitude')),
+    block('And the book?', 'Never Eat Alone, by Keith Ferrazzi with Tahl Raz, is a business networking book, not a study. One idea worth borrowing: get in touch when you do not need anything.'),
+    block('Easy ways in (our suggestions, not research)', 'Invite one person, not eight. Give the visit an end time. Do something side by side, like cooking or a walk. Take ten quiet minutes before or after. Saying "not today" is allowed.'),
+    button('Go to the game', home, 'plain'));
+}
+
+function codeBox(){
+  const input = el('input', {id:'code', autocomplete:'off'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  return el('details', {}, el('summary', {}, 'I was sent a code'), el('label', {for:'code'}, 'Paste the message here'), input,
+    button('Open it', () => { if (!useCode(input.value)) note.textContent = 'No code found in that message.'; }, 'plain'), note);
+}
+
+function board(){
+  const p = state.p, g = fresh(p);
+  const stats = {scoring:0, quiet:0, best:0, bonus:0};
+  let busy = false;
+  const grid = el('div', {class:'grid', role:'grid', 'aria-label':'puzzle board'});
+  const status = el('p', {class:'status'}), feedback = el('p', {class:'feedback', 'aria-live':'polite'}, 'Your move.');
+  const fill = el('div', {class:'fill'}), bar = el('div', {class:'bar', 'aria-hidden':'true'}, fill);
+  const wrap = el('div', {class:'boardwrap'}, grid);
+  const names = ['orange','chestnut','star','bell','biscuit','cherry'];
+  function draw(changed = new Set()){
+    grid.replaceChildren(...g.board.map((k, i) => el('button', {type:'button', class:'tile' + (g.want.includes(k) || k < 0 ? ' want' : '') + (changed.has(i) ? ' drop' : ''),
+      'data-i':i, 'aria-label':(k < 0 ? 'candle' : names[k]) + `, row ${Math.floor(i/6)+1}, column ${i%6+1}`,
+      onclick:() => tap(i)}, k < 0 ? '🕯️' : TILES[k])));
+    status.textContent = `${g.score} of ${p.target} points · ${g.left} moves left`;
+    fill.style.width = Math.min(100, 100 * g.score / p.target) + '%';
+  }
+  function float(points, cell){
+    const f = el('span', {class:'float', 'aria-hidden':'true'}, '+' + points);
+    f.style.left = cell.offsetLeft + cell.offsetWidth / 2 + 'px'; f.style.top = cell.offsetTop + 'px';
+    wrap.append(f); setTimeout(() => f.remove(), 900);
+  }
+  function tap(i){
+    if (busy || g.left <= 0) return;
+    const cells = groupAt(g, i);
+    if (cells.length < 2) { const t = grid.children[i]; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+      feedback.textContent = 'That one is on its own. No move used.'; return; }
+    busy = true;
+    const points = worth(g, cells), hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+    cells.forEach(c => grid.children[c].classList.add('pop'));
+    if (points) float(points, grid.children[i]);
+    setTimeout(() => {
+      const before = g.board.slice(), reached = g.score >= p.target;
+      play(g, cells); draw(new Set(g.board.map((k, n) => k !== before[n] || cells.includes(n) ? n : -1)));
+      if (points) { stats.scoring++; stats.best = Math.max(stats.best, points); stats.bonus += points - hits;
+        feedback.textContent = `+${points}` + (points > hits ? `, with ${points - hits} extra for the big group` : '') + (!reached && g.score >= p.target ? '. Target reached!' : '.'); }
+      else { stats.quiet++; feedback.textContent = 'No points for those, but the board has moved.'; }
+      feedback.classList.remove('bump'); void feedback.offsetWidth; feedback.classList.add('bump');
+      busy = false;
+      if (g.left === 0) { busy = true; state.score = g.score; setTimeout(result, 900); }
+    }, 260);
+  }
+  function behind(){
+    const li = (h, t) => el('li', {}, el('strong', {}, h + ' '), t);
+    return el('details', {class:'behind'}, el('summary', {}, 'What just held your attention?'),
+      el('p', {}, 'Used on you in this round:'),
+      el('ul', {}, li('A near goal.', `A target of ${p.target}, ten moves and a bar filling up.`),
+        li('Instant reward.', `Pops and floating numbers on your ${stats.scoring} scoring moves. Your best was +${stats.best}.`),
+        li('Luck plus skill.', 'New tiles arrive in an order you cannot see, while your choice of group still matters.'),
+        li('A level to beat.', 'Today\'s target was set by computer players trying this exact board.'),
+        li('A small collection.', 'Three stars, so there is a reason to try once more.')),
+      el('p', {}, 'Often used to keep people on screen, and left out here:'),
+      el('ul', {}, li('"So close!" after a narrow loss.', 'In a study of 57 Candy Crush players, narrow failures were the most frustrating outcome and raised the urge to carry on.'),
+        li('Lives and waiting timers.', 'None.'), li('Losing a run of days.', 'Miss a week and nothing is taken away.'),
+        li('Paying for extra moves.', 'Nothing to buy.'), li('Notifications and countdown offers.', 'None.')),
+      el('p', {class:'quiet'}, el('a', {href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5445157/', target:'_blank', rel:'noopener'}, 'Read the study (Larche and colleagues, 2017)')));
+  }
+  function result(){
+    const p3 = Math.round(p.target * 1.5), p2 = Math.round(p.target * 1.25);
+    const n = g.score >= p3 ? 3 : g.score >= p2 ? 2 : g.score >= p.target ? 1 : 0;
+    state.stars = n;
+    const stars = el('p', {class:'big', 'aria-label':`${n} of 3 stars`}, ...[0,1,2].map(i => { const s = el('span', {class:'star' + (i < n ? ' won' : ''), 'aria-hidden':'true'}, i < n ? '★' : '☆'); s.style.animationDelay = i * 0.25 + 's'; return s; }));
+    show(heading(n ? 'Table cleared' : 'A good go'), stars,
+      el('p', {}, `${g.score} points. Today's target was ${p.target}.`), behind(),
+      button('Next course', () => ask(0, 'mine')), button('Play the board again', board, 'plain'));
+  }
+  const how = p.mode.id === 'diag' ? 'across, up, down or corner to corner' : p.mode.id === 'wrap' ? 'in a row or column (the left and right edges touch)' : 'in a row or column';
+  show(heading(p.mode.name),
+    el('ul', {class:'how'}, el('li', {}, `Tap two or more of the same picture touching ${how}.`),
+      el('li', {}, `Only ${p.want.map(k => TILES[k]).join(' and ')} score (gold edges).` + (p.mode.id === 'star' ? ' A candle beside your group joins in and scores.' : '')),
+      el('li', {}, 'You can clear the others too: no points, one move, a new board shape.'),
+      el('li', {}, 'Five or more of a scoring picture earns extra.' + (p.mode.id === 'rise' ? ' Today tiles float upwards.' : ''))),
+    bar, wrap, status, feedback);
+  draw();
+}
+
+function ask(i, who){
+  const who2 = friend ? (friend.name || 'they') : 'your person';
+  const pick = c => { state[who][i] = c;
+    if (i < 2) return ask(i + 1, who);
+    if (who === 'mine') return ask(0, 'guess');
+    friend ? reveal() : findOut(); };
+  show(dots((who === 'mine' ? 0 : 3) + i, 6), heading(who === 'mine' ? `You: question ${i+1} of 3` : `Guess ${friend ? who2 : 'them'}: ${i+1} of 3`),
+    el('p', {}, who === 'mine' ? 'Which is more you?' : (friend ? `Which did ${who2} pick?` : 'Think of the one person you will send this to. Which would they pick?')),
+    el('div', {class:'choices slide'}, button(state.d.pairs[i][0], () => pick(0), 'choice'), el('span', {class:'or'}, 'or'), button(state.d.pairs[i][1], () => pick(1), 'choice')),
+    !friend && who === 'mine' && i === 0 ? button('Give me three different questions', () => { state.d = today(iso, (state.d.n + 1) % 30); ask(0, 'mine'); }, 'plain') : null);
+}
+// The payoff for playing alone: a guess is only a guess until you ask.
+function findOut(){
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.35}s`},
+    el('div', {}, `You guessed: ${pr[state.guess[i]]}.`), el('div', {class:'talk'}, `Ask them: "${pr[2]}"`)));
+  show(heading("Now find out"), el('p', {}, 'Guessing is the easy bit. Asking is how you learn. Start with the first, and add "what made you say that?"'),
+    el('ul', {class:'reveal'}, ...rows), button('One story or a joke', story), button('Send it to them', share, 'plain'));
+}
+
+function reveal(){
+  const them = friend.name || 'They';
+  const right = state.guess.filter((v, i) => v === friend.mine[i]).length;
+  const theirRight = friend.guess.filter((v, i) => v === state.mine[i]).length;
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.45}s`}, el('strong', {}, pr[0] + ' / ' + pr[1]),
+    el('div', {}, `You: ${pr[state.mine[i]]}. ${them}: ${pr[friend.mine[i]]}.`),
+    el('div', {class:'talk'}, (state.guess[i] === friend.mine[i] ? 'You knew. ' : 'News to you. ') + `Ask: "${pr[2]}"`)));
+  show(heading(`You read ${them === 'They' ? 'them' : them} ${right} of 3`),
+    el('p', {}, `${them} read you ${theirRight} of 3.`), el('ul', {class:'reveal'}, ...rows),
+    button('One story', story), button("Who's at your table?", mixIntro, 'plain'));
+}
+
+function spicePills(onPick){
+  const warn = el('p', {class:'quiet'});
+  const pills = SPICE.map((name, i) => el('button', {type:'button', class:'pill spice', 'aria-pressed':String(i === (state.spice || 0)), onclick:() => {
+    state.spice = i; pills.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    warn.textContent = i === 2 ? 'Chilli teases. Read it about yourself first, and skip anyone not in the mood.' : ''; onPick(); }}, (i ? '🌶️'.repeat(i) + ' ' : '') + name));
+  return el('div', {role:'group', 'aria-label':'spice level'}, ...pills, warn);
+}
+function fillCard(card, text){ card.textContent = text; card.classList.remove('crack'); void card.offsetWidth; card.classList.add('crack'); }
+
+function story(){
+  let kind = 'story', level = 0, extra = 0;
+  const card = el('p', {class:'card', 'aria-live':'polite'}), twist = el('p', {class:'quiet'});
+  const depth = ['light', 'warmer', 'deep'];
+  const drawStory = () => { const deck = STORIES[level];
+    fillCard(card, extra ? deck[(deck.indexOf(state.d.stories[level]) + extra) % deck.length] : state.d.stories[level]);
+    twist.textContent = `A ${depth[level]} one.` + (level && state.d.twist ? ' ' + state.d.twist : ''); };
+  const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
+  const deeperBtn = button('Go a bit deeper', () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? 'Back to light' : 'Go a bit deeper'; drawStory(); }, 'plain');
+  const another = button('Another one', () => { if (kind === 'joke') return drawJoke(); extra++; drawStory(); }, 'plain');
+  const spice = spicePills(drawJoke);
+  const tabs = [['story', 'A story question'], ['joke', 'A joke 🥠']].map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
+  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(['story','joke'][i] === k)));
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k === 'joke'; k === 'joke' ? drawJoke() : drawStory(); }
+  show(heading('One for the table'), el('p', {}, 'Read it out, or send it. Passing is always fine.'),
+    el('div', {role:'group', 'aria-label':'story or joke'}, ...tabs), spice, card, twist, another, deeperBtn, button('Pass it on', share));
+  choose('story');
+}
+
+function share(){
+  const input = el('input', {id:'name', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'6', readonly:'', 'aria-label':'message to send'});
+  const note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    const code = packLink(iso, state.name, state.mine, state.guess, state.d.n);
+    const url = hosted ? location.href.split('#')[0].split('?')[0] + code : 'Paste this under "I was sent a code": ' + code;
+    const line = friend ? `I read ${friend.name || 'you'} ${state.guess.filter((v,i)=>v===friend.mine[i]).length}/3. Your turn to see how you did:`
+      : 'I guessed what you would pick. Was I right?';
+    out.value = `Saved You a Seat, ${iso}\n${state.stars !== undefined ? '★'.repeat(state.stars) + '☆'.repeat(3-state.stars) + '\n' : ''}${line}\n${url}`; return out.value; };
+  input.addEventListener('input', make);
+  const send = button('Send or copy', async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = 'Copied. Paste it to one person.'; }
+    catch (e) { out.select(); note.textContent = 'Select the message above and copy it.'; } });
+  show(heading('Save someone a seat'), el('label', {for:'name'}, 'Your first name (optional)'), input, out, send, note,
+    button("Plan a meal: who's at your table?", mixIntro, 'plain'),
+    cookieButton(),
+    button('Done for today', () => show(heading('That is the table cleared'), el('p', {}, 'A new board, new questions and new stories arrive tomorrow. Nothing is lost if you miss it.')), 'plain'));
+  make();
+}
+friend || params.has('d') ? home() : preamble();
+
+</script>
+</body>
+</html>
