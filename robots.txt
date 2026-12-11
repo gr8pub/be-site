@@ -1,2 +1,10 @@
+# Link-preview robots may read the game at /seat/ so a pasted link shows its card. Everything else stays closed.
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: Slackbot-LinkExpanding
+Allow: /seat/
+Disallow: /
+
 User-agent: *
 Disallow: /
