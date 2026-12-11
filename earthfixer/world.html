@@ -10,7 +10,7 @@
 <meta name="description" content="A daily puzzle about your own country, from World Bank figures, with a link to its news.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,15 +30,18 @@
 <div id="result" aria-live="polite" hidden>
 <p id="verdict"></p>
 <p id="proof"></p>
-<p><a rel="noopener" id="data" href="https://data.worldbank.org/">Check it at the World Bank</a></p>
+<p><a rel="noopener" id="data" href="https://datacatalog.worldbank.org/">Check the source</a></p>
 <p id="theirs" hidden></p>
 <p><strong>Ask each other:</strong> <span id="ask"></span></p>
 <p><label for="story">Your answer, in your own words (optional)</label><br><textarea id="story" rows="3" maxlength="280"></textarea></p>
 <p class="mute">It's yours. We don't receive or keep it. It goes only into the message or picture you choose to send.</p>
-<h3>The other half: pass it on</h3>
-<p>Pick one small challenge to send with your question.</p>
+<div class="passbox">
+<h3 class="pass"><picture><source srcset="quiz-still.png" media="(prefers-reduced-motion: reduce)"><img src="quiz.gif" alt="" width="56" height="56"></picture><span>The other half: pass it on</span></h3>
+<p><strong>You've had your go. Who gets theirs?</strong> Picture one person. Tap one small challenge, then send it while this is fresh.</p>
 <div id="dares" role="group" aria-label="Challenge to send"></div>
 <button type="button" class="go" id="share" disabled>Send it to someone</button>
+<p class="mute">Yes, we're nudging you, using behavioural science: make it easy, attractive, social and timely. <a rel="noopener" href="https://www.bi.team/publications/east-four-simple-ways-to-apply-behavioural-insights/">What that means</a>. Skip it if you like.</p>
+</div>
 <p class="mute" id="shared" aria-live="polite"></p>
 <h3>Make it yours</h3>
 <p><span id="own"></span> <a href="index.html">Tell us you're in</a>.</p>
@@ -70,14 +73,14 @@
 </section>
 <footer class="mute">
 <p>Your country is worked out on your own device. If our own copy of the figures is missing, your browser asks the World Bank, which can see your internet address, as any website can. We store nothing.</p>
-<p>Figures: <a rel="noopener" href="https://data.worldbank.org/">World Bank open data</a>.</p>
+<p>Figures: <a rel="noopener" href="https://datacatalog.worldbank.org/">World Bank data catalogue</a>.</p>
 <p><a href="play.html">This week's checked story</a></p>
 </footer>
 </main>
-<script src="zones.js?v=9"></script>
-<script src="party.js?v=9"></script>
-<script src="chain.js?v=9"></script>
-<script src="world.js?v=9"></script>
-<script src="report.js?v=9"></script>
+<script src="zones.js?v=10"></script>
+<script src="party.js?v=10"></script>
+<script src="chain.js?v=10"></script>
+<script src="world.js?v=10"></script>
+<script src="report.js?v=10"></script>
 </body>
 </html>

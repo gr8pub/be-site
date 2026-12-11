@@ -26,3 +26,9 @@ select{font:inherit;width:100%;padding:.5rem;border-radius:10px;background:var(-
 .big{display:flex;align-items:center;gap:.75rem;border:2px solid #1d5f66;border-radius:.8rem;padding:.5rem .75rem;margin:.6rem 0;background:#fff;color:#1d5f66;font-weight:700;font-size:1.1rem;text-decoration:none}
 .big img{flex:none;border-radius:.4rem}
 #opts button:disabled{opacity:.45;text-decoration:line-through}
+.passbox{border:2px solid #e4572e;border-radius:.8rem;padding:.25rem .75rem;margin:1rem 0;background:#fff7f2}
+.pass{display:flex;align-items:center;gap:.6rem}.pass img{flex:none;border-radius:.4rem}
+@media (prefers-reduced-motion:no-preference){
+.passbox{animation:arrive .7s ease-out .8s both}.passbox #share:not(:disabled){animation:beat 1s ease-in-out 3}
+@keyframes arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}}

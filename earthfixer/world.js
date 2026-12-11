@@ -54,7 +54,7 @@ function local(cc,area,t,p){
  var here=names.of(cc),where=area.code===cc?here:area.name;
  if(area.code!==cc){$("note").textContent="No suitable figures for "+here+", so this question is about "+area.name+".";$("note").hidden=false}
  show(cc,{q:"In "+where+", how did "+t.label+" change between "+p.y0+" and "+p.y1+"?",options:OPTIONS,answer:p.answer,proof:p.proof,
-  url:"https://data.worldbank.org/indicator/"+t.code+"?locations="+encodeURIComponent(area.link||cc),src:"Check it at the World Bank",about:t.about,ask:t.ask})}
+  url:"https://api.worldbank.org/v2/country/"+area.code+"/indicator/"+t.code+"?format=json&per_page=60&date="+(+today.slice(0,4)-20)+":"+today.slice(0,4),src:"See the figures we used (World Bank, plain data)",about:t.about,ask:t.ask})}
 function loadPuzzle(cc,mine){
  var n=dayNumber(),here=names.of(cc);
  clearInterval(window.WAIT);var done=false,secs=0;
