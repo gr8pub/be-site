@@ -23,6 +23,7 @@ var FLAGGED=[];
  function picture(then){
   var lines=[["EarthFixer: "+country(),44],[stamp(),28],["Built by a script. Not checked by us. No warranty.",28],["",20],[$("q").textContent,36]];
   if(answered())lines.push([$("verdict").textContent+" "+$("proof").textContent,30]);
+  if(answered()&&$("story").value.trim())lines.push(["",14],["In my words: "+$("story").value.trim(),32]);
   lines.push(["",20],["Headlines shown",36]);
   heads().concat(FLAGGED.map(function(f){return {title:"REPORTED: "+f.title,url:f.url}})).forEach(function(h){lines.push([h.title,30],[h.url,22],["",14])});
   var c=document.createElement("canvas"),x=c.getContext("2d"),W=1080,out=[];c.width=W;

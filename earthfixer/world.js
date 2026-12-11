@@ -1,11 +1,11 @@
 var $=function(i){return document.getElementById(i)};
 var TOPICS=[
- {code:"IT.NET.USER.ZS",about:"the internet",q:"(internet OR broadband)",label:"the share of people using the internet"},
- {code:"SL.UEM.TOTL.ZS",about:"jobs",q:"(unemployment OR jobs OR hiring)",label:"the unemployment rate (an international estimate)"},
- {code:"AG.LND.FRST.ZS",about:"forests",q:"(forest OR forests OR deforestation)",label:"the share of land covered by forest"},
- {code:"EG.ELC.ACCS.ZS",about:"electricity",q:"(electricity OR blackout)",label:"the share of people with electricity"},
- {code:"SL.AGR.EMPL.ZS",about:"farming",q:"(farming OR farmers OR agriculture)",label:"the share of workers in farming (an international estimate)"},
- {code:"SP.URB.TOTL.IN.ZS",about:"towns and housing",q:"(urban OR housing)",label:"the share of people living in towns and cities"}];
+ {code:"IT.NET.USER.ZS",ask:"Who do you know who still struggles to get online, and what do they miss?",about:"the internet",q:"(internet OR broadband)",label:"the share of people using the internet"},
+ {code:"SL.UEM.TOTL.ZS",ask:"Who do you know who is looking for work right now? What would help them?",about:"jobs",q:"(unemployment OR jobs OR hiring)",label:"the unemployment rate (an international estimate)"},
+ {code:"AG.LND.FRST.ZS",ask:"Is there a tree or green place you remember from childhood? Is it still there?",about:"forests",q:"(forest OR forests OR deforestation)",label:"the share of land covered by forest"},
+ {code:"EG.ELC.ACCS.ZS",ask:"When did the power last go off for you or your family, and what stopped?",about:"electricity",q:"(electricity OR blackout)",label:"the share of people with electricity"},
+ {code:"SL.AGR.EMPL.ZS",ask:"Who grows some of the food you eat? What do you know about their year?",about:"farming",q:"(farming OR farmers OR agriculture)",label:"the share of workers in farming (an international estimate)"},
+ {code:"SP.URB.TOTL.IN.ZS",ask:"Who in your family moved to a town or city, or stayed behind, and why?",about:"towns and housing",q:"(urban OR housing)",label:"the share of people living in towns and cities"}];
 var OPTIONS=["Fell by 1 point or more","Changed by less than 1 point","Rose by 1 to 10 points","Rose by more than 10 points"];
 var NEWSNAME={HK:"hongkong",MM:"burma",CI:"ivorycoast"};
 var BLOCK=/\b(elect\w*|vot(e|es|ing)|part(y|ies)|president\w*|minister\w*|war|attack\w*|kill\w*|dead|death\w*|dies|died|murder\w*|crime|police|court|arrest\w*|migrant\w*|immigra\w*|asylum|protest\w*|religio\w*|sex\w*|rape\w*|abuse\w*|suicide\w*|shoot\w*|shot|stab\w*|bomb\w*|terror\w*|casino|betting)\b/i;
@@ -46,7 +46,7 @@ function retry(box,cc){var b=document.createElement("button");b.type="button";b.
 // Country first; if the World Bank has nothing suitable, its region; then the whole world.
 function loadPuzzle(cc,mine){
  var n=Math.floor(Date.parse(today+"T00:00:00Z")/86400000),here=names.of(cc);
- $("q").textContent="Loading the figures.";$("opts").textContent="";$("result").hidden=true;$("note").hidden=true;$("news").textContent="";$("newsState").textContent="Looking.";$("newsState").hidden=false;$("theirs").hidden=true;dare=-1;$("share").disabled=true;$("shared").textContent="";dareButtons();
+ $("q").textContent="Loading the figures.";$("opts").textContent="";$("result").hidden=true;$("note").hidden=true;$("news").textContent="";$("newsState").textContent="Looking.";$("newsState").hidden=false;$("theirs").hidden=true;dare=-1;$("story").value="";$("share").disabled=true;$("shared").textContent="";dareButtons();
  function fail(why){if(mine!==turn)return;loadNews(cc,mine,null);PROBLEMS.push("Figures for "+here+": the World Bank "+why);
   $("q").textContent="The figures didn't load: the World Bank "+why+".";retry($("opts"),cc)}
  function tryArea(area,tries,rest){
@@ -67,7 +67,7 @@ function loadPuzzle(cc,mine){
   OPTIONS.forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){
    if(!$("result").hidden)return;var right=i===p.answer;window.MINE=right?"r":"w";b.setAttribute("aria-pressed","true");
    $("verdict").textContent=right?"Right!":"Not this time. It was: "+OPTIONS[p.answer]+".";$("proof").textContent=p.proof;
-   $("ask").textContent="Where have you seen this change, or not seen it, in your own life?";$("result").hidden=false;party(right,$("result"));
+   $("ask").textContent=t.ask;$("own").textContent="Want to look after the "+here+" page? Check its headlines, translate it or suggest better questions.";$("result").hidden=false;party(right,$("result"));
    if(inc){$("theirs").textContent=(inc[1]==="b"?"They played yours and sent one back. ":"")+"Them: "+(inc[2]==="r"?"got it right":"missed it")+". You: "+(right?"got it right":"missed it")+". Their challenge to you: "+DARES[+inc[3]];$("theirs").hidden=false}};$("opts").appendChild(b)})}
  tryArea({code:cc,name:here},0,[region])}
 function loadNews(cc,mine,topic){
@@ -102,7 +102,8 @@ var start=[asked,zone,lang,"GB"].filter(function(c){return c&&codes[c]})[0];
 $("country").value=start;$("country").onchange=function(){go(this.value)};
 $("share").onclick=function(){
  var cc=$("country").value,link=location.origin+location.pathname+"?c="+cc+"&d="+today+"#"+(inc&&inc[1]==="s"?"b":"s")+"-"+window.MINE+"-"+dare;
- var t="I've done the question about "+names.of(cc)+". Your turn. My challenge: "+DARES[dare]+"\n"+link;
+ var words=$("story").value.trim();
+ var t="I've done the question about "+names.of(cc)+". "+(words?"What it looks like for me: "+words+" ":"")+"Your turn. My challenge: "+DARES[dare]+"\n"+link;
  var copy=function(){try{navigator.clipboard.writeText(t).then(function(){$("shared").textContent="Copied. Paste it into any chat. They see how you did after their own go."},function(){$("shared").textContent=t})}catch(e){$("shared").textContent=t}};
  if(navigator.share)navigator.share({text:t}).catch(copy);else copy()};
 window.addEventListener("hashchange",function(){location.reload()});
