@@ -6,6 +6,18 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saved You a Seat</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saved You a Seat">
+<meta property="og:title" content="Saved You a Seat">
+<meta property="og:description" content="I saved you a seat. A five-minute daily game for the table: a small puzzle, three guesses about someone you know, and one thing worth saying out loud.">
+<meta property="og:url" content="https://be.gr8.pub/seat/">
+<meta property="og:image" content="https://be.gr8.pub/seat/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A festive table with fairy lights and one glowing chair saved for you">
+<meta name="description" content="I saved you a seat. A five-minute daily game for the table.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Saved You a Seat is a small daily party game: a tap-to-clear puzzle, three this-or-that guesses about someone you know, and one story question to talk about. A friend code lets a second person play back.">
 <style>
 :root{--bg:#10251f;--card:#f6efe0;--ink:#1d211c;--accent:#b8402a;--gold:#e9b949;--soft:#5d6459}
@@ -287,7 +299,7 @@ function scene(){
   ${bulbs.map(([x, y], i) => `<g class="bulb" style="animation-delay:-${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 4}" r="9" fill="${colours[i % 4]}" opacity=".25"/><ellipse cx="${x}" cy="${y + 4}" rx="3.6" ry="5" fill="${colours[i % 4]}"/></g>`).join('')}
   ${chair(42)}${chair(148, true)}${chair(254)}
   <path class="spark" d="M170 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9a8"/>
-  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-26 0q-13 8-26 0t-24 0z" fill="#b8402a"/>
+  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0z" fill="#b8402a"/>
   <g transform="translate(92 96)"><rect x="-5" y="12" width="10" height="28" rx="2" fill="#fff7e6"/><circle class="glow" cy="2" r="17" fill="#ffd45e" opacity=".25"/><path class="flame" d="M0-10C7 0 7 8 0 11-7 8-7 0 0-10z" fill="#ffb52e"/><ellipse cy="41" rx="13" ry="4" fill="#d9a441"/></g>
   <g transform="translate(222 108)"><path d="M0 8h52v18q0 10-10 10H10Q0 36 0 26z" fill="#2f6f8f"/><rect x="-4" y="5" width="60" height="6" rx="3" fill="#3d87aa"/><circle cx="26" cy="3" r="4" fill="#d9a441"/>
     <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M14-4q-7-8 0-15t0-14"/><path class="steam two" d="M28-6q7-8 0-15t0-14"/><path class="steam three" d="M42-4q-7-8 0-15t0-14"/></g></g>
