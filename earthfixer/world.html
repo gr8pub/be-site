@@ -10,7 +10,7 @@
 <meta name="description" content="A daily puzzle about your own country, from World Bank figures, with a link to its news.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +32,18 @@
 <p id="proof"></p>
 <p><a rel="noopener" id="data" href="https://datacatalog.worldbank.org/">Check the source</a></p>
 <p id="theirs" hidden></p>
+<div class="passbox" id="fc">
+<h3>Check it in 60 seconds, like a fact checker</h3>
+<p>Fact checkers don't stay on one page. They open a new tab and ask what other sources say about it. Try it now: search for the figure above and see who else reports it. Then ask: who counted this, and when?</p>
+<p><a rel="noopener" id="lat" href="https://www.google.com/">Search for this figure in a new tab</a></p>
+</div>
+<div class="passbox" id="back">
+<h3>Come back tomorrow: make it a plan</h3>
+<p>People follow through more when they decide in advance when and where. Pick a time and we'll make you a calendar reminder. It stays on your device. We don't see it.</p>
+<p><label for="when">Time</label> <select id="when"><option value="08:00">Morning, 8:00</option><option value="12:30">Lunch, 12:30</option><option value="18:30">Evening, 18:30</option></select> <button type="button" class="go" id="ics">Make my reminder</button></p>
+<p class="mute" id="icsnote" aria-live="polite"></p>
+</div>
+
 <p><strong>Ask each other:</strong> <span id="ask"></span></p>
 <p><label for="story">Your answer, in your own words (optional)</label><br><textarea id="story" rows="3" maxlength="280"></textarea></p>
 <p class="mute">It's yours. We don't receive or keep it. It goes only into the message or picture you choose to send.</p>
@@ -77,10 +89,11 @@
 <p><a href="play.html">This week's checked story</a></p>
 </footer>
 </main>
-<script src="zones.js?v=11"></script>
-<script src="party.js?v=11"></script>
-<script src="chain.js?v=11"></script>
-<script src="world.js?v=11"></script>
-<script src="report.js?v=11"></script>
+<script src="zones.js?v=12"></script>
+<script src="party.js?v=12"></script>
+<script src="chain.js?v=12"></script>
+<script src="world.js?v=12"></script>
+<script src="report.js?v=12"></script>
+<script src="return.js?v=12"></script>
 </body>
 </html>
