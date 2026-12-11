@@ -30,38 +30,53 @@ function rank(arts){
  list.forEach(function(a){var d={};list.forEach(function(b){if(b!==a&&b.domain!==a.domain&&like(a,b))d[b.domain]=1});a.n=1+Object.keys(d).length});
  var out=[];list.slice().sort(function(a,b){return b.n-a.n}).forEach(function(a){if(out.length<4&&!out.some(function(o){return o.domain===a.domain||like(o,a)}))out.push(a)});
  return out}
-function getJson(url){var c=new AbortController();setTimeout(function(){c.abort()},15000);
- return fetch(url,{signal:c.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function getJson(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
+ return fetch(url,{signal:c.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(r){
+  if(!r.ok)throw "answered with error "+r.status;
+  return r.json().catch(function(){throw "sent something that isn't data"})},function(){throw c.signal.aborted?"took too long":"couldn't be reached from here"}).finally(function(){clearTimeout(t)})}
+var PROBLEMS=[];
+function retry(box,cc){var b=document.createElement("button");b.type="button";b.textContent="Try again";b.onclick=function(){go(cc)};box.appendChild(b)}
 
+// Country first; if the World Bank has nothing suitable, its region; then the whole world.
 function loadPuzzle(cc,mine){
- var n=Math.floor(Date.parse(today+"T00:00:00Z")/86400000),tries=0;
- $("q").textContent="Loading the figures.";$("opts").textContent="";$("result").hidden=true;
- function next(){
+ var n=Math.floor(Date.parse(today+"T00:00:00Z")/86400000),here=names.of(cc);
+ $("q").textContent="Loading the figures.";$("opts").textContent="";$("result").hidden=true;$("note").hidden=true;
+ function fail(why){if(mine!==turn)return;PROBLEMS.push("Figures for "+here+": the World Bank "+why);
+  $("q").textContent="The figures didn't load: the World Bank "+why+".";retry($("opts"),cc)}
+ function tryArea(area,tries,rest){
+  if(tries>=TOPICS.length){if(rest.length)rest[0]();else{PROBLEMS.push("No figures at all for "+here);$("q").textContent="No suitable figures for "+here+" right now. Try another country.";retry($("opts"),cc)}return}
   var t=TOPICS[(n+tries)%TOPICS.length];
-  getJson("https://api.worldbank.org/v2/country/"+cc+"/indicator/"+t.code+"?format=json&per_page=60&date="+(+today.slice(0,4)-20)+":"+today.slice(0,4)).then(function(j){
+  getJson("https://api.worldbank.org/v2/country/"+area.code+"/indicator/"+t.code+"?format=json&per_page=60&date="+(+today.slice(0,4)-20)+":"+today.slice(0,4)).then(function(j){
    if(mine!==turn)return;var p=puzzle(j[1]||[]);
-   if(!p){if(++tries<TOPICS.length)next();else $("q").textContent="Not enough World Bank figures for this country. Try another.";return}
-   $("q").textContent="In "+names.of(cc)+", how did "+t.label+" change between "+p.y0+" and "+p.y1+"?";
-   $("data").href="https://data.worldbank.org/indicator/"+t.code+"?locations="+cc;
-   OPTIONS.forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){
-    if(!$("result").hidden)return;var right=i===p.answer;b.setAttribute("aria-pressed","true");
-    $("verdict").textContent=right?"Right!":"Not this time. It was: "+OPTIONS[p.answer]+".";$("proof").textContent=p.proof;
-    $("ask").textContent="Where have you seen this change, or not seen it, in your own life?";$("result").hidden=false;party(right,$("result"))};$("opts").appendChild(b)});
-  }).catch(function(){if(mine===turn)$("q").textContent="The live figures can't be loaded here. Try again later, or play this week's story below."})}
- next()}
+   if(!p){tryArea(area,tries+1,rest);return}
+   if(area.code!==cc){$("note").textContent="No suitable World Bank figures for "+here+", so this question is about "+area.name+".";$("note").hidden=false;PROBLEMS.push("Used "+area.name+" instead of "+here)}
+   show(area,t,p)}).catch(function(why){fail(typeof why==="string"?why:"sent something unexpected")})}
+ function world(){tryArea({code:"WLD",name:"the world as a whole",link:"1W"},0,[])}
+ function region(){getJson("https://api.worldbank.org/v2/country/"+cc+"?format=json").then(function(j){
+   if(mine!==turn)return;var r=j[1]&&j[1][0]&&j[1][0].region;
+   if(r&&/^[A-Z]{3}$/.test(r.id))tryArea({code:r.id,name:"the "+r.value.trim()+" region",link:r.iso2code},0,[world]);else world()}).catch(function(why){fail(typeof why==="string"?why:"sent something unexpected")})}
+ function show(area,t,p){
+  $("q").textContent=(area.code===cc?"In "+here:"In "+area.name)+", how did "+t.label+" change between "+p.y0+" and "+p.y1+"?";
+  $("data").href="https://data.worldbank.org/indicator/"+t.code+"?locations="+encodeURIComponent(area.link||cc);
+  OPTIONS.forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){
+   if(!$("result").hidden)return;var right=i===p.answer;b.setAttribute("aria-pressed","true");
+   $("verdict").textContent=right?"Right!":"Not this time. It was: "+OPTIONS[p.answer]+".";$("proof").textContent=p.proof;
+   $("ask").textContent="Where have you seen this change, or not seen it, in your own life?";$("result").hidden=false;party(right,$("result"))};$("opts").appendChild(b)})}
+ tryArea({code:cc,name:here},0,[region])}
 function loadNews(cc,mine){
  var name=NEWSNAME[cc]||names.of(cc).toLowerCase().replace(/[^a-z]/g,"");
  $("news").textContent="";$("newsState").textContent="Looking.";$("newsState").hidden=false;
  getJson("https://api.gdeltproject.org/api/v2/doc/doc?mode=ArtList&format=json&maxrecords=75&timespan=3d&query="+encodeURIComponent("sourcecountry:"+name+" sourcelang:english")).then(function(j){
   if(mine!==turn)return;var top=rank(j.articles||[]);
-  if(!top.length){$("newsState").textContent="No headlines from "+names.of(cc)+" got through the filter just now.";return}
+  if(!top.length){PROBLEMS.push("No headlines for "+names.of(cc));$("newsState").textContent="No English-language headlines found for "+names.of(cc)+" just now. Some countries have few, and our filter removes others.";return}
   $("newsState").hidden=true;
   top.forEach(function(a){var li=document.createElement("li"),l=document.createElement("a");l.rel="noopener";l.href=a.url;l.textContent=a.title;li.appendChild(l);
    li.appendChild(document.createTextNode(" ("+a.domain+(a.n>1?", similar in "+a.n+" outlets":"")+") "));
    var r=document.createElement("button");r.type="button";r.className="report";r.textContent="Report";
    r.onclick=function(){FLAGGED.push({title:a.title,url:a.url,domain:a.domain});li.textContent="Reported and hidden for this visit. Send your feedback below so we hear about it."};
    li.appendChild(r);$("news").appendChild(li)});
- }).catch(function(){if(mine===turn)$("newsState").textContent="Headlines can't be loaded here just now."})}
+ }).catch(function(why){if(mine!==turn)return;why=typeof why==="string"?why:"sent something unexpected";PROBLEMS.push("Headlines for "+names.of(cc)+": the news service "+why);
+  $("newsState").textContent="Headlines didn't load: the news service "+why+". ";retry($("newsState"),cc)})}
 function go(cc){turn++;loadPuzzle(cc,turn);loadNews(cc,turn)}
 
 var codes={};Object.keys(ZONES).forEach(function(z){codes[ZONES[z]]=1});delete codes.AQ;
