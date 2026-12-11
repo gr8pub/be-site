@@ -7,9 +7,6 @@ var TOPICS=[
  {code:"SL.AGR.EMPL.ZS",ask:"Who grows some of the food you eat? What do you know about their year?",about:"farming",q:"(farming OR farmers OR agriculture)",label:"the share of workers in farming (an international estimate)"},
  {code:"SP.URB.TOTL.IN.ZS",ask:"Who in your family moved to a town or city, or stayed behind, and why?",about:"towns and housing",q:"(urban OR housing)",label:"the share of people living in towns and cities"}];
 var OPTIONS=["Fell by 1 point or more","Changed by less than 1 point","Rose by 1 to 10 points","Rose by more than 10 points"];
-var NEWSNAME={HK:"hongkong",MM:"burma",CI:"ivorycoast"};
-var BLOCK=/\b(elect\w*|vot(e|es|ing)|part(y|ies)|president\w*|minister\w*|war|attack\w*|kill\w*|dead|death\w*|dies|died|murder\w*|crime|police|court|arrest\w*|migrant\w*|immigra\w*|asylum|protest\w*|religio\w*|sex\w*|rape\w*|abuse\w*|suicide\w*|shoot\w*|shot|stab\w*|bomb\w*|terror\w*|casino|betting)\b/i;
-var STOP={the:1,and:1,for:1,with:1,from:1,that:1,this:1,after:1,over:1,says:1,said:1,new:1,will:1,has:1,have:1,are:1,its:1,his:1,her:1,more:1,how:1,why:1,what:1};
 var now=new Date().toISOString().slice(0,10),turn=0;
 // A shared link carries its date, so a friend gets the same question.
 var sentDay=(/[?&]d=(\d{4}-\d{2}-\d{2})\b/.exec(location.search)||[])[1];
@@ -26,68 +23,53 @@ function puzzle(rows){
  if(!y1)return null;
  var d=Math.round((have[y1]-have[y1-10])*10)/10;
  return {y0:y1-10,y1:y1,answer:bucket(d),proof:(y1-10)+": "+have[y1-10].toFixed(1)+"%. "+y1+": "+have[y1].toFixed(1)+"%. Change: "+d+" points."}}
-function words(t){return t.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2&&!STOP[w]})}
-// "Trending" by script: a story counts for more the more different outlets carry something like it.
-function blocked(d){return BLOCKED.some(function(b){return d===b||String(d).endsWith("."+b)})}
-function rank(arts){
- var list=arts.filter(function(a){return a.url&&a.url.indexOf("https://")===0&&a.title&&!BLOCK.test(a.title)&&!blocked(a.domain)})
-  .map(function(a){return {title:a.title,url:a.url,domain:a.domain,w:words(a.title)}});
- function like(a,b){return a.w.filter(function(w){return b.w.indexOf(w)>=0}).length>=3}
- list.forEach(function(a){var d={};list.forEach(function(b){if(b!==a&&b.domain!==a.domain&&like(a,b))d[b.domain]=1});a.n=1+Object.keys(d).length});
- var out=[];list.slice().sort(function(a,b){return b.n-a.n}).forEach(function(a){if(out.length<4&&!out.some(function(o){return o.domain===a.domain||like(o,a)}))out.push(a)});
- return out}
-function getJson(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
+function getJson(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},6000);
  return fetch(url,{signal:c.signal,referrerPolicy:"no-referrer",credentials:"omit"}).then(function(r){
   if(!r.ok)throw "answered with error "+r.status;
   return r.json().catch(function(){throw "sent something that isn't data"})},function(){throw c.signal.aborted?"took too long":"couldn't be reached from here"}).finally(function(){clearTimeout(t)})}
 var PROBLEMS=[];
-function retry(box,cc){var b=document.createElement("button");b.type="button";b.textContent="Try again";b.onclick=function(){go(cc)};box.appendChild(b)}
-
-// Country first; if the World Bank has nothing suitable, its region; then the whole world.
+var STORED=getJson("figures.json").catch(function(){return null});
+// Checked 11 December 2026. Used when no local figures can be loaded, so there is always a game.
+var BUILTIN=[
+ {q:"Of all the food wasted worldwide in 2022, what share was wasted in households?",options:["About 20%","About 40%","About 60%","About 80%"],answer:2,proof:"The UN Environment Programme found 60% happened in households.",url:"https://www.unep.org/index.php/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report",src:"Check it at the UN Environment Programme",about:"food waste",ask:"What did you last throw away, and why?"},
+ {q:"In 2019, what share of the world's people lived where WHO air quality guideline levels were not met?",options:["About 39%","About 59%","About 79%","About 99%"],answer:3,proof:"The World Health Organization puts it at 99%.",url:"https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health",src:"Check it at the World Health Organization",about:"air pollution",ask:"When did you last notice the air where you live?"},
+ {q:"What share of adults don't meet the recommended levels of physical activity?",options:["About 11%","About 31%","About 51%","About 71%"],answer:1,proof:"The World Health Organization puts it at 31%.",url:"https://www.who.int/news-room/fact-sheets/detail/physical-activity",src:"Check it at the World Health Organization",about:"parks and sport",ask:"Where did you last walk or play just for the joy of it?"}];
+function dayNumber(){return Math.floor(Date.parse(today+"T00:00:00Z")/86400000)}
+function newsLink(cc,about){
+ var here=names.of(cc);$("newsHead").textContent="News from "+here+" about "+about;
+ $("newsGo").href="https://news.google.com/search?hl=en-GB&q="+encodeURIComponent(here+" "+about);
+ $("newsGo").textContent="Open Google News for "+here}
+function show(cc,x){
+ $("q").textContent=x.q;$("data").href=x.url;$("data").textContent=x.src;newsLink(cc,x.about);
+ $("own").textContent="Want to look after the "+names.of(cc)+" page? Translate it or suggest better questions.";
+ x.options.forEach(function(o,i){var b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=function(){
+  if(!$("result").hidden)return;var right=i===x.answer;window.MINE=right?"r":"w";b.setAttribute("aria-pressed","true");
+  $("verdict").textContent=right?"Right!":"Not this time. It was: "+x.options[x.answer]+".";$("proof").textContent=x.proof;$("ask").textContent=x.ask;$("result").hidden=false;party(right,$("result"));
+  if(inc){$("theirs").textContent=(inc[1]==="b"?"They played yours and sent one back. ":"")+"Them: "+(inc[2]==="r"?"got it right":"missed it")+". You: "+(right?"got it right":"missed it")+". Their challenge to you: "+DARES[+inc[3]];$("theirs").hidden=false}};$("opts").appendChild(b)})}
+function local(cc,area,t,p){
+ var here=names.of(cc),where=area.code===cc?here:area.name;
+ if(area.code!==cc){$("note").textContent="No suitable figures for "+here+", so this question is about "+area.name+".";$("note").hidden=false}
+ show(cc,{q:"In "+where+", how did "+t.label+" change between "+p.y0+" and "+p.y1+"?",options:OPTIONS,answer:p.answer,proof:p.proof,
+  url:"https://data.worldbank.org/indicator/"+t.code+"?locations="+encodeURIComponent(area.link||cc),src:"Check it at the World Bank",about:t.about,ask:t.ask})}
 function loadPuzzle(cc,mine){
- var n=Math.floor(Date.parse(today+"T00:00:00Z")/86400000),here=names.of(cc);
- $("q").textContent="Loading the figures.";$("opts").textContent="";$("result").hidden=true;$("note").hidden=true;$("news").textContent="";$("newsState").textContent="Looking.";$("newsState").hidden=false;$("theirs").hidden=true;dare=-1;$("story").value="";$("share").disabled=true;$("shared").textContent="";dareButtons();
- function fail(why){if(mine!==turn)return;loadNews(cc,mine,null);PROBLEMS.push("Figures for "+here+": the World Bank "+why);
-  $("q").textContent="The figures didn't load: the World Bank "+why+".";retry($("opts"),cc)}
- function tryArea(area,tries,rest){
-  if(tries>=TOPICS.length){if(rest.length)rest[0]();else{loadNews(cc,mine,null);PROBLEMS.push("No figures at all for "+here);$("q").textContent="No suitable figures for "+here+" right now. Try another country.";retry($("opts"),cc)}return}
+ var n=dayNumber(),here=names.of(cc);
+ $("q").textContent="Loading the question.";$("opts").textContent="";$("result").hidden=true;$("note").hidden=true;$("theirs").hidden=true;
+ dare=-1;$("story").value="";$("share").disabled=true;$("shared").textContent="";dareButtons();
+ function builtin(why){if(mine!==turn)return;PROBLEMS.push("No local figures for "+here+(why?": the World Bank "+why:""));
+  $("note").textContent="Local figures for "+here+" aren't available right now, so here is a question about the whole world.";$("note").hidden=false;
+  show(cc,BUILTIN[n%BUILTIN.length])}
+ function pick(rowsFor,area){for(var i=0;i<TOPICS.length;i++){var t=TOPICS[(n+i)%TOPICS.length],p=puzzle(rowsFor(t.code));if(p){local(cc,area,t,p);return true}}return false}
+ function fromFile(file){
+  var areas=[{code:cc,name:here}],r=file&&file.regions&&file.regions[cc];
+  if(r)areas.push({code:r.id,name:"the "+r.name+" region",link:r.link});areas.push({code:"WLD",name:"the world as a whole",link:"1W"});
+  return areas.some(function(area){var d=file&&file.data&&file.data[area.code];if(!d)return false;
+   return pick(function(code){return Object.keys(d[code]||{}).map(function(y){return {date:y,value:d[code][y]}})},area)})}
+ function live(tries){
   var t=TOPICS[(n+tries)%TOPICS.length];
-  getJson("https://api.worldbank.org/v2/country/"+area.code+"/indicator/"+t.code+"?format=json&per_page=60&date="+(+today.slice(0,4)-20)+":"+today.slice(0,4)).then(function(j){
+  getJson("https://api.worldbank.org/v2/country/"+cc+"/indicator/"+t.code+"?format=json&per_page=60&date="+(+today.slice(0,4)-20)+":"+today.slice(0,4)).then(function(j){
    if(mine!==turn)return;var p=puzzle(j[1]||[]);
-   if(!p){tryArea(area,tries+1,rest);return}
-   if(area.code!==cc){$("note").textContent="No suitable World Bank figures for "+here+", so this question is about "+area.name+".";$("note").hidden=false;PROBLEMS.push("Used "+area.name+" instead of "+here)}
-   show(area,t,p);loadNews(cc,mine,t)}).catch(function(why){fail(typeof why==="string"?why:"sent something unexpected")})}
- function world(){tryArea({code:"WLD",name:"the world as a whole",link:"1W"},0,[])}
- function region(){getJson("https://api.worldbank.org/v2/country/"+cc+"?format=json").then(function(j){
-   if(mine!==turn)return;var r=j[1]&&j[1][0]&&j[1][0].region;
-   if(r&&/^[A-Z]{3}$/.test(r.id))tryArea({code:r.id,name:"the "+r.value.trim()+" region",link:r.iso2code},0,[world]);else world()}).catch(function(why){fail(typeof why==="string"?why:"sent something unexpected")})}
- function show(area,t,p){
-  $("q").textContent=(area.code===cc?"In "+here:"In "+area.name)+", how did "+t.label+" change between "+p.y0+" and "+p.y1+"?";
-  $("data").href="https://data.worldbank.org/indicator/"+t.code+"?locations="+encodeURIComponent(area.link||cc);
-  OPTIONS.forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){
-   if(!$("result").hidden)return;var right=i===p.answer;window.MINE=right?"r":"w";b.setAttribute("aria-pressed","true");
-   $("verdict").textContent=right?"Right!":"Not this time. It was: "+OPTIONS[p.answer]+".";$("proof").textContent=p.proof;
-   $("ask").textContent=t.ask;$("own").textContent="Want to look after the "+here+" page? Check its headlines, translate it or suggest better questions.";$("result").hidden=false;party(right,$("result"));
-   if(inc){$("theirs").textContent=(inc[1]==="b"?"They played yours and sent one back. ":"")+"Them: "+(inc[2]==="r"?"got it right":"missed it")+". You: "+(right?"got it right":"missed it")+". Their challenge to you: "+DARES[+inc[3]];$("theirs").hidden=false}};$("opts").appendChild(b)})}
- tryArea({code:cc,name:here},0,[region])}
-function loadNews(cc,mine,topic){
- var name=NEWSNAME[cc]||names.of(cc).toLowerCase().replace(/[^a-z]/g,""),here=names.of(cc);
- $("news").textContent="";$("newsState").textContent="Looking.";$("newsState").hidden=false;
- $("newsHead").textContent="Recent headlines from "+here+(topic?" about "+topic.about:"");
- getJson("https://api.gdeltproject.org/api/v2/doc/doc?mode=ArtList&format=json&maxrecords=75&timespan="+(topic?"2w":"3d")+"&query="+encodeURIComponent("sourcecountry:"+name+" sourcelang:english"+(topic?" "+topic.q:""))).then(function(j){
-  if(mine!==turn)return;var top=rank(j.articles||[]);
-  if(!top.length){
-   if(topic){$("newsState").textContent="Nothing found on "+topic.about+". Looking for other headlines.";
-    setTimeout(function(){if(mine===turn)loadNews(cc,mine,null)},6000);return}
-   PROBLEMS.push("No headlines for "+here);$("newsState").textContent="No English-language headlines found for "+here+" just now. Some countries have few, and our filter removes others.";return}
-  $("newsState").hidden=true;
-  top.forEach(function(a){var li=document.createElement("li"),l=document.createElement("a");l.rel="noopener";l.href=a.url;l.textContent=a.title;li.appendChild(l);
-   li.appendChild(document.createTextNode(" ("+a.domain+(a.n>1?", similar in "+a.n+" outlets":"")+") "));
-   var r=document.createElement("button");r.type="button";r.className="report";r.textContent="Report";
-   r.onclick=function(){FLAGGED.push({title:a.title,url:a.url,domain:a.domain});li.textContent="Reported and hidden for this visit. Send your feedback below so we hear about it."};
-   li.appendChild(r);$("news").appendChild(li)})
- }).catch(function(why){if(mine!==turn)return;why=typeof why==="string"?why:"sent something unexpected";PROBLEMS.push("Headlines for "+here+": the news service "+why);
-  $("newsState").textContent="Headlines didn't load: the news service "+why+". ";retry($("newsState"),cc)})}
+   if(p)local(cc,{code:cc,name:here},t,p);else if(tries<2)live(tries+1);else builtin("")}).catch(function(why){builtin(typeof why==="string"?why:"sent something unexpected")})}
+ STORED.then(function(file){if(mine!==turn)return;if(!fromFile(file))live(0)})}
 function dareButtons(){var box=$("dares");box.textContent="";DARES.forEach(function(d,i){var b=document.createElement("button");b.type="button";b.textContent=d;b.setAttribute("aria-pressed","false");
  b.onclick=function(){dare=i;Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed",String(x===b))});$("share").disabled=false};box.appendChild(b)})}
 function go(cc){turn++;loadPuzzle(cc,turn)}

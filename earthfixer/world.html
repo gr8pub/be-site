@@ -4,19 +4,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.worldbank.org https://api.gdeltproject.org; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.worldbank.org; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your country today</title>
-<meta name="description" content="A daily puzzle about your own country, from World Bank figures, with this week's headlines from its outlets.">
+<meta name="description" content="A daily puzzle about your own country, from World Bank figures, with a link to its news.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
 <h1>Your country today</h1>
-<p><strong>How this page works:</strong> a script builds it when you open it, from World Bank figures and from headlines other people publish. We don't choose or check them before you see them, so what appears is outside our control. We give no warranty that it is right, complete or suitable. <a href="#check">Check it yourself with the prompt at the end</a>.</p>
+<p><strong>How this page works:</strong> a script builds it when you open it, from figures other organisations publish. We don't check them before you see them, and news links go to outside sites we don't control. We give no warranty that it is right, complete or suitable. <a href="#check">Check it yourself with the prompt at the end</a>.</p>
 <a class="big" href="#game"><picture><source srcset="quiz-still.png" media="(prefers-reduced-motion: reduce)"><img src="quiz.gif" alt="" width="56" height="56"></picture><span>Play the quiz and pass it on</span></a>
 <a class="big" href="index.html"><picture><source srcset="join-still.png" media="(prefers-reduced-motion: reduce)"><img src="join.gif" alt="" width="56" height="56"></picture><span>Join us or volunteer</span></a>
 <p><label for="country">Country</label><br><select id="country"></select></p>
@@ -50,10 +50,9 @@
 <div id="chain" aria-live="polite"></div>
 </section>
 <section id="newsBox">
-<h2 id="newsHead">Recent headlines</h2>
-<p class="mute" id="newsState">Looking.</p>
-<ul id="news"></ul>
-<p class="mute">Picked by a program from English-language outlets, ranked by how many carry a similar story. Nobody here has checked them. Open them, and ask who counted.</p>
+<h2 id="newsHead">News</h2>
+<p><a id="newsGo" rel="noopener" href="https://news.google.com/">Open Google News</a></p>
+<p class="mute">This opens Google News, which chooses and orders what you see. Nobody here has checked it. Ask who counted.</p>
 </section>
 <section id="check">
 <h2>Check it before you believe it</h2>
@@ -61,7 +60,7 @@
 <textarea id="prompt" rows="8" readonly aria-label="Checking prompt"></textarea>
 <button type="button" class="go" id="copyPrompt">Copy the prompt</button>
 <h2>Tell us what's wrong</h2>
-<p class="mute">Press "Report" beside a headline, add a note if you like, then send. Nothing reaches us unless you send it. We check before we block any outlet.</p>
+<p class="mute">Saw something wrong or misleading? Add a note, with the link if you have it, then send. Nothing reaches us unless you send it.</p>
 <p><strong>We will read everything you send us, but we can't promise to reply to everyone: this is a side hobby. Want to volunteer and help? Tell us in the Telegram group or the LinkedIn group.</strong></p>
 <p><label for="comment">Your note</label><br><textarea id="comment" rows="3"></textarea></p>
 <button type="button" class="go" id="send">Send feedback</button>
@@ -69,16 +68,15 @@
 <p class="mute" id="sent" aria-live="polite"></p>
 </section>
 <footer class="mute">
-<p>Your country is worked out on your own device. To fetch figures and headlines, your browser contacts the World Bank and the GDELT Project, which can see your internet address, as any website can. We store nothing.</p>
-<p>Figures: <a rel="noopener" href="https://data.worldbank.org/">World Bank open data</a>. Headlines: <a rel="noopener" href="https://www.gdeltproject.org/">the GDELT Project</a>.</p>
+<p>Your country is worked out on your own device. If our own copy of the figures is missing, your browser asks the World Bank, which can see your internet address, as any website can. We store nothing.</p>
+<p>Figures: <a rel="noopener" href="https://data.worldbank.org/">World Bank open data</a>.</p>
 <p><a href="play.html">This week's checked story</a></p>
 </footer>
 </main>
-<script src="zones.js"></script>
-<script src="party.js"></script>
-<script src="chain.js"></script>
-<script src="blocklist.js"></script>
-<script src="world.js"></script>
-<script src="report.js"></script>
+<script src="zones.js?v=7"></script>
+<script src="party.js?v=7"></script>
+<script src="chain.js?v=7"></script>
+<script src="world.js?v=7"></script>
+<script src="report.js?v=7"></script>
 </body>
 </html>
