@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Half</title>
+<meta name="description" content="A one-minute fact puzzle from official figures, how two outlets told it, and one small thing to do with someone.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<h1>Today's Half</h1>
+<p><strong>How this page works:</strong> we write this story by hand with AI help and link our sources. It can still be wrong, and we give no warranty. <a href="#check">Check it yourself with the prompt at the end</a>.</p>
+<p class="mute">Story 1, 11 December 2026. The same puzzle for everyone. About a minute. A first test story.</p>
+
+<details id="got"><summary>Someone sent you a message? Paste it here</summary>
+<label class="mute" for="in">Their message or code</label>
+<textarea id="in" rows="3"></textarea>
+<button id="use">Open it</button><p class="mute" id="bad" aria-live="polite"></p></details>
+
+<section id="loop" hidden aria-live="polite" tabindex="-1"><h2 id="loopH"></h2><p id="loopP"></p></section>
+
+<section id="s1">
+<h2>1. Your gut</h2>
+<p>Since just before the pandemic (2017 to 2019), how has life expectancy at birth changed for men in the UK?</p>
+<div id="opts" role="group" aria-label="Your answer">
+<button aria-pressed="false">About 1 year shorter</button>
+<button aria-pressed="false">About 3 weeks longer</button>
+<button aria-pressed="false">About 1 year longer</button>
+<button aria-pressed="false">About 3 years longer</button>
+</div>
+<p>How sure are you?</p>
+<div id="sure" role="group" aria-label="How sure you are">
+<button aria-pressed="false">A bit</button><button aria-pressed="false">Fairly</button><button aria-pressed="false">Very</button>
+</div>
+<button class="go" id="lock" disabled>Lock it in</button>
+</section>
+
+<section id="s2" hidden>
+<h2 tabindex="-1">2. Find the proof</h2>
+<p>Official figures came out on 10 December 2026. Which line answers the question? Read carefully.</p>
+<div id="lines">
+<button>A. Women, at birth: 83.3 years, 13 weeks more than in 2017 to 2019.</button>
+<button>B. Men, at birth: 79.4 years, 3 weeks more than in 2017 to 2019.</button>
+<button>C. Men, at age 65: a further 18.9 years, 13 weeks more than in 2017 to 2019.</button>
+</div>
+<p class="mute">Office for National Statistics figures for 2023 to 2025, in our words.</p>
+</section>
+
+<section id="s3" hidden aria-live="polite">
+<h2 tabindex="-1">3. What's true</h2>
+<p id="verdict"></p>
+<p><strong>About 3 weeks longer.</strong> Line B is the proof. It's still the highest the ONS has recorded.</p>
+<p><strong>What it doesn't tell you:</strong> how long you will live. It's an average built from death rates in 2023 to 2025. One good period isn't yet a long-term trend.</p>
+<p><a rel="noopener" href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2023to2025">Check it yourself at the Office for National Statistics</a></p>
+<p class="mute">Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</section>
+
+<section id="s6" hidden>
+<h2>Same story, different leads</h2>
+<h3>Where they agree</h3>
+<p>UK life expectancy at birth for 2023 to 2025 is the highest in this series: 83.3 years for women and 79.4 for men.</p>
+<h3>Press Association, in the Irish News</h3>
+<p>Leads on the record and the recovery since the pandemic. Names the areas with the highest and lowest figures and adds a health think tank's view that the gaps are wide. <a rel="noopener" href="https://www.irishnews.com/news/uk/life-expectancy-in-uk-hits-record-high-for-both-males-and-females-HTXYVGFGLNPUFD73G624QQAAFM/">Read it</a></p>
+<h3>Taylor Tailored</h3>
+<p>Leads on the record and puts the widening gap between areas in the headline. Cites the official releases and BBC News. <a rel="noopener" href="https://www.taylortailored.co.uk/uk-news/uk-life-expectancy-record-high-north-south-divide">Read it</a></p>
+<h3>Not known yet</h3>
+<p>Whether this is a lasting improvement. The statisticians are reported as saying it's too early to tell.</p>
+<h3>Ask of any story</h3>
+<p>Who counted? Compared with when? Does the headline say more than the figures do?</p>
+<p class="mute">We don't score outlets as left or right. These are our short descriptions; read the originals and judge for yourself.</p>
+</section>
+
+<section id="s4" hidden>
+<h2 id="h4">4. The other half: send it on</h2>
+<p id="pickText">Pick one small challenge to send with the puzzle, to someone you know.</p>
+<div id="dares" role="group" aria-label="Challenge to send">
+<button aria-pressed="false">Ring or visit someone you haven't spoken to in a month.</button>
+<button aria-pressed="false">Take a ten minute walk and tell me one thing you noticed.</button>
+<button aria-pressed="false">Share one dish you love and who taught you.</button>
+</div>
+<button class="go" id="copy" disabled>Copy my message</button>
+<p id="msg"></p>
+<p class="mute" id="copied" aria-live="polite">Paste it into any chat. Your answer stays hidden until they've had their own go.</p>
+</section>
+<section id="s5" hidden>
+<h2>5. From the world's news: myth or true?</h2>
+<p>The 2026 Nobel prizes were handed out on 10 December. Einstein's own Nobel Prize was for relativity.</p>
+<div id="myth" role="group" aria-label="Myth or true"><button aria-pressed="false">Myth</button><button aria-pressed="false">True</button></div>
+<div id="mythA" aria-live="polite" hidden>
+<p id="mythV"></p>
+<p>The official record gives it for his services to theoretical physics, especially the law of the photoelectric effect. He received the 1921 prize in 1922.</p>
+<p><a rel="noopener" href="https://www.nobelprize.org/prizes/physics/1921/summary/">Check it yourself at NobelPrize.org</a></p>
+</div>
+</section>
+<section>
+<h2>Write to us</h2>
+<p>We will read everything you send us, but we can't promise to reply to everyone: this is a side hobby. Want to volunteer and help? Tell us in the Telegram group or the LinkedIn group.</p>
+</section>
+<section id="check">
+<h2>Check this story</h2>
+<p>Copy the words below into an AI tool that can open links, then open the sources yourself.</p>
+<p><em>Check the story on this page (paste the page address after this). Open each linked source and say whether it really says what the page says. Say who counted, and when. Find one independent source that agrees or disagrees, and say what is missing. If you cannot open something, say so and do not guess.</em></p>
+</section>
+<footer class="mute">
+<p>This page sets no cookies and collects nothing about you. The company that hosts it may keep ordinary server logs. Scores are just for fun and aren't saved.</p>
+<p>Feeling lonely? The NHS has <a rel="noopener" href="https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/">advice and places to get help</a>.</p>
+<p>Spotted a mistake? Tell us in the <a href="index.html">EarthFixer groups</a>.</p>
+<p>A Be.Gr8.pub experiment, built with help from Claude, an AI.</p>
+</footer>
+</main>
+<script src="party.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

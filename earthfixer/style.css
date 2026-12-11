@@ -1,0 +1,25 @@
+:root{--bg:#fbf7ef;--card:#fff;--ink:#1f2330;--mute:#5b6072;--line:#d9d2c3;--acc:#1d5c63;--onacc:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161c;--card:#1d2029;--ink:#eef0f6;--mute:#a9afc0;--line:#343947;--acc:#7fd0d8;--onacc:#0b1b1d}}
+:root[data-theme=dark]{--bg:#14161c;--card:#1d2029;--ink:#eef0f6;--mute:#a9afc0;--line:#343947;--acc:#7fd0d8;--onacc:#0b1b1d}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-top:1rem}
+h1{margin:0;font:700 1.9rem Georgia,serif}h2{font-size:1.1rem;margin:0 0 .7rem}
+.mute{color:var(--mute);font-size:.9rem}[hidden]{display:none!important}a{color:var(--acc)}
+button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:2px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.45rem 0;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);font-weight:700}button:focus-visible{outline:3px solid var(--acc)}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700;text-align:center}button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+textarea{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere}
+h3{font-size:1rem;margin:1rem 0 .2rem}h3+p{margin-top:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--card);padding:.5rem}
+select{font:inherit;width:100%;padding:.5rem;border-radius:10px;background:var(--card);color:inherit;border:2px solid var(--line)}li{margin:.4rem 0;overflow-wrap:anywhere}
+.card{border-top:2px solid var(--line);margin-top:1rem}
+.confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media (prefers-reduced-motion:no-preference){
+.pop{animation:pop .6s ease-out}.shake{animation:shake .45s ease-in-out}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}.tabs button{width:auto;flex:1 1 40%}
+.report{width:auto;display:inline-block;padding:.2rem .6rem;font-size:.85rem;min-height:0}textarea{width:100%;box-sizing:border-box}
