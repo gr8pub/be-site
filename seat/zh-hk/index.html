@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-HK" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留咗個位畀你</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="留咗個位畀你">
+<meta property="og:site_name" content="留咗個位畀你">
+<meta property="og:description" content="我留咗個位畀你。每日五分鐘嘅飯枱遊戲：一個小解謎、三題估吓你識嘅人，同一樣值得講出口嘅嘢。">
+<meta name="description" content="我留咗個位畀你。每日五分鐘嘅飯枱遊戲：一個小解謎、三題估吓你識嘅人，同一樣值得講出口嘅嘢。">
+<meta property="og:url" content="https://be.gr8.pub/seat/zh-hk/">
+<meta property="og:image" content="https://be.gr8.pub/seat/zh-hk/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一張有節日氣氛嘅飯枱，有閃閃燈飾、一支蠟燭、一煲熱辣辣嘅嘢食，同一張留畀你嘅櫈">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="每日一場小型聚會遊戲：撳走圖案嘅解謎、三條關於你識嘅人嘅二揀一估估吓，再加一條可以傾嘅故事題。">
+<style>
+:root{--bg:#10251f;--card:#f6efe0;--ink:#1d211c;--accent:#b8402a;--gold:#e9b949;--soft:#5d6459}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:430px;margin:0 auto;padding:16px}
+header{color:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
+#main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
+h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
+button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+.go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
+.go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
+.choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
+.or{display:block;text-align:center;color:var(--soft);padding:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:2px solid transparent;background:#fff;font-size:26px;padding:0;min-width:0}
+.tile.want{border-color:var(--gold);background:#fff3cf}
+.status{font-weight:600;text-align:center} .quiet{color:var(--soft);font-size:15px}
+.card{font:600 21px/1.4 Georgia,serif;background:#fff;border-inline-start:5px solid var(--gold);padding:16px;border-radius:8px}
+.big{font-size:44px;text-align:center;margin:0;color:var(--accent)}
+details{margin-top:14px} summary{cursor:pointer;color:var(--accent)}
+.reveal{list-style:none;padding:0} .reveal li{border-top:1px solid #d8cfba;padding:10px 0} .talk{color:var(--accent)}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #9b957f;margin:4px 0}
+textarea{font-size:14px;resize:none;word-break:break-all}
+footer{color:#c9d3cc;font-size:13px;margin-top:12px}
+.how{padding-inline-start:20px;font-size:15px;margin:0 0 12px}
+.bar{height:10px;background:#e2d9c2;border-radius:6px;overflow:hidden;margin-bottom:10px} .fill{height:100%;width:0;background:var(--gold);transition:width .4s}
+.boardwrap{position:relative}
+.feedback{text-align:center;color:var(--accent);font-weight:600;min-height:1.5em;margin:0}
+.float{position:absolute;transform:translateX(-50%);font:700 30px Georgia,serif;color:var(--accent);text-shadow:0 0 6px #fff,0 0 6px #fff;pointer-events:none;animation:rise .9s ease-out forwards}
+.tile.pop{animation:pop .26s ease-in forwards} .tile.drop{animation:drop .3s ease-out} .tile.shake{animation:shake .3s}
+.bump{animation:bump .35s} .star{display:inline-block} .star.won{animation:bump .5s both}
+.behind{margin:10px 0;font-size:15px} .behind ul{padding-inline-start:20px} a{color:var(--accent)}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+@keyframes drop{from{transform:translateY(-14px);opacity:.2}}
+@keyframes rise{to{top:-40px;opacity:0}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes bump{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px} .dots span{width:9px;height:9px;border-radius:50%;background:#d8cfba} .dots .done{background:var(--gold)} .dots .now{background:var(--accent);transform:scale(1.4)}
+.slide{animation:slide .28s ease-out} .turn{animation:slide .4s ease-out both} .choice.small{padding:11px;margin-top:8px}
+.meters{list-style:none;padding:0} .meters .fill{display:block;transition:width .6s} .meters .bar{margin:4px 0 10px}
+.pill{padding:9px 18px;margin-inline-end:8px;border:2px solid var(--accent);background:#fff;color:var(--accent)} .pill[aria-pressed=true]{background:var(--accent);color:#fff}
+.legal{font-size:13px;color:var(--soft);border-top:1px solid #d8cfba;padding-top:10px;margin-top:16px} .seats{columns:2}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.crack{animation:crack .45s ease-out} .pill{margin-bottom:6px;margin-inline-end:6px;padding:9px 13px}
+@keyframes crack{0%{transform:scale(.6) rotate(-4deg);opacity:0}70%{transform:scale(1.05) rotate(1deg)}}
+.why{border-top:1px solid #d8cfba;margin-top:14px} .why h3{font:600 18px Georgia,serif;margin:12px 0 4px} .why p{margin:4px 0}
+.scene{margin:-6px -6px 14px} .scene svg{display:block;width:100%;height:auto}
+.flake{animation:fall 7s linear infinite} .bulb{animation:twinkle 2.6s ease-in-out infinite} .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite alternate}
+.glow{animation:twinkle 1.8s ease-in-out infinite} .steam{animation:steam 3s ease-in-out infinite} .steam.two{animation-delay:-1s} .steam.three{animation-delay:-2s}
+.saved{animation:twinkle 3s ease-in-out infinite} .spark{transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite}
+.courses li{animation:slide .45s ease-out both} .courses li:nth-child(2){animation-delay:.15s} .courses li:nth-child(3){animation-delay:.3s}
+@keyframes fall{to{transform:translateY(212px)}}
+@keyframes twinkle{50%{opacity:.45}}
+@keyframes flicker{from{transform:scale(.9,1.08) rotate(-3deg)}to{transform:scale(1.08,.94) rotate(3deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes spark{50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+.lang select{font:inherit;margin-inline-start:6px;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>留咗個位畀你</h1><span id="date"></span></header>
+<main id="main"><noscript>呢個遊戲要開啟 JavaScript 先玩到。</noscript></main>
+<footer><label class="lang">語言 <select id="lang"><option value="en" lang="en-GB">English</option><option value="fr" lang="fr-FR">Français</option><option value="de" lang="de-DE">Deutsch</option><option value="it" lang="it-IT">Italiano</option><option value="he" lang="he-IL">עברית</option><option value="zh-cn" lang="zh-CN">简体中文</option><option value="zh-hk" lang="zh-HK" selected>繁體中文（香港・廣東話）</option><option value="zh-tw" lang="zh-TW">繁體中文（台灣）</option><option value="sv" lang="sv-SE">Svenska</option><option value="da" lang="da-DK">Dansk</option><option value="nb" lang="nb-NO">Norsk bokmål</option><option value="fi" lang="fi-FI">Suomi</option><option value="is" lang="is-IS">Íslenska</option></select></label><p>試玩版：邊度壞咗、邊度好悶，話返畀傳呢個遊戲畀你嘅人知。唔使開帳戶，冇廣告，唔追蹤，乜都唔儲存。朋友連結會帶住你個名（如果你有填）同你揀嘅答案，所以請淨係傳畀你自己揀嘅人。飯枱代碼會帶住你個名同五個分數。</p></footer>
+</div>
+<script>
+const L = {"meta":{"code":"zh-hk","htmlLang":"zh-HK","dir":"ltr","name":"繁體中文（香港・廣東話）","days":["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],"months":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"dateFormat":"{month}{day}日 {weekday}"},"ui":{"title":"留咗個位畀你","searchDescription":"每日一場小型聚會遊戲：撳走圖案嘅解謎、三條關於你識嘅人嘅二揀一估估吓，再加一條可以傾嘅故事題。","noscript":"呢個遊戲要開啟 JavaScript 先玩到。","footer":"試玩版：邊度壞咗、邊度好悶，話返畀傳呢個遊戲畀你嘅人知。唔使開帳戶，冇廣告，唔追蹤，乜都唔儲存。朋友連結會帶住你個名（如果你有填）同你揀嘅答案，所以請淨係傳畀你自己揀嘅人。飯枱代碼會帶住你個名同五個分數。","languageLabel":"語言","sceneAlt":"一張有節日氣氛嘅飯枱，有閃閃燈飾、一支蠟燭、一煲熱辣辣嘅嘢食，同一張留畀你嘅櫈","friendTitle":"{name} 留咗個位畀你","friendTitleAnon":"有人留咗個位畀你","friendIntro":"佢答咗三條問題，仲估咗你會點答。你先答自己嗰份，再估返佢。","sitDown":"坐低","homeTitle":"三道菜，五分鐘","course1":"小遊戲（如果身邊啲人好悶）：清枱，一個小解謎，自己玩。","course2":"畀「萬事通」嘅你（記得睇吓氣氛）：估吓對方會揀乜。","course3":"一個故事或者一個笑話：值得講出口嘅嘢。","noTable":"未有飯局？約個人啦","todayMode":"今日玩法：{mode}。","start":"開始","skip":"直接答問題","whoTable":"你嗰枱有邊個？","research":"一齊定獨處？睇研究","back":"返去開頭","cookiesTitle":"幸運曲奇","cookiesIntro":"揀好辣度，想拆幾多個都得。","crack":"再拆一個 🥠","cookiesButton":"幸運曲奇 🥠","chilliWarn":"大辣會寸人。先當講緊自己咁讀一次，邊個冇心情就放過佢。","spiceLabel":"辣度","bellTitle":"換位鈴","bellButton":"換位鈴 🔔","bellIntro":"唔使代碼，唔使估。鈴一響，有人郁一郁，又有新話題。","bellEvery":"每 {mins} 分鐘","bellRunning":"每 {mins} 分鐘響一次。唔好熄個畫面，記得較大聲。","bellWait":"隨便坐。第一次鈴響先開始換位。","passFine":"唔想就跳過，冇問題。","stop":"停","inviteTitle":"首先，開返張枱","inviteIntro":"細細哋就得，兩個人都算。揀一樣，再親自傳畀某一個人。","inviteGroup":"搞啲乜","whenLabel":"幾時？","whenPlaceholder":"星期日下晝1點","invitationLabel":"邀請訊息","inviteMessage":"我打算搞{what}{when}。我留咗個位畀你。人嚟就得，唔使特登準備。如果你識得邊個本來要自己一個食飯，可以問下我帶唔帶得埋佢嚟。你嚟唔嚟得到？","inviteWhenJoin":"，時間係{when}","inviteGameLine":"飯枱小遊戲：","inviteSafety":"請識得嘅人，或者約喺公眾地方。唔好喺群組度公開你嘅地址。","preTitle":"今日想唔想熱鬧少少？","preIntro":"唔想都得。熱鬧又好，靜靜哋又好，各有各好。揀啱你嗰樣。","inviteSomeone":"約個人","goGame":"去玩遊戲","preCompanyH":"想有人陪","preCompany":"一項訪問了2000名英國成年人的調查發現，較常與他人一起進餐的人，自述較快樂，亦較信任他人。作者認為，因果方向是「由一起進餐通往彼此的連繫」（我們的翻譯）。單憑問卷調查無法證明這一點，他亦表示需要進行實驗。","preHesitantH":"仲猶豫緊","preHesitant":"在芝加哥，被要求與陌生人傾談的通勤人士，其旅程體驗比被要求獨自坐着的人更好，儘管另一些人原先的預測正好相反。正如作者所言，「近在咫尺的陌生人，慣常對彼此視而不見。」（我們的翻譯）這項研究的場景是火車和巴士，可不是面對你的姻親。","preQuietH":"唔太鍾意熱鬧","preQuiet":"獨處能令強烈的情緒（不論好壞）平靜下來；如果獨處是出於自己的選擇，亦可能紓緩壓力。用作者的話說，「獨處一般具有令情緒沉靜的效果」（我們的翻譯）。研究對象是學生，大部分只獨處了15分鐘。","preBookH":"咁本書呢？","preBook":"Keith Ferrazzi 與 Tahl Raz 合著的《Never Eat Alone》是一本關於商業人脈的書，並非研究。當中有一個想法值得借鏡：在你無事相求的時候，也主動聯絡別人。","preWaysH":"輕鬆啲開始（我哋嘅建議，唔係研究結果）","preWays":"約一個人好過約八個。講定幾點散。肩並肩做啲嘢，例如煮飯或者散步。之前或者之後，留十分鐘畀自己靜一靜。講「今日唔得」係可以嘅。","codeSummary":"我收到個代碼","codeLabel":"喺度貼上個訊息","codeOpen":"打開","codeNone":"個訊息入面搵唔到代碼。","boardLabel":"解謎棋盤","yourMove":"到你喇。","candle":"蠟燭","tileLabel":"{thing}，第 {row} 排，第 {col} 格","status":"{score}／{target} 分 · 仲有 {left} 步","onItsOwn":"嗰個孤零零得一個，唔扣步數。","plus":"+{points}。","plusBonus":"+{points}，大組合額外加咗 {bonus} 分。","targetReached":"達標喇！","noPoints":"呢啲冇分，不過個棋盤郁咗。","howTap":"撳兩個或以上打橫或打直相連嘅相同圖案。","howTapDiag":"撳兩個或以上打橫、打直或斜角相連嘅相同圖案。","howTapWrap":"撳兩個或以上打橫或打直相連嘅相同圖案（最左同最右兩邊當係相連）。","howOnly":"只有{a}同{b}有分（金邊嗰啲）。","howCandle":"組合旁邊嘅蠟燭會一齊計分。","howOthers":"其他圖案都清得：冇分，用一步，棋盤變個樣。","howBig":"五個或以上有分圖案一齊清，有額外分。","howRise":"今日啲格仔會向上浮。","behindSummary":"頭先係乜吸住你？","behindUsed":"今局用喺你身上嘅招：","goalH":"好近嘅目標。","goal":"目標 {target} 分，十步，仲有條慢慢填滿嘅進度條。","rewardH":"即時獎勵。","reward":"你有分嘅 {n} 步，每步都有彈跳效果同飄起嘅數字。最勁嗰步係 +{best}。","luckH":"運氣加技術。","luck":"新格仔嘅次序你睇唔到，但揀邊組仍然由你話事。","levelH":"一關等你過。","level":"今日嘅目標分，係電腦玩家試玩過同一個棋盤之後定嘅。","collectH":"小小收集。","collect":"有三粒星，等你有理由玩多次。","leftOut":"好多遊戲用嚟留住你，但呢度冇用嘅招：","soCloseH":"輸少少之後彈出嚟嘅「爭少少咋！」","soClose":"一項以57名 Candy Crush 玩家為對象的研究發現，僅僅差一點的失敗是最令人沮喪的結果，亦令人更想繼續玩下去。","livesH":"「生命值」同等候倒數。","daysH":"連續日數斷纜。","days":"成個星期冇玩，都唔會扣走任何嘢。","payH":"畀錢買步數。","pay":"冇嘢要買。","notifyH":"推送通知同限時優惠。","none":"一個都冇。","readStudy":"睇研究原文（Larche 等人，2017）","starsLabel":"3 粒星之中攞到 {n} 粒","cleared":"清晒枱喇","goodGo":"玩得唔錯","resultLine":"你攞到 {score} 分，今日目標係 {target} 分。","next":"下一道菜","again":"再玩呢局","youQ":"講你自己：第 {n}／3 題","guessThemQ":"估吓佢：第 {n}／3 題","guessNameQ":"估吓 {name}：第 {n}／3 題","moreYou":"邊樣似你多啲？","whichNamePick":"{name} 揀咗邊樣？","whichTheyPick":"佢揀咗邊樣？","whichWouldPick":"心入面揀定你要傳畀邊個。佢會揀邊樣？","or":"定係","differentQs":"換三條題目","youGuessed":"你估係：{choice}。","askThem":"問吓佢：「{question}」","findTitle":"而家去揭曉","findIntro":"估就容易，開口問先至知多啲。由第一條開始，再追問一句「點解咁講嘅？」","storyOrJoke":"一個故事或笑話","sendThem":"傳畀佢","readTitle":"你估中 {name} {n}／3 題","readTitleAnon":"你估中佢 {n}／3 題","readYou":"{name} 估中你 {n}／3 題。","readYouAnon":"佢估中你 {n}／3 題。","revealLine":"你：{a}。{name}：{b}。","they":"佢","knew":"你一早知。","news":"原來係咁。","askQ":"問吓：「{question}」","oneStory":"一個故事","depthLight":"輕鬆題。","depthWarmer":"窩心題。","depthDeep":"交心題。","deeperBtn":"傾深入啲","lighterBtn":"返去輕鬆啲","another":"再嚟一個","tabStory":"故事題","tabJoke":"笑話 🥠","oneForTable":"送畀成枱人","oneForTableIntro":"讀出嚟，或者傳出去。幾時都可以跳過。","tabsLabel":"故事定笑話","passOn":"傳落去","messageLabel":"要傳送嘅訊息","pasteUnder":"將呢段貼喺「我收到個代碼」下面：","shareLineFriend":"我估中你 {n}／3 題。到你睇吓自己估成點：","shareLine":"我估咗你會揀乜。我有冇估中？","sendCopy":"傳送或複製","copiedOne":"複製咗。貼畀一個人啦。","copied":"複製咗。","selectCopy":"揀選上面嘅訊息，然後複製。","shareTitle":"留個位畀人","nameOptional":"你個名（可以唔填）","planMeal":"籌備飯局：邊個同枱？","done":"今日玩完","doneTitle":"清好枱，收工","doneText":"聽日會有新棋盤、新問題同新故事。錯過咗都冇任何損失。","legal":"純屬娛樂。本遊戲並非心理評估，亦無法預測任何人的行為。我們不就任何人的行為或儀態作出保證，並在法律容許的範圍內，不就飯局的進行情況承擔任何責任。","dig":"想深入啲：呢啲題目背後嘅公共領域題庫","ipipNote":"呢啲性格句子係我哋自行翻譯，未經效度驗證。","mixIntro":"快手撳十下（即係「大五」性格特質）。然後叫你啲客人照做，再將代碼傳返畀你，咁你就可以排出一枱又熱鬧又和氣嘅座位。","mixPrivacy":"只限成年人。自願參與。答案只留喺你部電話；代碼只帶住你個名同五個分數。","haveCodes":"我收到客人嘅代碼","tooFiddly":"嫌麻煩？用換位鈴啦","inBetween":"兩者之間","seatMessage":"我喺飯枱嘅座位（留咗個位畀你）。你都做一次，再傳返畀我：","seatCodeLabel":"你嘅客人代碼","yourSeat":"你嘅座位","sendToComing":"傳畀會嚟嘅人。收到嘅代碼愈多，個組合就愈夾。","yourName":"你個名","buildMine":"幫我排位","you":"你","guest":"客人","needGuest":"最少要加一個客人代碼（連你即係兩個人）。","tableN":"第 {n} 枱，跟呢個次序坐","seatOrder":"跟呢個次序坐","moreCodes":"將你嘅代碼傳畀多幾個人，個組合會更夾。","reportBack":"食完飯：回報一下","buildTitle":"排你嗰枱位","pasteGuests":"將客人嘅訊息一個接一個貼喺度。淨係加傳過代碼畀你嘅人。","seatThem":"安排座位","reportMessage":"飯局報告（留咗個位畀你）：{count} 人。熱鬧：{lively}。和氣：{civil}。座位安排有冇幫到手？{helped}。","reportLabel":"飯局報告","yes":"有","partly":"有少少","no":"冇","howWent":"頓飯食成點？","wasLively":"氣氛有冇熱鬧起嚟？","wasCivil":"有冇和和氣氣？","didHelp":"座位安排有冇幫到手？","sendReport":"傳畀分享遊戲畀你嘅人。入面冇任何人名。","tipNoTalkers":"呢枱冇天生嘅「咪霸」。帶個遊戲或者故事卡嚟啦。","tipManyTalkers":"好多人都好健談。傳住隻湯匙：邊個攞住，邊個先可以講。","tipFair":"講嘅同聽嘅都夠平均。叫個鍾意聽嘅人揀第一個故事。","tipDirect":"呢班人講嘢好直。講定一個今晚唔傾嘅話題。","tipFeelings":"情緒可能會幾高漲。兩道菜之間安排落街行個圈。","tipOrganisers":"好多統籌人才。每人派一樣嘢做就好。","ogDescription":"我留咗個位畀你。每日五分鐘嘅飯枱遊戲：一個小解謎、三題估吓你識嘅人，同一樣值得講出口嘅嘢。"},"inviteKinds":[["一餐有老火湯嘅飯","飲湯"],["一個有熱茶有甜嘢嘅茶聚","茶聚"],["一餐每人帶一味嘅晚飯","一人一味"],["一個帶埋保溫壺嘅散步局","散步"]],"swaps":["每隔一個人：向左移兩個位。","最高嗰兩位：互換座位。","煮飯嗰位：任揀一張櫈，原本坐嗰個坐返你個位。","全部人向右移一個位。","最年輕嘅成年人同最年長嗰位：互換座位。","枱頭同枱尾兩位：各自同中間嘅人換位。"],"tileNames":["橙","栗子","星星","鈴鐺","餅乾","車厘子"],"modeNames":["平常飯枱","斜角都算","大圓枱","燭光夜","麵包發酵"],"spice":["微辣","中辣","大辣"],"traits":[["健談","聽多過講","講多過聽"],["溫暖","直接","體貼"],["有條理","隨遇而安","井井有條"],["冷靜","感受強烈","處變不驚"],["好奇","務實","愛幻想"]],"items":["我係派對上嘅靈魂人物","我能夠體諒其他人嘅感受","有家務我會即刻做好","我好容易唔開心","我嘅想像力好豐富","我唔多講嘢","我對其他人唔係好有興趣","我成日將啲嘢搞到亂七八糟","我大部分時間都好放鬆","我對抽象嘅概念冇興趣"],"likert":["非常似我","有啲似我","一半半","唔太似我","完全唔似我"],"twists":["","用二十個字以內答。","由另一個人先估你嘅答案。","先用十歲嘅你嚟答，再用而家嘅你答。","聽嘅人可以追問一條，淨係一條。","加一個你從來冇提過嘅細節。","答完之後，將條問題交畀你揀嘅一個人。"],"tiers":[[["慢慢食個早餐","早早出發","你理想中朝早第一個鐘係點？"],["煮飯","食完洗碗","邊樣廚房功夫，你可以一世都唔再做？"],["重溫心水舊戲","睇套新戲","邊套戲你可以年年睇？點解係嗰套？"],["打電話","語音訊息","你最鍾意收到邊個嘅消息？你哋傾啲乜？"],["計劃好嘅出遊","冇計劃周圍行","邊次冇計劃嘅出遊最開心？"],["煮嘢時聽歌","煮嘢時靜靜哋","邊首歌會令你停低手頭上嘅嘢？"],["自己坐窗口位","坐喺吱吱喳喳中間","聚會時你鍾意坐邊？點解係嗰度？"],["親手整嘅禮物","舖頭揀嘅禮物","邊份禮物你留得最耐？"],["飯後行返段長路","飯後瞓晏覺","食完大餐之後，最完美嘅一個鐘係點過？"],["玩桌遊","玩啤牌","細個你玩得最多嘅係乜遊戲？"],["試吓嗰碟古怪嘢","食返熟悉嘅嘢","邊樣嘢食你好遲先識欣賞？"],["即刻執枱","坐低傾陣先","你有乜小習慣，好想有人留意到？"],["相片掛上牆","相片收喺盒","你最鍾意自己邊張相？"],["做主人家","做客人","邊個最令你有賓至如歸嘅感覺？佢點做到？"],["早啲到","熱鬧咗先到","探人時，乜嘢令頭十分鐘過得好自在？"],["睇書睇文","睇片睇劇","最近睇過乜嘢，到而家仲記住？"],["甜品","芝士配餅乾","邊種味道會即刻帶你返去某個地方？"],["海邊","樹林","想靜落嚟嘅時候，你腦海會出現邊個地方？"],["市集檔口","大百貨公司","你撞彩搵到過最好嘅嘢係乜？"],["落場跳舞","睇人跳舞","你上次扮鬼扮馬扮得好開心係幾時？"],["花園","廚房","屋企邊個角落最令你做返自己？"],["搭火車","坐私家車","邊一程路你到而家仲會同人講起？"],["寫張清單","記喺個腦","幾忙都好，有乜嘢你一定唔會唔記得？"],["朝早型","夜晚型","一日之中你幾時狀態最好？"],["大大場慶祝","靜靜哋慶祝","細個有好事發生，屋企人點樣慶祝？"],["收到一封信","有人突然上門","有人畀過你最窩心嘅驚喜係乜？"],["自己整返好","問識嘅人","你有乜本事，令人專登嚟搵你幫手？"],["煙花","星空","有乜嘢你只見過一次，到而家仲會諗起？"],["湯水","燒味","你最暖心嗰味嘢食，邊個整得最好？"],["幫人影相","入鏡影相","邊一刻你好想當時有人影低咗？"]],[["私底下讚你","當眾讚你","邊句讚賞你一直記到而家？"],["畀意見","淨係聽住","你卡住咗嘅時候，乜嘢先真係幫到你？"],["幫手做嘢","做嘢時陪住你","邊樣嘢如果有人喺身邊，做起嚟會輕鬆啲？"],["事先問過你","畀你一個驚喜","邊次有人完全睇通你？"],["陪你一個下晝","一份用心揀嘅禮物","有人畀過你乜嘢係唔使錢嘅？"],["成日問候","緊要關頭出現","重要時刻，邊個為你出現過？"],["教人一樣嘢","學一樣嘢","你好想學乜？想邊個教你？"],["保留傳統","創立新傳統","邊個傳統如果冇咗，你會唔捨得？"],["邊做嘢邊傾","面對面傾","你最好嘅對話通常喺邊度發生？"],["計劃將來","講舊時趣事","你最鍾意講邊個故事？講呢個故事令你得到啲乜？"],["一個知心好友","一大班朋友","有冇一個你估都估唔到會識到嘅朋友？點識㗎？"],["直講","婉轉啲講","有乜老實忠告，你好慶幸有人講咗畀你聽？"],["一齊做晒","分工合作","你幾時試過喺一隊好鍾意嘅團隊入面？"],["請佢上嚟你度","去佢屋企","點樣嘅屋企，令人探得好自在？"],["記得日子","記得細節","有人記住過你一件乜嘢小事？"],["喺旁邊打氣","捲起衫袖幫手","你而家努力緊啲乜，我可以幫你打氣？"],["一笑置之","傾清楚佢","有乜嘢當時笑唔出，而家可以笑返？"],["靜靜哋陪伴","熱熱鬧鬧","你幾時最想有人喺身邊？"],["做好一件事","玩得盡興","今年有乜嘢令你暗暗自豪？"],["主動打畀人","等人打嚟","你想同邊個重新聯絡？"],["煮飯畀人食","有人煮畀你食","喺你有需要嘅時候，邊個煮過嘢畀你食？"],["開口講多謝","用行動表示","你欠邊個一句多謝？為咗乜？"],["試啲大膽嘢","將一樣嘢練到好叻","如果冇人評分，你會想試乜？"],["做個靠得住嘅人","做個好玩嘅人","你鍾意人哋喺乜嘢事上面靠你？"],["問路","自己搵路","邊次蕩失路，結果反而好好？"],["即刻同人分享","自己消化吓先","有好事發生，你第一個話畀邊個知？"],["留返遲啲","而家就享受","有乜嘢你好慶幸冇拖到以後？"],["帶新手","做新手加入","你上次做新手係幾時？"],["重遊心愛舊地","去個新地方","如果我哋有一日時間，你會帶我去邊？"],["整返好佢","換個新嘅","你有乜嘢物件係有段故事嘅？"]],[["被人理解","被人欣賞","其他人通常睇漏咗你啲乜？"],["自己獨處","同自己人一齊","辛苦咗一個星期，乜嘢令你充返電？"],["唔開心就傾","畀你靜一陣先","我點樣睇得出你需要人陪？"],["回望過去","向前望","你出年期待啲乜？"],["人哋記得你善良","人哋記得你勇敢","邊次有人嘅好意改變咗你嗰一日？"],["主動幫人","開口搵人幫","如果開口好容易，你想人幫你啲乜？"],["留喺根嘅附近","出去闖","成長過程畀咗你啲乜，到而家仲用緊？"],["和和氣氣","大嗌一場再和好","有乜嘢你改變咗睇法？"],["清楚人哋點睇你","有人肯信住你先","你幾時感受過真正被信任？"],["做啲留得耐嘅嘢","令某人開心一日","你想喺身後留低啲乜？"],["被需要","被選中","你上次覺得自己屬於某度係幾時？"],["穩陣","驚喜","有乜嘢結果好過你原本擔心嘅？"],["原諒咗就算","傾清楚先算","對你嚟講，一句好嘅道歉係點？"],["珍惜老朋友","留位畀新朋友","邊段友情你想花多啲時間？"],["有人聽你講","有人氹到你笑","你上次覺得真係有人聽緊你係幾時？"],["忠告後生時嘅自己","聽後生自己嘅忠告","後生嗰個你，會為啲乜而開心？"],["帶頭","撐一個好嘅人","邊個你會跟佢去到邊都得？點解？"],["平靜嘅人生","豐富嘅人生","而家對你嚟講，美好嘅平常一日係點？"],["即刻出聲","睇準時機先講","邊次你好慶幸自己有出聲？"],["有人多謝你","有人再請你嚟","乜嘢令你覺得自己嘅付出冇白費？"],["教後生仔女","向佢哋學嘢","比你年輕嘅人令你見識到啲乜？"],["珍藏回憶","創造更多回憶","邊一日你想再過多次，睇仔細啲？"],["分享一個擔心","分享一個希望","有乜嘢希望你好少講出口？"],["為人撐住","畀人撐住你","邊個令你企得穩？"],["守住承諾","為咗善意通融一次","邊樣價值觀你點都唔會拎去交換？"],["講明自己想點","希望佢估到","你想人哋多啲問你啲乜？"],["完成開咗頭嘅事","展開夢想已久嘅事","仲有乜嘢你想試一次？"],["屋企係一個地方","屋企係一啲人","屋企對你嚟講代表乜？"],["靜靜哋送走今年","同一大班人倒數","今年有乜嘢你想保留落去？"],["因為故事被記住","因為行動被記住","邊個關於你嘅故事應該流傳落去？"]]],"stories":[["邊種氣味會即刻帶你返去某個地方？","你細個食過乜嘢，而家已經冇人整？","邊首歌你其實鍾意，但扮唔鍾意？","你最古怪嘅隱藏本事係乜？","以前邊間房，你到而家合埋眼都行得返一圈？","你第一樣用自己錢買嘅嘢係乜？","有邊句說話淨係你屋企人或者朋友圈先聽得明？","你最冇用嘅冷知識係乜？","邊件小事令你呢個星期好過咗？","你細個自創過乜嘢遊戲？","你信心爆棚咁煮過最難食嗰餐係乜？","你會帶訪客去邊個旅遊書冇寫嘅地方？","有乜嘢你一直信以為真，好遲先發現唔係？","邊件日常用品你最唔想唔見咗？","你第一份工係乜？教識你啲乜？","如果聽日一定要開舖，你會賣乜？","你心底裏覺得邊個季節係屬於你嘅？點解？","你細個屋企有乜規矩，外人覺得好奇怪？","你執到過或者搵到過最好嘅嘢係乜？","邊套戲或者邊本書嘅對白，你不知不覺會掛喺口邊？","你喺派對上嘅招牌動作係乜？","你八歲嗰陣想做乜？","你記得細個最長嘅一程路係去邊？","邊隻寵物（自己或者人哋嘅）你到而家仲掛住？","家庭聚會嘅時候，你次次最後都做緊乜？","有乜小小奢侈，你一定會力撐？","你最開心嗰日係乜天氣？","你有過乜花名？邊個起㗎？","雪櫃得返少少嘢，你都整到啲乜？","你唔使使錢但玩得最開心係邊次？"],["邊個教過你一樣你到而家每個星期都用嘅嘢？","今年你喺乜嘢事上改變咗睇法？","邊個陌生人幫過你一次，你仲記得？","有乜嘢你比一年前叻咗？","如果可以，你會救返邊個傳統？","你上次真心為在座某位或者屋企人自豪係幾時？","有乜忠告你當時唔聽，後來好後悔？","有乜嘢你試過一次，想再試？","你想收到邊個嘅消息？係乜嘢令你遲遲冇打畀佢？","人哋成日誤會你份工或者你嘅日常啲乜？","邊件難捱嘅事，原來好有用？","如果有成個月完全得閒，你會做乜？","你公公婆婆、爺爺嫲嫲（或者同佢哋年紀相若嘅人）做過乜令你好佩服？","邊個朋友係完全撞彩先識到？","有乜嘢你已經唔再擔心？","有乜嘢你好想早啲開口問咗某人？","邊次計劃泡湯，反而帶嚟好事？","乜嘢令你做到唔記得時間？","你住嗰區有乜問題，你會第一時間解決？","邊句讚賞你永遠唔會忘記？","做新人嗰陣，你學到啲乜？","你想喺街坊之間以乜嘢出名？","你錫嘅人有邊個習慣，你不知不覺學咗？","有乜嘢喺人哋眼中好小事，但你要好大勇氣先做到？","如果要對住一班人教一個鐘，你會教乜？","邊個地方出乎意料咁令你覺得似屋企？","出年你想要多啲乜？","今年邊個令你笑得最多？","有邊件事你想做埋佢？","邊次你仲未覺得自己準備好，已經有人信任你？"],["如果今晚可以，你想多謝邊個？多謝乜？","你希望你識得最細嗰位，永遠唔使撞晒板先學識啲乜？","你幾時感受過自己真正屬於一個地方或者一班人？","你想在座嘅人多啲問你乜嘢？","你心入面揹住啲乜，分享咗會輕鬆啲？講到邊就邊，隨你。","邊一刻你想再經歷一次，淨係為咗睇清楚啲？","同十年前比，而家美好嘅一日係點樣？","你原諒咗乜嘢，連自己都意外？","你欣賞你左手邊嗰位，或者傳呢個畀你嘅人啲乜？","有乜希望你好少講出口？","邊個相信過你？佢點樣表現出嚟？","講起你嘅善良，你希望人哋點講？","有乜對你好重要嘅事，你一直拖緊？","你上次覺得真係有人用心聽你講係幾時？","艱難嘅一年畀咗你啲乜？","為咗後來嘅人，你會守護啲乜？","邊段友情你想修補或者重新開始？","你感激後生嘅自己做過啲乜？","屋企對你嚟講代表乜？","周圍好嘈好亂嘅時候，你喺邊度搵到平靜？","如果知道實會有人幫手，你會做乜？","邊樣價值觀係屋企傳落嚟，邊樣係你自己揀？","近排有乜問題一直喺你心入面打轉？","今個佳節有邊個孤零零，呢班人可以預埋佢？","有乜小小舉動可以令人開心成個星期？你做唔做到？","在座有邊個為你做過啲嘢，佢可能唔知對你好緊要？","關於今日，你想記住啲乜？","邊次你發現自己原來咁堅強，連自己都嚇一跳？","一年之後，你想有人問你乜嘢？","有乜好事係由一次傾偈開始？"]],"jokes":[["今晚會有人叫你「食多啖啦」，呢一啖會食足半個鐘。","打邊爐時你落嘅嗰粒牛丸，會自己搵到新主人。","你嘅飯後晏覺，已獲全枱一致通過。","揀台嗰陣大家好講民主，直到遙控器落到你手。","你影嘅火鍋靚相，張張都係蒸氣。","全盒入面最後嗰粒糖蓮子，都掛住緊你。","你會講「我唔餓喇」，然後親自監督成碟蘿蔔糕。","湯圓會唔會爆餡，係今晚最大懸念。","盆菜最底嗰件蘿蔔先係真主角，而你一定搵到佢。","你今日跌低嘅瓜子殼，會陸續出土到三月。","玩飛行棋你爭一步就返到終點，呢一步你會擲足成晚。","你用公筷嘅決心，可以維持足足三分鐘。","你著住三件衫嚟打邊爐，第二輪就知咩叫失策。","今日運動量：企起身夾對面嗰碟餸，再坐返低。","有人好鍾意你煮嗰味餸，鍾意到想問清楚究竟係乜。","你包禮物嘅秘訣：一份信心，加成卷膠紙。","坐近上菜位嗰個，今晚嘅身份係半個侍應。","碟餸剩返最後一件，全枱人會突然好有禮貌。","走嗰陣你會收到一盒餸，個盒你出年先還到。","雪櫃會出現三盒「聽日食」，但冇人知係邊個聽日。"],["你話「講件好短嘅事」，啲湯就知自己要翻熱。","洗碗時間一到，你就喺廁所展開深度思考。","你話「好鍾意呀」嗰份禮物，已經諗緊下一站去邊。","你話幫手試味，試到上枱嗰陣得返半碟。","你會朗讀一次遊戲規則，然後照自己嗰套玩。","你話「少少就得喇」，手上面攞住個湯碗。","家庭群組以外，仲有另一個群組。你慢慢諗吓。","你唔係拗緊，你只係大聲啲咁講多次。","你部電話剩返9%，你嘅耐性都係。","首歌你淨係識副歌，主歌全程靠郁嘴。","你話今晚唔碌電話，呢句係你一路碌一路講。","買返嚟嘅糖水，你會好自然咁認咗係自己煲。","你帶嚟滿滿嘅氣氛，然後喺梳化瞓著咗。","你話唔使送禮物，其實係考緊大家。","「玩埋呢鋪就走」，呢句你仲會講多四次。","打邊爐你負責指揮，落料洗菜就全部交畀人。","你講「就到喇」，即係啱啱開始搵鎖匙。","影大合照你話「求其啦」，然後要求影多八次。","你話幫手睇住個爐，結果睇住嘅係部電話。","開窗大戰再添傷亡，今次輪到你件冷衫。"],["邀請訊息要寫埋幾點散水，就係因為你。","你煮嘢好有膽色，不過個煙霧感應器更有膽色。","你嗰個故事講得太多次，隻貓都識接下一句。","你包嘅禮物，睇落好似啱啱打輸交。","你唔係壓軸登場，你純粹係遲到。","人哋入屋帶嚟歡樂，你入屋就幫人重新執雪櫃。","你切年糕嗰個手勢，好似同佢有舊怨。","你唱K嘅實力，隔籬屋已經深入了解。","你話「我冇瞓著」嗰陣，對眼都未擘開。","玩有口難言你都要出貓，仲要出得好渣。","你嘅「拿手菜」好出名，不過出名嘅原因有啲唔同。","你話長話短說。大家好欣賞你咁樂觀。","全家投票通過：垃圾你倒。","你出手整完個 Wi-Fi，成間屋返咗去石器時代。","你從來未斟過茶畀人，個茶壺可以作證。","你嗰副「撲克臉」，根本係一份天氣報告。","你喺火鍋入面撈肥牛嘅速度，夠資格出賽。","你行自助餐嘅路線，周密過行軍佈陣。","你叫人「放低電話傾吓偈」，跟住自己覆訊息覆足成晚。","你係冇人叫過嘅劇情大反轉，不過我哋照樣留咗個位畀你。"]]};
+// All wording lives in lang/<code>.json and is injected as L before this file.
+const TIERS = L.tiers, STORIES = L.stories, TWISTS = L.twists;
+const TILES = ['🍊','🌰','⭐','🔔','🍪','🍒'];
+const MODES = ['plain','diag','wrap','star','rise'].map((id, i) => ({id, name:L.modeNames[i]}));
+const T = (key, vars = {}) => L.ui[key].replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+
+// Original drawing for this game: lights, snow, candle, steam and one chair kept free. Static markup only, no user text.
+function scene(){
+  const bulbs = [[14,18],[48,29],[84,35],[120,31],[154,19],[188,30],[222,36],[258,31],[292,20],[326,27]];
+  const colours = ['#ffd45e','#ff6b52','#7ee0a1','#8fc7ff'];
+  const snow = [[28,0],[62,2.6],[97,1.1],[133,3.8],[171,.4],[206,2],[241,4.4],[277,1.6],[309,3.1],[46,5],[190,5.6],[262,.9]];
+  const chair = (x, saved) => `<g transform="translate(${x} 78)"${saved ? ' class="saved"' : ''}>
+    <path d="M4 52V6q0-6 6-6h24q6 0 6 6v46" fill="none" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 8v40M22 8v40M32 8v40" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="2.5"/></g>`;
+  const box = document.createElement('div'); box.className = 'scene';
+  box.innerHTML = `<svg viewBox="0 0 340 200" role="img" aria-label="${T('sceneAlt').replace(/"/g, '&quot;')}">
+  <rect width="340" height="200" rx="14" fill="#17352c"/>
+  ${snow.map(([x, d], i) => `<circle class="flake" cx="${x}" cy="-6" r="${i % 3 ? 1.8 : 2.8}" fill="#fff" style="animation-delay:-${d}s"/>`).join('')}
+  <path d="M0 12 Q42 40 84 32 T154 16 Q200 44 258 28 T340 24" fill="none" stroke="#0b1d17" stroke-width="2"/>
+  ${bulbs.map(([x, y], i) => `<g class="bulb" style="animation-delay:-${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 4}" r="9" fill="${colours[i % 4]}" opacity=".25"/><ellipse cx="${x}" cy="${y + 4}" rx="3.6" ry="5" fill="${colours[i % 4]}"/></g>`).join('')}
+  ${chair(42)}${chair(148, true)}${chair(254)}
+  <path class="spark" d="M170 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9a8"/>
+  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0z" fill="#b8402a"/>
+  <g transform="translate(92 96)"><rect x="-5" y="12" width="10" height="28" rx="2" fill="#fff7e6"/><circle class="glow" cy="2" r="17" fill="#ffd45e" opacity=".25"/><path class="flame" d="M0-10C7 0 7 8 0 11-7 8-7 0 0-10z" fill="#ffb52e"/><ellipse cy="41" rx="13" ry="4" fill="#d9a441"/></g>
+  <g transform="translate(222 108)"><path d="M0 8h52v18q0 10-10 10H10Q0 36 0 26z" fill="#2f6f8f"/><rect x="-4" y="5" width="60" height="6" rx="3" fill="#3d87aa"/><circle cx="26" cy="3" r="4" fill="#d9a441"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M14-4q-7-8 0-15t0-14"/><path class="steam two" d="M28-6q7-8 0-15t0-14"/><path class="steam three" d="M42-4q-7-8 0-15t0-14"/></g></g>
+  <circle cx="145" cy="138" r="9" fill="#ff9a2e"/><circle cx="160" cy="140" r="8" fill="#ffab3d"/><path d="M145 129q4-6 9-4-2 5-9 4" fill="#4f9a55"/>
+  <path d="M184 128h18l-3 15h-12z" fill="#6fae7b"/><path d="M202 131q9 2 0 8" fill="none" stroke="#6fae7b" stroke-width="3"/>
+  </svg>`;
+  return box;
+}
+
+// Pure game logic: no DOM, so the same code is played by the test bots.
+const W = 6, H = 6, MOVES = 10, EPOCH = Date.UTC(2026, 11, 1);
+
+function hash(s){ let h = 2166136261; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dayNumber(iso){ const [y,m,d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m-1, d) - EPOCH) / 864e5); }
+const mod = (n, m) => ((n % m) + m) % m;
+
+// Walk a fixed shuffle of a list, k items a day, so nothing repeats until the list is used up.
+function dealt(list, day, k, salt){
+  const cycle = Math.floor(list.length / k), r = rng(hash(salt));
+  const order = list.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const at = mod(day, cycle) * k;
+  return order.slice(at, at + k).map(i => list[i]);
+}
+
+function newTile(g){ if (g.mode === 'star' && g.next() < 0.07) return -1; return Math.floor(g.next() * g.kinds); }
+function neighbours(g, i){
+  const x = i % W, y = Math.floor(i / W), out = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+    if (!dx && !dy) continue;
+    if (dx && dy && g.mode !== 'diag') continue;
+    let nx = x + dx; const ny = y + dy;
+    if (g.mode === 'wrap') nx = mod(nx, W);
+    if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
+  }
+  return out;
+}
+function groupAt(g, i){
+  const kind = g.board[i];
+  if (kind < 0) return [];                     // candles are not tapped on their own
+  const seen = new Set([i]), stack = [i];
+  while (stack.length){ const c = stack.pop();
+    for (const n of neighbours(g, c)) if (!seen.has(n) && g.board[n] === kind){ seen.add(n); stack.push(n); } }
+  if (g.mode === 'star') for (const c of [...seen]) for (const n of neighbours(g, c)) if (g.board[n] < 0) seen.add(n);
+  return [...seen];
+}
+function moves(g){ const done = new Set(), out = [];
+  for (let i = 0; i < W*H; i++){ if (done.has(i) || g.board[i] < 0) continue;
+    const grp = groupAt(g, i); grp.forEach(c => done.add(c)); if (grp.length >= 2) out.push({at:i, cells:grp}); }
+  return out; }
+// Points: wanted tiles cleared, plus a bonus for big groups (5+), so planning pays.
+function worth(g, cells){ const hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+  return hits + (hits ? Math.max(0, cells.length - 4) : 0); }
+function play(g, cells){
+  g.score += worth(g, cells); g.left--;
+  const gone = new Set(cells);
+  for (let x = 0; x < W; x++){
+    const col = [];
+    for (let y = 0; y < H; y++) if (!gone.has(y*W + x)) col.push(g.board[y*W + x]);
+    while (col.length < H) g.mode === 'rise' ? col.push(newTile(g)) : col.unshift(newTile(g));
+    for (let y = 0; y < H; y++) g.board[y*W + x] = col[y];
+  }
+  let guard = 0;
+  while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+}
+function start(seed, mode, kinds, want){
+  const g = {mode, kinds, want, score:0, left:MOVES, next:rng(seed), board:[]};
+  g.board = Array.from({length:W*H}, () => newTile(g));
+  let guard = 0; while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+  return g;
+}
+function randomRun(g, r){ while (g.left > 0){ const m = moves(g); if (!m.length) break; play(g, m[Math.floor(r() * m.length)].cells); } return g.score; }
+// Takes the best immediate points, preferring the larger group on a tie.
+function lookahead(g){ while (g.left > 0){ const m = moves(g); if (!m.length) break;
+  m.sort((a, b) => (worth(g, b.cells) - worth(g, a.cells)) || (b.cells.length - a.cells.length)); play(g, m[0].cells); } return g.score; }
+// The day calibrates itself: play it 200 times at random, set the target above the typical result,
+// and never above what the simple lookahead player actually reaches, so every board is winnable.
+function puzzle(iso){
+  const day = dayNumber(iso), r = rng(hash('mode' + iso));
+  const mode = MODES[mod(day, MODES.length)], kinds = mode.id === 'diag' ? 6 : 5;
+  const a = Math.floor(r() * kinds), b = (a + 1 + Math.floor(r() * (kinds - 1))) % kinds;
+  const seed = hash('board' + iso), want = [a, b];
+  const scores = [], bot = rng(seed ^ 0x9e3779b9);
+  for (let i = 0; i < 200; i++) scores.push(randomRun(start(seed, mode.id, kinds, want), bot));
+  scores.sort((p, q) => p - q);
+  const target = Math.min(scores[Math.floor(scores.length * 0.65)] + 1, lookahead(start(seed, mode.id, kinds, want)));
+  return {iso, day, mode, kinds, want, seed, target};
+}
+const fresh = p => start(p.seed, p.mode.id, p.kinds, p.want);
+function today(iso, n = 0){
+  const day = dayNumber(iso);
+  return { n, pairs: TIERS.map((deck, i) => dealt(deck, day + n, 1, 'tier' + i)[0]),
+    stories: STORIES.map((deck, i) => dealt(deck, day, 1, 'story' + i)[0]),
+    twist: TWISTS[mod(day, TWISTS.length)] };
+}
+// A friend link carries only the date, a first name, six bits and which set of questions was used. It lives after the # so it is never sent to a server.
+function packLink(iso, name, mine, guess, n = 0){ return '#t=' + [iso, encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E'), mine.join(''), guess.join(''), n].join('~'); }
+function readLink(h){
+  const m = /^#t=(\d{4}-\d{2}-\d{2})~([^~]{0,200})~([01]{3})~([01]{3})(?:~(\d{1,2}))?$/.exec(h || ''); if (!m) return null;
+  let name; try { name = decodeURIComponent(m[2]).slice(0, 20); } catch { return null; }
+  return {iso:m[1], name, mine:[...m[3]].map(Number), guess:[...m[4]].map(Number), n:Number(m[5] || 0)};
+}
+
+// Optional table-mix round. Ten statements from the public-domain IPIP pool, two per trait, as worded in the Mini-IPIP.
+// A ten-statement taster is not a validated test, and the seating rules below are house rules, not research findings.
+const TRAITS = L.traits.map(([key, low, high]) => ({key, low, high}));
+// [statement, trait, reversed]
+const ITEMS = [[0,false],[1,false],[2,false],[3,true],[4,false],[0,true],[1,true],[2,true],[3,false],[4,true]].map(([t, rev], i) => [L.items[i], t, rev]);
+function score(answers){ const s = [0,0,0,0,0]; ITEMS.forEach(([, t, rev], i) => s[t] += rev ? 6 - answers[i] : answers[i]); return s; }
+function packSeat(name, s){ return '#m=' + encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E') + '~' + s.join('.'); }
+function readSeats(text){
+  const out = [], re = /#m=([^~\s]{0,200})~((?:10|[2-9])(?:\.(?:10|[2-9])){4})(?![\d.])/g; let m;
+  while ((m = re.exec(text || ''))) { try { out.push({name:decodeURIComponent(m[1]).slice(0, 20) || T('guest'), s:m[2].split('.').map(Number)}); } catch {} }
+  return out;
+}
+// Alternate the chattiest with the quietest round the table.
+function seating(people){
+  const q = people.slice().sort((a, b) => b.s[0] - a.s[0]), order = [];
+  while (q.length){ order.push(q.shift()); if (q.length) order.push(q.pop()); }
+  return order;
+}
+// Eight or more: two tables with talkers shared out evenly. Nobody is left out.
+function tables(people){
+  if (people.length < 8) return [seating(people)];
+  const sorted = people.slice().sort((a, b) => b.s[0] - a.s[0]), two = [[], []];
+  sorted.forEach((p, i) => two[[0,1,1,0][i % 4]].push(p));
+  return two.map(seating);
+}
+const mean = (people, t) => people.reduce((a, p) => a + p.s[t], 0) / people.length;
+function tableTips(people){
+  const talkers = people.filter(p => p.s[0] >= 7).length, tips = [];
+  if (!talkers) tips.push(T('tipNoTalkers'));
+  else if (talkers * 2 > people.length) tips.push(T('tipManyTalkers'));
+  else tips.push(T('tipFair'));
+  if (mean(people, 1) < 6) tips.push(T('tipDirect'));
+  if (mean(people, 3) < 6) tips.push(T('tipFeelings'));
+  if (mean(people, 2) >= 7) tips.push(T('tipOrganisers'));
+  return tips;
+}
+
+const legal = () => el('p', {class:'legal'}, T('legal'));
+const deeper = () => el('p', {class:'quiet'}, el('a', {href:'https://ipip.ori.org', target:'_blank', rel:'noopener'}, T('dig')), L.ui.ipipNote ? el('span', {}, ' ' + L.ui.ipipNote) : null);
+function dots(i, n){ return el('div', {class:'dots', 'aria-hidden':'true'}, ...Array.from({length:n}, (_, k) => el('span', {class:k < i ? 'done' : k === i ? 'now' : ''}))); }
+
+function mixIntro(){
+  show(heading(T('whoTable')),
+    el('p', {}, T('mixIntro')),
+    el('p', {class:'quiet'}, T('mixPrivacy')),
+    button(T('start'), () => mixAsk(0, [])), button(T('haveCodes'), mixTable, 'plain'), button(T('tooFiddly'), bell, 'plain'), legal());
+}
+function mixAsk(i, answers){
+  const pick = v => { answers[i] = v; if (i < ITEMS.length - 1) return mixAsk(i + 1, answers); state.seat = score(answers); mixResult(); };
+  show(dots(i, ITEMS.length), heading(ITEMS[i][0]),
+    el('div', {class:'slide'}, ...L.likert.map((t, k) => [t, 5 - k]).map(([t, v]) => button(t, () => pick(v), 'choice small'))));
+}
+function meters(s){
+  return el('ul', {class:'meters'}, ...TRAITS.map((t, i) => { const f = el('span', {class:'fill'}); setTimeout(() => f.style.width = (s[i] - 2) / 8 * 100 + '%', 60 + i * 120);
+    return el('li', {}, el('strong', {}, t.key), ' ', el('span', {class:'quiet'}, s[i] >= 7 ? t.high : s[i] <= 5 ? t.low : T('inBetween')), el('div', {class:'bar'}, f)); }));
+}
+function mixResult(){
+  const input = el('input', {id:'seatname', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('seatCodeLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    out.value = `${T('seatMessage')}\n${hosted ? pageUrl() : ''}\n${packSeat(state.name, state.seat)}`; return out.value; };
+  input.addEventListener('input', make);
+  show(heading(T('yourSeat')), meters(state.seat), deeper(),
+    el('p', {}, T('sendToComing')),
+    el('label', {for:'seatname'}, T('yourName')), input, out, copyButton(make, out, note), note,
+    button(T('buildMine'), mixTable, 'plain'), legal());
+  make();
+}
+function copyButton(make, box, note){
+  return button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copied'); }
+    catch (e) { box.select(); note.textContent = T('selectCopy'); } });
+}
+function mixTable(){
+  const box = el('textarea', {id:'codes', rows:'5'}), result = el('div', {'aria-live':'polite'});
+  if (state.codes) box.value = state.codes;
+  const build = () => { state.codes = box.value;
+    const guests = readSeats(box.value), people = (state.seat ? [{name:state.name || T('you'), s:state.seat}] : []).concat(guests);
+    if (people.length < 2) return result.replaceChildren(el('p', {}, T('needGuest')));
+    const sets = tables(people);
+    result.replaceChildren(
+      ...sets.map((order, n) => el('div', {}, el('h3', {}, sets.length > 1 ? T('tableN', {n:n+1}) : T('seatOrder')), el('ol', {class:'seats'}, ...order.map(p => el('li', {}, p.name))))),
+      el('ul', {}, ...tableTips(people).map(t => el('li', {}, t))),
+      people.length < 6 ? el('p', {class:'quiet'}, T('moreCodes')) : null,
+      button(T('reportBack'), () => mixReport(people.length), 'plain'));
+  };
+  show(heading(T('buildTitle')), el('label', {for:'codes'}, T('pasteGuests')), box,
+    button(T('seatThem'), build), result, legal());
+}
+function mixReport(count){
+  const got = {};
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('reportLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('reportMessage', {count, lively:got.lively || '?', civil:got.civil || '?', helped:got.helped || '?'});
+  const row = (key, label) => { const btns = [T('yes'),T('partly'),T('no')].map(v => el('button', {type:'button', class:'pill', 'aria-pressed':'false', onclick:e => { got[key] = v; btns.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, v));
+    return el('div', {}, el('p', {}, label), ...btns); };
+  show(heading(T('howWent')), row('lively', T('wasLively')), row('civil', T('wasCivil')), row('helped', T('didHelp')),
+    el('p', {}, T('sendReport')), out, copyButton(make, out, note), note, button(T('back'), home, 'plain'), legal());
+  make();
+}
+
+const COOKIES = L.jokes, SPICE = L.spice;
+const decks = [[], [], []];
+function drawCookie(level){
+  if (!decks[level].length){ const d = COOKIES[level].slice(); for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } decks[level] = d; }
+  return decks[level].pop();
+}
+
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
+let bellTick = null;
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+const heading = t => el('h2', {tabindex:'-1'}, t);
+const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
+const pad = n => String(n).padStart(2, '0');
+function localIso(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+const pageUrl = () => location.href.split('#')[0].split('?')[0];
+const params = new URLSearchParams(location.search);
+let friend = readLink(location.hash);
+// Links only work when the game is hosted on its own address. Inside a preview frame, send a code to paste instead.
+const hosted = /^(https?|file):$/.test(location.protocol) && window.top === window;
+let iso = friend ? friend.iso : (/^\d{4}-\d{2}-\d{2}$/.test(params.get('d') || '') ? params.get('d') : localIso());
+const state = {name:'', mine:[], guess:[], score:null, p:null, d:today(iso, friend ? friend.n : 0)};
+function useCode(text){ const f = readLink((/#t=\S+/.exec(text) || [''])[0]); if (!f) return false;
+  friend = f; iso = f.iso; state.d = today(iso, friend.n); state.mine = []; state.guess = []; state.p = null; home(); return true; }
+
+function home(){
+  state.p = state.p || puzzle(iso);
+  const when = new Date(iso + 'T12:00:00');
+  $('#date').textContent = L.meta.dateFormat.replace('{weekday}', L.meta.days[when.getDay()]).replace('{day}', when.getDate() === 1 && L.meta.code === 'fr' ? '1er' : when.getDate() === 1 && L.meta.code === 'it' ? '1°' : when.getDate()).replace('{month}', L.meta.months[when.getMonth()]);
+  if (friend) return show(scene(), heading(friend.name ? T('friendTitle', {name:friend.name}) : T('friendTitleAnon')),
+    el('p', {}, T('friendIntro')), button(T('sitDown'), () => ask(0, 'mine')));
+  show(scene(), heading(T('homeTitle')),
+    el('ol', {class:'courses'}, el('li', {}, T('course1')), el('li', {}, T('course2')), el('li', {}, T('course3'))),
+    button(T('noTable'), invite, 'plain'),
+    el('p', {class:'quiet'}, T('todayMode', {mode:state.p.mode.name})),
+    button(T('start'), board), button(T('skip'), () => ask(0, 'mine'), 'plain'), button(T('whoTable'), mixIntro, 'plain'), bellButton(), cookieButton(), button(T('research'), preamble, 'plain'), codeBox());
+}
+
+function cookies(){
+  const card = el('p', {class:'card', 'aria-live':'polite'});
+  const next = () => fillCard(card, drawCookie(state.spice || 0));
+  show(heading(T('cookiesTitle')), el('p', {}, T('cookiesIntro')), spicePills(next), card,
+    button(T('crack'), next), button(T('back'), home, 'plain'));
+  next();
+}
+const cookieButton = () => button(T('cookiesButton'), cookies, 'plain');
+
+const SWAPS = L.swaps;
+function bell(){
+  let audio = null, round = 0;
+  const big = el('p', {class:'big', role:'timer'}), move = el('p', {class:'card', 'aria-live':'assertive'}), stop = button(T('stop'), bell, 'plain');
+  function ring(){ try { [0, 0.35, 0.7].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + d;
+        o.frequency.value = 880; g.gain.setValueAtTime(0.25, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.3); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3); }); } catch (e) {} }
+  function start(mins){
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+    let end = Date.now() + mins * 60000;
+    const tick = () => { let left = Math.round((end - Date.now()) / 1000);
+      if (left <= 0) { ring(); fillCard(move, SWAPS[round++ % SWAPS.length] + ' ' + T('passFine')); end = Date.now() + mins * 60000; left = mins * 60; }
+      big.textContent = `${Math.floor(left / 60)}:${pad(left % 60)}`; };
+    show(heading(T('bellTitle')), el('p', {}, T('bellRunning', {mins})), big, move, stop);
+    fillCard(move, T('bellWait')); tick(); bellTick = setInterval(tick, 500);
+  }
+  show(heading(T('bellTitle')), el('p', {}, T('bellIntro')),
+    ...[10, 20, 30].map(m => button(T('bellEvery', {mins:m}), () => start(m), 'choice small')), button(T('back'), home, 'plain'));
+}
+const bellButton = () => button(T('bellButton'), bell, 'plain');
+
+// The step before the game: get people to the same table. Nothing typed here is stored or sent anywhere by the page.
+function invite(){
+  let what = L.inviteKinds[0][0];
+  const when = el('input', {id:'when', maxlength:'60', placeholder:T('whenPlaceholder'), autocomplete:'off'});
+  const out = el('textarea', {rows:'7', readonly:'', 'aria-label':T('invitationLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('inviteMessage', {what, when:when.value.trim() ? T('inviteWhenJoin', {when:when.value.trim()}) : ''})
+    + (hosted ? `\n${T('inviteGameLine')} ${pageUrl()}` : '');
+  const kinds = L.inviteKinds.map(([v, label], i) =>
+    el('button', {type:'button', class:'pill', 'aria-pressed':String(!i), onclick:e => { what = v; kinds.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, label));
+  when.addEventListener('input', make);
+  show(heading(T('inviteTitle')), el('p', {}, T('inviteIntro')),
+    el('div', {role:'group', 'aria-label':T('inviteGroup')}, ...kinds), el('label', {for:'when'}, T('whenLabel')), when, out, copyButton(make, out, note), note,
+    el('p', {class:'quiet'}, T('inviteSafety')), button(T('back'), home, 'plain'));
+  make();
+}
+
+// Shown first. Figures and quotes were checked against the linked pages on 11 December 2026.
+function preamble(){
+  const src = (href, text) => el('p', {class:'quiet'}, el('a', {href, target:'_blank', rel:'noopener'}, text));
+  const block = (h, body, ...more) => el('section', {class:'why'}, el('h3', {}, h), el('p', {}, body), ...more);
+  show(scene(), heading(T('preTitle')), el('p', {}, T('preIntro')),
+    button(T('inviteSomeone'), invite), button(T('goGame'), home, 'plain'),
+    block(T('preCompanyH'), T('preCompany'), src('https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515', 'Dunbar 2017, Breaking Bread')),
+    block(T('preHesitantH'), T('preHesitant'), src('https://faculty.haas.berkeley.edu/jschroeder/Publications/Epley%26Schroeder2014.pdf', 'Epley & Schroeder 2014, Mistakenly Seeking Solitude')),
+    block(T('preQuietH'), T('preQuiet'), src('https://durham-repository.worktribe.com/preview/1290143/29272.pdf', 'Nguyen, Ryan & Deci 2018, Solitude')),
+    block(T('preBookH'), T('preBook')), block(T('preWaysH'), T('preWays')),
+    button(T('goGame'), home, 'plain'));
+}
+
+function codeBox(){
+  const input = el('input', {id:'code', autocomplete:'off'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  return el('details', {}, el('summary', {}, T('codeSummary')), el('label', {for:'code'}, T('codeLabel')), input,
+    button(T('codeOpen'), () => { if (!useCode(input.value)) note.textContent = T('codeNone'); }, 'plain'), note);
+}
+
+function board(){
+  const p = state.p, g = fresh(p);
+  const stats = {scoring:0, quiet:0, best:0, bonus:0};
+  let busy = false;
+  const grid = el('div', {class:'grid', role:'grid', 'aria-label':T('boardLabel')});
+  const status = el('p', {class:'status'}), feedback = el('p', {class:'feedback', 'aria-live':'polite'}, T('yourMove'));
+  const fill = el('div', {class:'fill'}), bar = el('div', {class:'bar', 'aria-hidden':'true'}, fill);
+  const wrap = el('div', {class:'boardwrap'}, grid);
+  function draw(changed = new Set()){
+    grid.replaceChildren(...g.board.map((k, i) => el('button', {type:'button', class:'tile' + (g.want.includes(k) || k < 0 ? ' want' : '') + (changed.has(i) ? ' drop' : ''),
+      'data-i':i, 'aria-label':T('tileLabel', {thing:k < 0 ? T('candle') : L.tileNames[k], row:Math.floor(i/6)+1, col:i%6+1}),
+      onclick:() => tap(i)}, k < 0 ? '🕯️' : TILES[k])));
+    status.textContent = T('status', {score:g.score, target:p.target, left:g.left});
+    fill.style.width = Math.min(100, 100 * g.score / p.target) + '%';
+  }
+  function float(points, cell){
+    const f = el('span', {class:'float', 'aria-hidden':'true'}, '+' + points);
+    f.style.left = cell.offsetLeft + cell.offsetWidth / 2 + 'px'; f.style.top = cell.offsetTop + 'px';
+    wrap.append(f); setTimeout(() => f.remove(), 900);
+  }
+  function tap(i){
+    if (busy || g.left <= 0) return;
+    const cells = groupAt(g, i);
+    if (cells.length < 2) { const t = grid.children[i]; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+      feedback.textContent = T('onItsOwn'); return; }
+    busy = true;
+    const points = worth(g, cells), hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+    cells.forEach(c => grid.children[c].classList.add('pop'));
+    if (points) float(points, grid.children[i]);
+    setTimeout(() => {
+      const before = g.board.slice(), reached = g.score >= p.target;
+      play(g, cells); draw(new Set(g.board.map((k, n) => k !== before[n] || cells.includes(n) ? n : -1)));
+      if (points) { stats.scoring++; stats.best = Math.max(stats.best, points); stats.bonus += points - hits;
+        feedback.textContent = (points > hits ? T('plusBonus', {points, bonus:points - hits}) : T('plus', {points})) + (!reached && g.score >= p.target ? ' ' + T('targetReached') : ''); }
+      else { stats.quiet++; feedback.textContent = T('noPoints'); }
+      feedback.classList.remove('bump'); void feedback.offsetWidth; feedback.classList.add('bump');
+      busy = false;
+      if (g.left === 0) { busy = true; state.score = g.score; setTimeout(result, 900); }
+    }, 260);
+  }
+  function behind(){
+    const li = (h, t) => el('li', {}, el('strong', {}, h + ' '), t);
+    return el('details', {class:'behind'}, el('summary', {}, T('behindSummary')),
+      el('p', {}, T('behindUsed')),
+      el('ul', {}, li(T('goalH'), T('goal', {target:p.target})), li(T('rewardH'), T('reward', {n:stats.scoring, best:stats.best})),
+        li(T('luckH'), T('luck')), li(T('levelH'), T('level')), li(T('collectH'), T('collect'))),
+      el('p', {}, T('leftOut')),
+      el('ul', {}, li(T('soCloseH'), T('soClose')), li(T('livesH'), T('none')), li(T('daysH'), T('days')), li(T('payH'), T('pay')), li(T('notifyH'), T('none'))),
+      el('p', {class:'quiet'}, el('a', {href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5445157/', target:'_blank', rel:'noopener'}, T('readStudy'))));
+  }
+  function result(){
+    const p3 = Math.round(p.target * 1.5), p2 = Math.round(p.target * 1.25);
+    const n = g.score >= p3 ? 3 : g.score >= p2 ? 2 : g.score >= p.target ? 1 : 0;
+    state.stars = n;
+    const stars = el('p', {class:'big', 'aria-label':T('starsLabel', {n})}, ...[0,1,2].map(i => { const s = el('span', {class:'star' + (i < n ? ' won' : ''), 'aria-hidden':'true'}, i < n ? '★' : '☆'); s.style.animationDelay = i * 0.25 + 's'; return s; }));
+    show(heading(n ? T('cleared') : T('goodGo')), stars,
+      el('p', {}, T('resultLine', {score:g.score, target:p.target})), behind(),
+      button(T('next'), () => ask(0, 'mine')), button(T('again'), board, 'plain'));
+  }
+  const how = T(p.mode.id === 'diag' ? 'howTapDiag' : p.mode.id === 'wrap' ? 'howTapWrap' : 'howTap');
+  show(heading(p.mode.name),
+    el('ul', {class:'how'}, el('li', {}, how),
+      el('li', {}, T('howOnly', {a:TILES[p.want[0]], b:TILES[p.want[1]]}) + (p.mode.id === 'star' ? ' ' + T('howCandle') : '')),
+      el('li', {}, T('howOthers')),
+      el('li', {}, T('howBig') + (p.mode.id === 'rise' ? ' ' + T('howRise') : ''))),
+    bar, wrap, status, feedback);
+  draw();
+}
+
+function ask(i, who){
+  const name = friend && friend.name;
+  const pick = c => { state[who][i] = c;
+    if (i < 2) return ask(i + 1, who);
+    if (who === 'mine') return ask(0, 'guess');
+    friend ? reveal() : findOut(); };
+  show(dots((who === 'mine' ? 0 : 3) + i, 6), heading(who === 'mine' ? T('youQ', {n:i+1}) : name ? T('guessNameQ', {name, n:i+1}) : T('guessThemQ', {n:i+1})),
+    el('p', {}, who === 'mine' ? T('moreYou') : !friend ? T('whichWouldPick') : name ? T('whichNamePick', {name}) : T('whichTheyPick')),
+    el('div', {class:'choices slide'}, button(state.d.pairs[i][0], () => pick(0), 'choice'), el('span', {class:'or'}, T('or')), button(state.d.pairs[i][1], () => pick(1), 'choice')),
+    !friend && who === 'mine' && i === 0 ? button(T('differentQs'), () => { state.d = today(iso, (state.d.n + 1) % 30); ask(0, 'mine'); }, 'plain') : null);
+}
+// The payoff for playing alone: a guess is only a guess until you ask.
+function findOut(){
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.35}s`},
+    el('div', {}, T('youGuessed', {choice:pr[state.guess[i]]})), el('div', {class:'talk'}, T('askThem', {question:pr[2]}))));
+  show(heading(T('findTitle')), el('p', {}, T('findIntro')),
+    el('ul', {class:'reveal'}, ...rows), button(T('storyOrJoke'), story), button(T('sendThem'), share, 'plain'));
+}
+
+function reveal(){
+  const name = friend.name;
+  const right = state.guess.filter((v, i) => v === friend.mine[i]).length;
+  const theirRight = friend.guess.filter((v, i) => v === state.mine[i]).length;
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.45}s`}, el('strong', {}, pr[0] + ' / ' + pr[1]),
+    el('div', {}, T('revealLine', {a:pr[state.mine[i]], name:name || T('they'), b:pr[friend.mine[i]]})),
+    el('div', {class:'talk'}, (state.guess[i] === friend.mine[i] ? T('knew') : T('news')) + ' ' + T('askQ', {question:pr[2]}))));
+  show(heading(name ? T('readTitle', {name, n:right}) : T('readTitleAnon', {n:right})),
+    el('p', {}, name ? T('readYou', {name, n:theirRight}) : T('readYouAnon', {n:theirRight})), el('ul', {class:'reveal'}, ...rows),
+    button(T('oneStory'), story), button(T('whoTable'), mixIntro, 'plain'));
+}
+
+function spicePills(onPick){
+  const warn = el('p', {class:'quiet'});
+  const pills = SPICE.map((name, i) => el('button', {type:'button', class:'pill spice', 'aria-pressed':String(i === (state.spice || 0)), onclick:() => {
+    state.spice = i; pills.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    warn.textContent = i === 2 ? T('chilliWarn') : ''; onPick(); }}, (i ? '🌶️'.repeat(i) + ' ' : '') + name));
+  return el('div', {role:'group', 'aria-label':T('spiceLabel')}, ...pills, warn);
+}
+function fillCard(card, text){ card.textContent = text; card.classList.remove('crack'); void card.offsetWidth; card.classList.add('crack'); }
+
+function story(){
+  let kind = 'story', level = 0, extra = 0;
+  const card = el('p', {class:'card', 'aria-live':'polite'}), twist = el('p', {class:'quiet'});
+  const depth = ['depthLight', 'depthWarmer', 'depthDeep'];
+  const drawStory = () => { const deck = STORIES[level];
+    fillCard(card, extra ? deck[(deck.indexOf(state.d.stories[level]) + extra) % deck.length] : state.d.stories[level]);
+    twist.textContent = T(depth[level]) + (level && state.d.twist ? ' ' + state.d.twist : ''); };
+  const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
+  const deeperBtn = button(T('deeperBtn'), () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? T('lighterBtn') : T('deeperBtn'); drawStory(); }, 'plain');
+  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); extra++; drawStory(); }, 'plain');
+  const spice = spicePills(drawJoke);
+  const tabs = [['story', T('tabStory')], ['joke', T('tabJoke')]].map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
+  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(['story','joke'][i] === k)));
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k === 'joke'; k === 'joke' ? drawJoke() : drawStory(); }
+  show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, another, deeperBtn, button(T('passOn'), share));
+  choose('story');
+}
+
+function share(){
+  const input = el('input', {id:'name', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'6', readonly:'', 'aria-label':T('messageLabel')});
+  const note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    const code = packLink(iso, state.name, state.mine, state.guess, state.d.n);
+    const url = hosted ? pageUrl() + code : T('pasteUnder') + ' ' + code;
+    const line = friend ? T('shareLineFriend', {n:state.guess.filter((v,i)=>v===friend.mine[i]).length}) : T('shareLine');
+    out.value = `${T('title')} · ${iso}\n${state.stars !== undefined ? '★'.repeat(state.stars) + '☆'.repeat(3-state.stars) + '\n' : ''}${line}\n${url}`; return out.value; };
+  input.addEventListener('input', make);
+  const send = button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copiedOne'); }
+    catch (e) { out.select(); note.textContent = T('selectCopy'); } });
+  show(heading(T('shareTitle')), el('label', {for:'name'}, T('nameOptional')), input, out, send, note,
+    button(T('planMeal'), mixIntro, 'plain'),
+    cookieButton(),
+    button(T('done'), () => show(heading(T('doneTitle')), el('p', {}, T('doneText'))), 'plain'));
+  make();
+}
+// Language switcher. The part after # travels with it, so a friend link opens in either language.
+$('#lang').addEventListener('change', e => { const here = L.meta.code === 'en' ? '' : '../', code = e.target.value;
+  location.href = here + (code === 'en' ? '' : code + '/') + (location.protocol === 'file:' ? 'index.html' : '') + location.search + location.hash; });
+friend || params.has('d') ? home() : preamble();
+
+</script>
+</body>
+</html>

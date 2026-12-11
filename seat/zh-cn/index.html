@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给你留了个座</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="给你留了个座">
+<meta property="og:site_name" content="给你留了个座">
+<meta property="og:description" content="给你留了个座。每天五分钟的饭桌小游戏：一个小谜题，三次猜熟人，还有一件值得说出口的事。">
+<meta name="description" content="给你留了个座。每天五分钟的饭桌小游戏：一个小谜题，三次猜熟人，还有一件值得说出口的事。">
+<meta property="og:url" content="https://be.gr8.pub/seat/zh-cn/">
+<meta property="og:image" content="https://be.gr8.pub/seat/zh-cn/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一张过节的饭桌，彩灯闪闪，点着蜡烛，锅里冒着热气，还有一把给你留的椅子">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="每天一局的饭桌小游戏：一个点一点就能消除的小谜题，三道二选一猜熟人，再加一个能打开话匣子的问题。">
+<style>
+:root{--bg:#10251f;--card:#f6efe0;--ink:#1d211c;--accent:#b8402a;--gold:#e9b949;--soft:#5d6459}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:430px;margin:0 auto;padding:16px}
+header{color:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
+#main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
+h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
+button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+.go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
+.go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
+.choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
+.or{display:block;text-align:center;color:var(--soft);padding:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:2px solid transparent;background:#fff;font-size:26px;padding:0;min-width:0}
+.tile.want{border-color:var(--gold);background:#fff3cf}
+.status{font-weight:600;text-align:center} .quiet{color:var(--soft);font-size:15px}
+.card{font:600 21px/1.4 Georgia,serif;background:#fff;border-inline-start:5px solid var(--gold);padding:16px;border-radius:8px}
+.big{font-size:44px;text-align:center;margin:0;color:var(--accent)}
+details{margin-top:14px} summary{cursor:pointer;color:var(--accent)}
+.reveal{list-style:none;padding:0} .reveal li{border-top:1px solid #d8cfba;padding:10px 0} .talk{color:var(--accent)}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #9b957f;margin:4px 0}
+textarea{font-size:14px;resize:none;word-break:break-all}
+footer{color:#c9d3cc;font-size:13px;margin-top:12px}
+.how{padding-inline-start:20px;font-size:15px;margin:0 0 12px}
+.bar{height:10px;background:#e2d9c2;border-radius:6px;overflow:hidden;margin-bottom:10px} .fill{height:100%;width:0;background:var(--gold);transition:width .4s}
+.boardwrap{position:relative}
+.feedback{text-align:center;color:var(--accent);font-weight:600;min-height:1.5em;margin:0}
+.float{position:absolute;transform:translateX(-50%);font:700 30px Georgia,serif;color:var(--accent);text-shadow:0 0 6px #fff,0 0 6px #fff;pointer-events:none;animation:rise .9s ease-out forwards}
+.tile.pop{animation:pop .26s ease-in forwards} .tile.drop{animation:drop .3s ease-out} .tile.shake{animation:shake .3s}
+.bump{animation:bump .35s} .star{display:inline-block} .star.won{animation:bump .5s both}
+.behind{margin:10px 0;font-size:15px} .behind ul{padding-inline-start:20px} a{color:var(--accent)}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+@keyframes drop{from{transform:translateY(-14px);opacity:.2}}
+@keyframes rise{to{top:-40px;opacity:0}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes bump{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px} .dots span{width:9px;height:9px;border-radius:50%;background:#d8cfba} .dots .done{background:var(--gold)} .dots .now{background:var(--accent);transform:scale(1.4)}
+.slide{animation:slide .28s ease-out} .turn{animation:slide .4s ease-out both} .choice.small{padding:11px;margin-top:8px}
+.meters{list-style:none;padding:0} .meters .fill{display:block;transition:width .6s} .meters .bar{margin:4px 0 10px}
+.pill{padding:9px 18px;margin-inline-end:8px;border:2px solid var(--accent);background:#fff;color:var(--accent)} .pill[aria-pressed=true]{background:var(--accent);color:#fff}
+.legal{font-size:13px;color:var(--soft);border-top:1px solid #d8cfba;padding-top:10px;margin-top:16px} .seats{columns:2}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.crack{animation:crack .45s ease-out} .pill{margin-bottom:6px;margin-inline-end:6px;padding:9px 13px}
+@keyframes crack{0%{transform:scale(.6) rotate(-4deg);opacity:0}70%{transform:scale(1.05) rotate(1deg)}}
+.why{border-top:1px solid #d8cfba;margin-top:14px} .why h3{font:600 18px Georgia,serif;margin:12px 0 4px} .why p{margin:4px 0}
+.scene{margin:-6px -6px 14px} .scene svg{display:block;width:100%;height:auto}
+.flake{animation:fall 7s linear infinite} .bulb{animation:twinkle 2.6s ease-in-out infinite} .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite alternate}
+.glow{animation:twinkle 1.8s ease-in-out infinite} .steam{animation:steam 3s ease-in-out infinite} .steam.two{animation-delay:-1s} .steam.three{animation-delay:-2s}
+.saved{animation:twinkle 3s ease-in-out infinite} .spark{transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite}
+.courses li{animation:slide .45s ease-out both} .courses li:nth-child(2){animation-delay:.15s} .courses li:nth-child(3){animation-delay:.3s}
+@keyframes fall{to{transform:translateY(212px)}}
+@keyframes twinkle{50%{opacity:.45}}
+@keyframes flicker{from{transform:scale(.9,1.08) rotate(-3deg)}to{transform:scale(1.08,.94) rotate(3deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes spark{50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+.lang select{font:inherit;margin-inline-start:6px;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>给你留了个座</h1><span id="date"></span></header>
+<main id="main"><noscript>玩这个游戏需要开启 JavaScript。</noscript></main>
+<footer><label class="lang">语言 <select id="lang"><option value="en" lang="en-GB">English</option><option value="fr" lang="fr-FR">Français</option><option value="de" lang="de-DE">Deutsch</option><option value="it" lang="it-IT">Italiano</option><option value="he" lang="he-IL">עברית</option><option value="zh-cn" lang="zh-CN" selected>简体中文</option><option value="zh-hk" lang="zh-HK">繁體中文（香港・廣東話）</option><option value="zh-tw" lang="zh-TW">繁體中文（台灣）</option><option value="sv" lang="sv-SE">Svenska</option><option value="da" lang="da-DK">Dansk</option><option value="nb" lang="nb-NO">Norsk bokmål</option><option value="fi" lang="fi-FI">Suomi</option><option value="is" lang="is-IS">Íslenska</option></select></label><p>Alpha 测试版：哪里坏了、哪里无聊，告诉发给你的人。不用注册，没有广告，不追踪，不存任何数据。好友链接里带着你的名字（如果你填了）和你的选择，所以请只发给你选定的人。座位码里带着你的名字和五项分数。</p></footer>
+</div>
+<script>
+const L = {"meta":{"code":"zh-cn","htmlLang":"zh-CN","dir":"ltr","name":"简体中文","days":["星期日","星期一","星期二","星期三","星期四","星期五","星期六"],"months":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],"dateFormat":"{month}{day}日 {weekday}"},"ui":{"title":"给你留了个座","searchDescription":"每天一局的饭桌小游戏：一个点一点就能消除的小谜题，三道二选一猜熟人，再加一个能打开话匣子的问题。","noscript":"玩这个游戏需要开启 JavaScript。","footer":"Alpha 测试版：哪里坏了、哪里无聊，告诉发给你的人。不用注册，没有广告，不追踪，不存任何数据。好友链接里带着你的名字（如果你填了）和你的选择，所以请只发给你选定的人。座位码里带着你的名字和五项分数。","languageLabel":"语言","sceneAlt":"一张过节的饭桌，彩灯闪闪，点着蜡烛，锅里冒着热气，还有一把给你留的椅子","friendTitle":"{name}给你留了个座","friendTitleAnon":"有人给你留了个座","friendIntro":"TA答了三个问题，还猜了你会怎么选。你先答自己的，再来猜TA。","sitDown":"入座","homeTitle":"三道“菜”，五分钟","course1":"小游戏（要是聊得没劲）：清空桌面，一局小小的消除游戏，自己玩。","course2":"给“我可太懂了”的人（先看看气氛）：猜猜TA会选哪个。","course3":"一个故事或一个笑话：值得说出口的那种。","noTable":"还没有饭局？约个人","todayMode":"今日玩法：{mode}。","start":"开始","skip":"直接去答题","whoTable":"你这桌都有谁？","research":"一起还是独处？看看研究","back":"回到开头","cookiesTitle":"幸运饼干","cookiesIntro":"先选辣度，想掰几个掰几个。","crack":"再掰一个 🥠","cookiesButton":"幸运饼干 🥠","chilliWarn":"“爆辣”是真会损人的。先套在自己身上读一遍，谁没心情就跳过谁。","spiceLabel":"辣度","bellTitle":"换座铃","bellButton":"换座铃 🔔","bellIntro":"不用座位码，不用猜。铃一响，有人挪位子，新话题就开始了。","bellEvery":"每{mins}分钟","bellRunning":"每{mins}分钟响一次铃。保持屏幕常亮，声音开大。","bellWait":"随便坐。第一声铃响再开始换。","passFine":"不想动也没关系。","stop":"停止","inviteTitle":"先攒个饭局","inviteIntro":"人少没关系，两个人就算。选一样，再指名发给某个人。","inviteGroup":"准备点什么","whenLabel":"什么时候？","whenPlaceholder":"周日下午1点","invitationLabel":"邀请内容","inviteMessage":"我打算{what}{when}。给你留了个座，怎么舒服怎么来。要是你认识谁本来只能一个人吃饭，可以问问我能不能带TA一起来。你来得了吗？","inviteWhenJoin":"，时间是{when}","inviteGameLine":"饭桌上的小游戏：","inviteSafety":"邀请认识的人，或者约在公共场所见面。发到群里时别带上住址。","preTitle":"今天要不要多一点陪伴？","preIntro":"不要也行。热闹和清静各有各的好，挑适合你的。","inviteSomeone":"约个人","goGame":"去玩游戏","preCompanyH":"想热闹的","preCompany":"一项针对2000名英国成年人的调查发现，更常和别人一起吃饭的人，自述更快乐，也更信任他人。作者的解读是，影响的方向是“从一起吃饭到彼此亲近”（我们的翻译）。问卷调查证明不了这一点，他也表示还需要做实验。","preHesitantH":"有点犹豫的","preHesitant":"在芝加哥，被要求和陌生人聊天的通勤者，比被要求独自坐着的人旅途体验更好，尽管另一些人事先的预测正好相反。作者写道：“近在咫尺的陌生人，常常对彼此视而不见。”（我们的翻译）不过那说的是火车和公交车，不是另一半家的亲戚。","preQuietH":"不太爱社交的","preQuiet":"研究中，独处让强烈的情绪平静了下来，好情绪坏情绪都一样；如果独处是自己选的，还可能缓解压力。用作者的话说，“独处通常有一种让情绪降温的效果”（我们的翻译）。研究对象是学生，大多只独处了15分钟。","preBookH":"那本书呢？","preBook":"《Never Eat Alone》，作者 Keith Ferrazzi 与 Tahl Raz，是一本讲商务人脉的书，不是研究。有个想法值得借来用：不需要别人帮忙的时候，也主动联系一下。","preWaysH":"轻松开头的办法（是我们的建议，不是研究结论）","preWays":"请一个人，别一下请八个。说好几点结束。肩并肩做点事，比如做饭、散步。前后给自己留十分钟清静。说一句“今天就算了”，完全可以。","codeSummary":"我收到了一个码","codeLabel":"把整条消息粘贴到这里","codeOpen":"打开","codeNone":"这条消息里没找到码。","boardLabel":"消除棋盘","yourMove":"该你了。","candle":"蜡烛","tileLabel":"{thing}，第{row}行第{col}列","status":"{score}/{target}分 · 还剩{left}步","onItsOwn":"这个落单了，不扣步数。","plus":"+{points}。","plusBonus":"+{points}，含大连消奖励{bonus}分。","targetReached":"达标啦！","noPoints":"这些不得分，不过棋盘变样了。","howTap":"点横向或竖向连在一起的相同图案，两个起消。","howTapDiag":"相同图案横着、竖着或斜着挨在一起，两个起就能点。","howTapWrap":"点横向或竖向连在一起的相同图案，两个起消（最左和最右两边是相通的）。","howOnly":"只有{a}和{b}得分（金边的）。","howCandle":"紧挨着这组的蜡烛会一起消掉并得分。","howOthers":"其他图案也能消：不得分，用一步，棋盘换个样。","howBig":"得分图案一次连上五个或更多，有额外加分。","howRise":"今天方块往上飘。","behindSummary":"刚才是什么抓住了你的注意力？","behindUsed":"这一局里，用在你身上的招数：","goalH":"眼前的小目标。","goal":"目标{target}分，十步，一条慢慢填满的进度条。","rewardH":"即时奖励。","reward":"你有{n}步得了分，每步都有爆开效果和飘起的数字。最好的一步是+{best}。","luckH":"运气加技巧。","luck":"新方块的出场顺序你看不到，但选哪一组仍然有讲究。","levelH":"一个要过的关。","level":"今天的目标分，是让电脑玩家在同一张棋盘上试出来的。","collectH":"小小的收集。","collect":"一共三颗星，让你有理由再来一次。","leftOut":"常用来把人留在屏幕前、但这里没用的：","soCloseH":"惜败之后的“就差一点！”","soClose":"一项针对57名 Candy Crush 玩家的研究发现，差一点过关是最让人懊恼的结果，也让人更想接着玩。","livesH":"体力值和等待倒计时。","daysH":"连续打卡中断。","days":"一周不来，什么也不会扣。","payH":"花钱买步数。","pay":"没有任何东西要买。","notifyH":"推送通知和限时优惠。","none":"没有。","readStudy":"阅读研究原文（Larche 等人，2017）","starsLabel":"3颗星中得了{n}颗","cleared":"桌面清空","goodGo":"玩得不错","resultLine":"{score}分。今天的目标是{target}分。","next":"下一道","again":"这盘再玩一次","youQ":"说你自己：第{n}题，共3题","guessThemQ":"猜TA：第{n}题，共3题","guessNameQ":"猜{name}：第{n}题，共3题","moreYou":"哪个更像你？","whichNamePick":"{name}选了哪个？","whichTheyPick":"TA选了哪个？","whichWouldPick":"先想好要发给哪一个人。TA会选哪个？","or":"还是","differentQs":"换三道题","youGuessed":"你猜的是：{choice}。","askThem":"问问TA：“{question}”","findTitle":"该揭晓了","findIntro":"猜很容易，开口问才能真的了解。从第一个问起，再加一句“怎么会这么想？”","storyOrJoke":"来个故事或笑话","sendThem":"发给TA","readTitle":"关于{name}，3题你猜中{n}题","readTitleAnon":"关于TA，3题你猜中{n}题","readYou":"{name}猜你，3题中了{n}题。","readYouAnon":"TA猜你，3题中了{n}题。","revealLine":"你：{a}。{name}：{b}。","they":"TA","knew":"你果然懂。","news":"没想到吧。","askQ":"问一句：“{question}”","oneStory":"一个故事","depthLight":"轻松的。","depthWarmer":"暖一点的。","depthDeep":"走心的。","deeperBtn":"聊深一点","lighterBtn":"回到轻松的","another":"换一个","tabStory":"故事问题","tabJoke":"笑话 🥠","oneForTable":"给全桌来一个","oneForTableIntro":"念出来，或者发出去。不想答随时可以跳过。","tabsLabel":"故事或笑话","passOn":"传下去","messageLabel":"要发送的消息","pasteUnder":"把下面这段粘贴到“我收到了一个码”里：","shareLineFriend":"关于你的3道题，我猜中了{n}道。轮到你看看自己猜得准不准：","shareLine":"我猜了你会怎么选。猜对了吗？","sendCopy":"发送或复制","copiedOne":"复制好了。发给一个人吧。","copied":"复制好了。","selectCopy":"请选中上面的消息，手动复制。","shareTitle":"也给别人留个座","nameOptional":"你的名字（可不填）","planMeal":"安排饭局：你这桌都有谁？","done":"今天就到这","doneTitle":"收桌啦","doneText":"明天有新棋盘、新问题和新故事。错过了也不会少什么。","legal":"仅供娱乐。这不是心理测评，也无法预测任何人的行为。我们不对任何人的言行举止作担保，并在法律允许的范围内，对一顿饭吃得如何不承担任何责任。","dig":"深入了解：这些题目背后的公共领域题库","ipipNote":"这些语句由我们自行翻译，未经效度验证。","mixIntro":"快速点十下（“大五”人格特质）。再请客人也做一遍，把座位码发给你，就能排出一桌既热闹又和气的座次。","mixPrivacy":"仅限成年人，自愿参加。答案只留在你手机上；座位码里只有你的名字和五项分数。","haveCodes":"我有客人发来的码","tooFiddly":"嫌麻烦？用换座铃","inBetween":"一半一半","seatMessage":"这是我在饭桌上的座位（《给你留了个座》）。你也填一下，发回给我：","seatCodeLabel":"你的座位码","yourSeat":"你的座位","sendToComing":"把它发给要来的人。收到的码越多，座位搭配得越好。","yourName":"你的名字","buildMine":"排我这桌","you":"你","guest":"客人","needGuest":"至少添加一位客人的码（总共两个人）。","tableN":"第{n}桌，按这个顺序坐","seatOrder":"按这个顺序坐","moreCodes":"把你的码再发给几个人，搭配会更好。","reportBack":"饭后：回个信","buildTitle":"排你的饭桌","pasteGuests":"把客人发来的消息一条接一条粘贴在这里。只添加亲自把码发给你的人。","seatThem":"排座位","reportMessage":"饭局报告（《给你留了个座》）：{count}人。热闹吗：{lively}。和气吗：{civil}。排座有帮助吗？{helped}。","reportLabel":"饭局报告","yes":"是","partly":"部分是","no":"否","howWent":"这顿饭怎么样？","wasLively":"热闹吗？","wasCivil":"一直和和气气吗？","didHelp":"排座有帮助吗？","sendReport":"发给把游戏分享给你的人。里面不含任何名字。","tipNoTalkers":"这桌没有天生的“话匣子”。带个游戏或故事卡吧。","tipManyTalkers":"健谈的人很多。传个勺子：勺子在谁手里，谁发言。","tipFair":"能说的和能听的搭配得不错。让爱听的人挑第一个故事。","tipDirect":"这桌人说话直。先约好一个饭桌上不聊的话题。","tipFeelings":"情绪可能容易上来。两道菜之间安排出去走走。","tipOrganisers":"爱张罗的人不少。给每人分一件活就好。","ogDescription":"给你留了个座。每天五分钟的饭桌小游戏：一个小谜题，三次猜熟人，还有一件值得说出口的事。"},"inviteKinds":[["煮一锅热汤","喝汤"],["泡壶茶、配点甜食","喝茶"],["张罗一顿每人带一道菜的晚饭","各带一菜"],["带上保温杯去走走","散步"]],"swaps":["每隔一个人：往左挪两个座位。","个子最高的两位：互换座位。","掌勺的人：任选一把椅子，原来坐那儿的人换到你的位子。","所有人往右挪一个座位。","最年轻的大人和最年长的人：互换座位。","坐桌子两头的人：跟中间的人换一换。"],"tileNames":["橘子","栗子","星星","铃铛","饼干","樱桃"],"modeNames":["家常桌","斜角也算","圆桌","烛光夜","发面团"],"spice":["清淡","微辣","爆辣"],"traits":[["健谈","爱听","爱说"],["温厚","直爽","心软"],["有序","随性","有条理"],["沉稳","感受强烈","淡定"],["好奇","务实","爱畅想"]],"items":["我是聚会上的开心果","我能体会别人的感受","家务活我马上就做完","我很容易心烦","我的想象力很丰富","我话不多","我对别人不太感兴趣","我常把东西弄得乱七八糟","我大部分时间都很放松","我对抽象的想法不感兴趣"],"likert":["非常像我","有点像我","一半一半","不太像我","完全不像我"],"twists":["","用不超过三十个字回答。","先让别人猜你的答案。","先用十岁时的口吻回答，再用现在的口吻回答。","听的人可以追问，但只能问一个问题。","补充一个你从没提过的细节。","答完后，指定一个人接着回答这个问题。"],"tiers":[[["慢悠悠吃早饭","一大早就出动","你理想中起床后的第一个小时是什么样？"],["掌勺做饭","饭后洗碗","厨房里哪件活，你巴不得再也不用干？"],["重温老片子","看点新的","哪部电影你可以年年看？为什么是它？"],["打个电话","发条语音","你最喜欢收到谁的消息？你们都聊什么？"],["计划好的出游","没计划地瞎逛","哪一次没计划的出门最开心？"],["做饭放着歌","做饭图清静","什么歌一响，你会停下手里的事？"],["一个人靠窗坐","坐在热闹中间","聚会时你喜欢坐哪儿？为什么？"],["亲手做的礼物","店里挑的礼物","你留得最久的礼物是什么？"],["饭后走一大圈","饭后睡一小觉","吃完大餐后，你心中完美的一小时是什么样？"],["棋盘游戏","扑克牌","小时候你玩得最多的游戏是什么？"],["尝尝那道怪菜","只吃熟悉的","哪样吃的是你很晚才爱上的？"],["马上收拾桌子","先坐着聊会儿","你有什么小习惯，希望别人能注意到？"],["照片挂墙上","照片收盒里","你最喜欢自己的哪张照片？"],["做东","做客","谁最让你觉得宾至如归？是怎么做到的？"],["早点到","热闹起来再到","做客的头十分钟，怎样你会觉得自在？"],["读点东西","看部片子","最近读到或看到的什么，让你一直记着？"],["来点甜的","来点咸的小吃","什么味道能一下把你带回某个地方？"],["海边","树林","想静一静的时候，你脑海里是哪个地方？"],["赶集逛小摊","逛大商场","你无意中淘到过最好的东西是什么？"],["下场跳舞","看别人跳","上次开开心心地出洋相是什么时候？"],["院子里","厨房里","在家里哪个角落，你最像自己？"],["坐火车","自驾出行","哪一趟路，你到现在还常跟人讲？"],["写在纸上","记在脑子里","再忙你也绝不会忘的是什么？"],["早起型","夜猫子","一天里什么时候你状态最好？"],["热热闹闹庆祝","安安静静过","小时候遇上好日子，家里怎么过？"],["写封信","突然上门","别人给过你的最棒的惊喜是什么？"],["自己动手修","找懂行的人","你有什么本事，是别人会来找你帮忙的？"],["看烟花","看星星","有什么东西只见过一次，至今还会想起？"],["一碗热汤","一盘烤肉","你的“暖心菜”，谁做得最好吃？"],["拍照的人","照片里的人","哪个瞬间，你真希望当时有人拍下来？"]],[["私下夸我","当众夸我","哪句夸奖你一直记到现在？"],["给点建议","安静听着","卡住的时候，什么才真正帮得上你？"],["帮忙一起干","在旁边陪着","哪件事要是有人陪着，会轻松很多？"],["先问问我","给我惊喜","什么时候有人把你的心思猜得特别准？"],["陪我一下午","用心挑的礼物","别人给过你什么不花钱的好东西？"],["常常问候","关键时刻在场","关键时刻，谁来到了你身边？"],["教别人点什么","学点什么","你最想学什么？想让谁教？"],["守住老传统","开个新传统","哪个传统要是没了，你会舍不得？"],["边干活边聊","面对面聊","你最聊得来的时候，通常在哪儿？"],["聊聊以后","聊聊往事","你最爱讲哪个故事？讲它对你来说好在哪儿？"],["一个知心朋友","一大圈朋友","有没有哪个朋友，是你当初绝对想不到会结交的？你们怎么认识的？"],["有话直说","委婉地说","有哪句大实话，你很庆幸听到了？"],["一起干","分头干","你什么时候待过一个特别喜欢的团队？"],["请人来家里","去别人家","怎样的家，让人串门时很自在？"],["记得日子","记得细节","别人记住过你的什么小事？"],["给人加油","撸起袖子帮忙","你最近在努力什么，我可以给你加油？"],["一笑而过","好好聊开","什么事当时笑不出来，现在能笑了？"],["安静的陪伴","热闹的陪伴","什么时候你最想身边有人？"],["事情办得漂亮","大家玩得开心","今年有什么让你暗暗得意？"],["我先打过去","等对方打来","你想和谁重新联系上？"],["给人做饭","吃别人做的饭","在你需要的时候，谁给过你一口热饭？"],["把谢谢说出口","用行动表示","你还欠谁一声谢谢？为了什么？"],["大胆试一回","把一件事练精","要是没人打分，你想试试什么？"],["做个靠得住的人","做个有意思的人","你喜欢别人在哪方面指望你？"],["开口问路","自己摸索","哪次迷路反而迷出了好事？"],["好消息马上说","自己先回味下","有好事时，你第一个告诉谁？"],["留到以后","现在就享受","哪件事你很庆幸当时没有拖？"],["带带新手","自己当新手","你上一次当新人是什么时候？"],["重游心爱的地方","去个新地方","如果我们只有一天，你会带我去哪儿？"],["修一修","换新的","你有什么东西是带着故事的？"]],[["被人理解","被人佩服","别人常常没看到你的哪一面？"],["自己待着","和亲近的人待着","累了一周后，什么能让你回血？"],["难过时说出来","难过时先静静","我怎么能看出来你需要人陪？"],["回头看看","往前看看","明年你盼着什么？"],["大家说我善良","大家说我勇敢","什么时候别人的一点善意，让你那天都不一样了？"],["主动帮人","开口求助","要是开口很容易，你想请人帮什么忙？"],["守着根","出去闯","成长环境给了你什么，是你现在还在用的？"],["一直和和气气","吵个明白再和好","你在什么事上改变过想法？"],["清楚别人怎么看我","别人愿意先信我","什么时候你感到被真正信任？"],["做出能长久留下的东西","让某人开心一天","你希望给后人留下点什么？"],["被人需要","被人选中","上次觉得自己是“其中一员”是什么时候？"],["踏实有把握","出乎意料","什么事的结果比你担心的好？"],["原谅了就翻篇","先聊开再说","在你看来，好的道歉是什么样的？"],["守住老朋友","给新朋友腾位置","你想在哪段友情上多花点时间？"],["有人认真听我说","有人逗我笑","上次觉得自己真的被听见，是什么时候？"],["给年少的自己建议","听年少的自己一句","年少的你会为哪件事高兴？"],["带头干","力挺靠谱的人","你愿意一直跟着谁？为什么？"],["平静的生活","充实的生活","现在对你来说，美好的平常一天是什么样？"],["该说就说","看准时机再说","哪一次开口，你很庆幸自己说了？"],["收到一句感谢","下次还被邀请","什么让你觉得自己的付出没白费？"],["教年轻人","向年轻人学","比你年轻的人让你见识过什么？"],["珍藏回忆","创造新回忆","哪一天你想重过一次，好好多看几眼？"],["分享一件烦心事","分享一个盼头","有什么心愿你不常说出口？"],["做别人的依靠","让别人当你的依靠","谁能让你安下心来？"],["说到做到","为善意破个例","哪条原则你绝不拿去交换？"],["想要什么就直说","盼着对方猜到","你希望别人更常问你什么？"],["把开了头的做完","去做梦想已久的事","还有什么是你想试一把的？"],["家是一个地方","家是一群人","家对你意味着什么？"],["安静地送走这一年","热热闹闹地跨年","今年有什么是你想留住的？"],["因故事被记住","因做过的事被记住","关于你的哪个故事应该流传下去？"]]],"stories":[["什么气味能一下把你带回某个地方？","小时候吃过的什么东西，现在没人做了？","哪首歌你假装不喜欢？","有什么稀奇古怪的事，你其实很拿手？","过去住过的哪间屋子，你现在闭着眼还能走一圈？","你用自己的钱买的第一样东西是什么？","哪个词或哪句话，只有你家人或朋友圈才懂？","你掌握的最没用的知识是什么？","这周有什么小事让日子好过了一点？","小时候你自己发明过什么游戏？","你信心满满做出来的最糟的一顿饭是什么？","有朋友来访，你会带去哪个攻略上没有的地方？","有什么事你信了很久很久，早该发现不对了？","哪样日常小物件丢了你会特别心疼？","你的第一份工作是什么？它教会了你什么？","如果明天就得开家店，你卖什么？","哪个季节是你私心最爱的？为什么？","小时候家里有什么规矩，别人听了觉得奇怪？","你捡到或淘到过的最好的东西是什么？","哪部电影或哪本书里的话，你会不自觉地引用？","聚会上你的招牌动作是什么？","八岁时你想当什么？","小时候记忆里最长的一趟旅程是去哪儿？","哪只宠物（不一定是你的）你到现在还会想起？","家里聚会时，你最后总是在干什么？","有什么小享受，是你说什么也要保住的？","你最美好的那一天是什么天气？","你有过什么外号？谁先叫起来的？","冰箱几乎空了，你还能变出什么吃的？","一分钱没花，却最开心的一次经历是什么？"],["谁教过你一样东西，你现在每周还在用？","今年你在什么事上改变了想法？","哪个陌生人给过你一份善意，你至今记得？","和一年前比，你在什么事上进步了？","如果可以，你想抢救哪个快消失的传统？","上一次打心底为在座的某人或家里人骄傲，是什么时候？","哪条建议你当时没听，后来后悔了？","什么事你试过一次，还想再试？","你想听到谁的消息？是什么让这个电话一直没打？","关于你的工作或日常，别人常有什么误解？","哪件难事后来证明是有用的？","如果有完完全全自由的一个月，你会做什么？","爷爷奶奶、外公外婆或那个年纪的人，做过什么让你惊叹的事？","哪个朋友是纯属偶然认识的？","什么事你已经不再担心了？","有什么话你真希望早点问某个人？","哪次计划泡汤，反倒带来了好事？","做什么事会让你忘了时间？","你家附近的问题里，你最想先解决哪一个？","哪句夸奖你一直没忘？","当“新来的”让你学到了什么？","你希望邻居们因为什么记得你？","你爱的人有什么习惯，被你学去了？","哪件事在外人看来很小，你却鼓足了勇气？","如果给一屋子人讲一小时课，你讲什么？","哪个地方意外地让你有回家的感觉？","明年你想多一点什么？","今年谁让你笑得最多？","有哪一件事你想把它做完？","什么时候你还没觉得自己准备好，就有人信任了你？"],["如果今晚可以，你想感谢谁？为了什么？","有什么道理，你希望你认识的年纪最小的人不用吃苦头就能明白？","什么时候你觉得自己真正属于某个地方或某群人？","你希望在座的人更常问你什么？","你心里扛着什么，说出来会轻一些？只说愿意说的部分。","哪个瞬间你想重来一次，只为更用心地感受？","和十年前比，现在对你来说好的一天是什么样？","你原谅过什么，连自己都意外？","坐你左手边的人，或者把这个游戏发给你的人，你欣赏TA哪一点？","有什么心愿你很少说出口？","谁相信过你？是怎么表现出来的？","说到你的善良，你希望别人怎么讲？","有什么对你很重要的事，你一直拖着？","上次觉得有人真的在认真听你说话，是什么时候？","艰难的一年给过你什么？","为了后来的人，你想守护什么？","哪段友情你想修补或重新开始？","你感激年少的自己做过什么？","家对你意味着什么？","周围吵吵闹闹时，你从哪里找到平静？","如果知道会有人帮忙，你会去做什么？","你的哪个价值观是家里传下来的，哪个是自己选的？","眼下你心里一直在琢磨什么问题？","这个节日季谁是一个人过，我们可以邀请进来？","什么小举动能让某人开心一整周？你能做到吗？","在座有人为你做过什么，对方可能不知道那有多重要？","关于今天，你想记住什么？","什么时候你被自己的坚强吓了一跳？","一年以后，你希望别人问你什么？","哪件好事是从一次聊天开始的？"]],"jokes":[["今晚第一个饺子是替大家尝咸淡的，第二个到第十个也是。","你面前的瓜子壳正在悄悄堆成山，建议申请命名。","你的筷子和最后一块排骨之间，有一段说不清的缘分。","汤圆看着很温顺，里面的芝麻馅可不这么想。","你会起身说“我去帮忙”，然后端着一碗刚炸好的丸子回来。","沙发已经认出你了，它说：欢迎回来。","冬至的饺子你说只吃一盘，但没说是多大的盘。","遥控器今晚会离家出走，最后在果盘里与你重逢。","你会给年夜饭拍二十张照片，然后吃上一口凉的。","火锅里那颗丸子没有丢，它只是想一个人静静。","你打算把跨年晚会从头看到尾，靠枕另有安排。","你会说实在吃不下了，然后发现甜汤另有位置。","今天宜窝在暖和处，忌被叫下楼取快递。","有人给你夹菜的速度，即将超过你咀嚼的速度。","你会把剩菜打包得整整齐齐，然后忘在门口。","你出门前说一点都不冷，两分钟后回来加了第三层。","你说砂糖橘只吃三个，桌上那堆皮有不同意见。","你包的饺子下锅后一眼就能认出来，就是敞着怀的那个。","满桌大菜当前，你最惦记那碟花生米。","腊八粥里的红枣已经被你挑走了，粥表示很受伤。"],["你说的“马上到”，目前还在找另一只袜子。","你抢着洗碗的时机很妙：刚好在碗全洗完之后。","家族群里你从不吭声，但每条消息你都看了。","你转桌子的时机，永远是别人筷子刚伸出去的那一刻。","你说“随便吃点就行”，然后把每道菜都点评了一遍。","你那个“长话短说”，汤已经热过两回了。","你群发的祝福忘了改称呼，收到的人陷入沉思。","你嘴上说不看跨年晚会，吐槽得比谁都认真。","你举着手机喊“都别动”，大家的笑已经僵了五分钟。","别人在剥蒜，你在精神上大力支持。","你说帮忙看着锅，现在是锅自己看着自己。","你刚说完一口都吃不下，就自己去盛了第三碗。","你合影次次闭眼，这已经不是意外，是风格。","你把收到的坚果礼盒原样送了出去，里面的卡片还在。","你说就玩最后一把，这是第六个“最后一把”。","你说过完节就收拾房间，只是一直没说是哪个节。","你抢遥控器的理由永远是“我就看一眼天气”。","别人讲往事，你负责纠正年份，还纠正错了。","你说什么礼物都不要，眼睛却一直没离开那个盒子。","你说出去走走消消食，结果走到了零食柜门口。"],["你一下厨，烟雾报警器就成了最激动的观众。","你那个故事讲了太多遍，连电饭煲都能接下一句。","你包的饺子不叫饺子，叫面片汤预备队。","你唱歌很投入，楼上楼下也被迫跟着投入。","你不是迟到，你是掐着最后一道硬菜上桌的点隆重登场。","你切的果盘，像水果们刚打完一架。","你一说“我给你们讲个道理”，全桌立刻开始专心剥橘子。","你挂的彩灯只亮了一半，还坚持说这叫留白。","你说帮忙收盘子，收走的主要是盘子里最后几块肉。","你的拿手菜很出名，一上桌，大家就纷纷掏出手机看外卖。","公筷到你手里活不过三秒，转眼就认你做了主人。","你“修好”了路由器，从此全家只能靠聊天度日。","你夹鱼肚子的身手，快得连鱼都没反应过来。","你玩游戏耍赖就算了，耍了赖还能输，实在难得。","你剥一只虾尝一只虾，还说是在帮大家确认熟没熟。","你说自己不挑食，只是把葱姜蒜和香菜都请出了碗。","你发的全家合影只修了自己一个人，大家都看出来了。","你一拿到好牌就开始哼歌，全桌谢谢你的实时播报。","你从没给大家续过一次茶，茶壶都快不认识你了。","你是这桌最让人没辙的一位，不过座位还是给你留着呢。"]]};
+// All wording lives in lang/<code>.json and is injected as L before this file.
+const TIERS = L.tiers, STORIES = L.stories, TWISTS = L.twists;
+const TILES = ['🍊','🌰','⭐','🔔','🍪','🍒'];
+const MODES = ['plain','diag','wrap','star','rise'].map((id, i) => ({id, name:L.modeNames[i]}));
+const T = (key, vars = {}) => L.ui[key].replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+
+// Original drawing for this game: lights, snow, candle, steam and one chair kept free. Static markup only, no user text.
+function scene(){
+  const bulbs = [[14,18],[48,29],[84,35],[120,31],[154,19],[188,30],[222,36],[258,31],[292,20],[326,27]];
+  const colours = ['#ffd45e','#ff6b52','#7ee0a1','#8fc7ff'];
+  const snow = [[28,0],[62,2.6],[97,1.1],[133,3.8],[171,.4],[206,2],[241,4.4],[277,1.6],[309,3.1],[46,5],[190,5.6],[262,.9]];
+  const chair = (x, saved) => `<g transform="translate(${x} 78)"${saved ? ' class="saved"' : ''}>
+    <path d="M4 52V6q0-6 6-6h24q6 0 6 6v46" fill="none" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 8v40M22 8v40M32 8v40" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="2.5"/></g>`;
+  const box = document.createElement('div'); box.className = 'scene';
+  box.innerHTML = `<svg viewBox="0 0 340 200" role="img" aria-label="${T('sceneAlt').replace(/"/g, '&quot;')}">
+  <rect width="340" height="200" rx="14" fill="#17352c"/>
+  ${snow.map(([x, d], i) => `<circle class="flake" cx="${x}" cy="-6" r="${i % 3 ? 1.8 : 2.8}" fill="#fff" style="animation-delay:-${d}s"/>`).join('')}
+  <path d="M0 12 Q42 40 84 32 T154 16 Q200 44 258 28 T340 24" fill="none" stroke="#0b1d17" stroke-width="2"/>
+  ${bulbs.map(([x, y], i) => `<g class="bulb" style="animation-delay:-${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 4}" r="9" fill="${colours[i % 4]}" opacity=".25"/><ellipse cx="${x}" cy="${y + 4}" rx="3.6" ry="5" fill="${colours[i % 4]}"/></g>`).join('')}
+  ${chair(42)}${chair(148, true)}${chair(254)}
+  <path class="spark" d="M170 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9a8"/>
+  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0z" fill="#b8402a"/>
+  <g transform="translate(92 96)"><rect x="-5" y="12" width="10" height="28" rx="2" fill="#fff7e6"/><circle class="glow" cy="2" r="17" fill="#ffd45e" opacity=".25"/><path class="flame" d="M0-10C7 0 7 8 0 11-7 8-7 0 0-10z" fill="#ffb52e"/><ellipse cy="41" rx="13" ry="4" fill="#d9a441"/></g>
+  <g transform="translate(222 108)"><path d="M0 8h52v18q0 10-10 10H10Q0 36 0 26z" fill="#2f6f8f"/><rect x="-4" y="5" width="60" height="6" rx="3" fill="#3d87aa"/><circle cx="26" cy="3" r="4" fill="#d9a441"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M14-4q-7-8 0-15t0-14"/><path class="steam two" d="M28-6q7-8 0-15t0-14"/><path class="steam three" d="M42-4q-7-8 0-15t0-14"/></g></g>
+  <circle cx="145" cy="138" r="9" fill="#ff9a2e"/><circle cx="160" cy="140" r="8" fill="#ffab3d"/><path d="M145 129q4-6 9-4-2 5-9 4" fill="#4f9a55"/>
+  <path d="M184 128h18l-3 15h-12z" fill="#6fae7b"/><path d="M202 131q9 2 0 8" fill="none" stroke="#6fae7b" stroke-width="3"/>
+  </svg>`;
+  return box;
+}
+
+// Pure game logic: no DOM, so the same code is played by the test bots.
+const W = 6, H = 6, MOVES = 10, EPOCH = Date.UTC(2026, 11, 1);
+
+function hash(s){ let h = 2166136261; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dayNumber(iso){ const [y,m,d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m-1, d) - EPOCH) / 864e5); }
+const mod = (n, m) => ((n % m) + m) % m;
+
+// Walk a fixed shuffle of a list, k items a day, so nothing repeats until the list is used up.
+function dealt(list, day, k, salt){
+  const cycle = Math.floor(list.length / k), r = rng(hash(salt));
+  const order = list.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const at = mod(day, cycle) * k;
+  return order.slice(at, at + k).map(i => list[i]);
+}
+
+function newTile(g){ if (g.mode === 'star' && g.next() < 0.07) return -1; return Math.floor(g.next() * g.kinds); }
+function neighbours(g, i){
+  const x = i % W, y = Math.floor(i / W), out = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+    if (!dx && !dy) continue;
+    if (dx && dy && g.mode !== 'diag') continue;
+    let nx = x + dx; const ny = y + dy;
+    if (g.mode === 'wrap') nx = mod(nx, W);
+    if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
+  }
+  return out;
+}
+function groupAt(g, i){
+  const kind = g.board[i];
+  if (kind < 0) return [];                     // candles are not tapped on their own
+  const seen = new Set([i]), stack = [i];
+  while (stack.length){ const c = stack.pop();
+    for (const n of neighbours(g, c)) if (!seen.has(n) && g.board[n] === kind){ seen.add(n); stack.push(n); } }
+  if (g.mode === 'star') for (const c of [...seen]) for (const n of neighbours(g, c)) if (g.board[n] < 0) seen.add(n);
+  return [...seen];
+}
+function moves(g){ const done = new Set(), out = [];
+  for (let i = 0; i < W*H; i++){ if (done.has(i) || g.board[i] < 0) continue;
+    const grp = groupAt(g, i); grp.forEach(c => done.add(c)); if (grp.length >= 2) out.push({at:i, cells:grp}); }
+  return out; }
+// Points: wanted tiles cleared, plus a bonus for big groups (5+), so planning pays.
+function worth(g, cells){ const hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+  return hits + (hits ? Math.max(0, cells.length - 4) : 0); }
+function play(g, cells){
+  g.score += worth(g, cells); g.left--;
+  const gone = new Set(cells);
+  for (let x = 0; x < W; x++){
+    const col = [];
+    for (let y = 0; y < H; y++) if (!gone.has(y*W + x)) col.push(g.board[y*W + x]);
+    while (col.length < H) g.mode === 'rise' ? col.push(newTile(g)) : col.unshift(newTile(g));
+    for (let y = 0; y < H; y++) g.board[y*W + x] = col[y];
+  }
+  let guard = 0;
+  while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+}
+function start(seed, mode, kinds, want){
+  const g = {mode, kinds, want, score:0, left:MOVES, next:rng(seed), board:[]};
+  g.board = Array.from({length:W*H}, () => newTile(g));
+  let guard = 0; while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+  return g;
+}
+function randomRun(g, r){ while (g.left > 0){ const m = moves(g); if (!m.length) break; play(g, m[Math.floor(r() * m.length)].cells); } return g.score; }
+// Takes the best immediate points, preferring the larger group on a tie.
+function lookahead(g){ while (g.left > 0){ const m = moves(g); if (!m.length) break;
+  m.sort((a, b) => (worth(g, b.cells) - worth(g, a.cells)) || (b.cells.length - a.cells.length)); play(g, m[0].cells); } return g.score; }
+// The day calibrates itself: play it 200 times at random, set the target above the typical result,
+// and never above what the simple lookahead player actually reaches, so every board is winnable.
+function puzzle(iso){
+  const day = dayNumber(iso), r = rng(hash('mode' + iso));
+  const mode = MODES[mod(day, MODES.length)], kinds = mode.id === 'diag' ? 6 : 5;
+  const a = Math.floor(r() * kinds), b = (a + 1 + Math.floor(r() * (kinds - 1))) % kinds;
+  const seed = hash('board' + iso), want = [a, b];
+  const scores = [], bot = rng(seed ^ 0x9e3779b9);
+  for (let i = 0; i < 200; i++) scores.push(randomRun(start(seed, mode.id, kinds, want), bot));
+  scores.sort((p, q) => p - q);
+  const target = Math.min(scores[Math.floor(scores.length * 0.65)] + 1, lookahead(start(seed, mode.id, kinds, want)));
+  return {iso, day, mode, kinds, want, seed, target};
+}
+const fresh = p => start(p.seed, p.mode.id, p.kinds, p.want);
+function today(iso, n = 0){
+  const day = dayNumber(iso);
+  return { n, pairs: TIERS.map((deck, i) => dealt(deck, day + n, 1, 'tier' + i)[0]),
+    stories: STORIES.map((deck, i) => dealt(deck, day, 1, 'story' + i)[0]),
+    twist: TWISTS[mod(day, TWISTS.length)] };
+}
+// A friend link carries only the date, a first name, six bits and which set of questions was used. It lives after the # so it is never sent to a server.
+function packLink(iso, name, mine, guess, n = 0){ return '#t=' + [iso, encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E'), mine.join(''), guess.join(''), n].join('~'); }
+function readLink(h){
+  const m = /^#t=(\d{4}-\d{2}-\d{2})~([^~]{0,200})~([01]{3})~([01]{3})(?:~(\d{1,2}))?$/.exec(h || ''); if (!m) return null;
+  let name; try { name = decodeURIComponent(m[2]).slice(0, 20); } catch { return null; }
+  return {iso:m[1], name, mine:[...m[3]].map(Number), guess:[...m[4]].map(Number), n:Number(m[5] || 0)};
+}
+
+// Optional table-mix round. Ten statements from the public-domain IPIP pool, two per trait, as worded in the Mini-IPIP.
+// A ten-statement taster is not a validated test, and the seating rules below are house rules, not research findings.
+const TRAITS = L.traits.map(([key, low, high]) => ({key, low, high}));
+// [statement, trait, reversed]
+const ITEMS = [[0,false],[1,false],[2,false],[3,true],[4,false],[0,true],[1,true],[2,true],[3,false],[4,true]].map(([t, rev], i) => [L.items[i], t, rev]);
+function score(answers){ const s = [0,0,0,0,0]; ITEMS.forEach(([, t, rev], i) => s[t] += rev ? 6 - answers[i] : answers[i]); return s; }
+function packSeat(name, s){ return '#m=' + encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E') + '~' + s.join('.'); }
+function readSeats(text){
+  const out = [], re = /#m=([^~\s]{0,200})~((?:10|[2-9])(?:\.(?:10|[2-9])){4})(?![\d.])/g; let m;
+  while ((m = re.exec(text || ''))) { try { out.push({name:decodeURIComponent(m[1]).slice(0, 20) || T('guest'), s:m[2].split('.').map(Number)}); } catch {} }
+  return out;
+}
+// Alternate the chattiest with the quietest round the table.
+function seating(people){
+  const q = people.slice().sort((a, b) => b.s[0] - a.s[0]), order = [];
+  while (q.length){ order.push(q.shift()); if (q.length) order.push(q.pop()); }
+  return order;
+}
+// Eight or more: two tables with talkers shared out evenly. Nobody is left out.
+function tables(people){
+  if (people.length < 8) return [seating(people)];
+  const sorted = people.slice().sort((a, b) => b.s[0] - a.s[0]), two = [[], []];
+  sorted.forEach((p, i) => two[[0,1,1,0][i % 4]].push(p));
+  return two.map(seating);
+}
+const mean = (people, t) => people.reduce((a, p) => a + p.s[t], 0) / people.length;
+function tableTips(people){
+  const talkers = people.filter(p => p.s[0] >= 7).length, tips = [];
+  if (!talkers) tips.push(T('tipNoTalkers'));
+  else if (talkers * 2 > people.length) tips.push(T('tipManyTalkers'));
+  else tips.push(T('tipFair'));
+  if (mean(people, 1) < 6) tips.push(T('tipDirect'));
+  if (mean(people, 3) < 6) tips.push(T('tipFeelings'));
+  if (mean(people, 2) >= 7) tips.push(T('tipOrganisers'));
+  return tips;
+}
+
+const legal = () => el('p', {class:'legal'}, T('legal'));
+const deeper = () => el('p', {class:'quiet'}, el('a', {href:'https://ipip.ori.org', target:'_blank', rel:'noopener'}, T('dig')), L.ui.ipipNote ? el('span', {}, ' ' + L.ui.ipipNote) : null);
+function dots(i, n){ return el('div', {class:'dots', 'aria-hidden':'true'}, ...Array.from({length:n}, (_, k) => el('span', {class:k < i ? 'done' : k === i ? 'now' : ''}))); }
+
+function mixIntro(){
+  show(heading(T('whoTable')),
+    el('p', {}, T('mixIntro')),
+    el('p', {class:'quiet'}, T('mixPrivacy')),
+    button(T('start'), () => mixAsk(0, [])), button(T('haveCodes'), mixTable, 'plain'), button(T('tooFiddly'), bell, 'plain'), legal());
+}
+function mixAsk(i, answers){
+  const pick = v => { answers[i] = v; if (i < ITEMS.length - 1) return mixAsk(i + 1, answers); state.seat = score(answers); mixResult(); };
+  show(dots(i, ITEMS.length), heading(ITEMS[i][0]),
+    el('div', {class:'slide'}, ...L.likert.map((t, k) => [t, 5 - k]).map(([t, v]) => button(t, () => pick(v), 'choice small'))));
+}
+function meters(s){
+  return el('ul', {class:'meters'}, ...TRAITS.map((t, i) => { const f = el('span', {class:'fill'}); setTimeout(() => f.style.width = (s[i] - 2) / 8 * 100 + '%', 60 + i * 120);
+    return el('li', {}, el('strong', {}, t.key), ' ', el('span', {class:'quiet'}, s[i] >= 7 ? t.high : s[i] <= 5 ? t.low : T('inBetween')), el('div', {class:'bar'}, f)); }));
+}
+function mixResult(){
+  const input = el('input', {id:'seatname', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('seatCodeLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    out.value = `${T('seatMessage')}\n${hosted ? pageUrl() : ''}\n${packSeat(state.name, state.seat)}`; return out.value; };
+  input.addEventListener('input', make);
+  show(heading(T('yourSeat')), meters(state.seat), deeper(),
+    el('p', {}, T('sendToComing')),
+    el('label', {for:'seatname'}, T('yourName')), input, out, copyButton(make, out, note), note,
+    button(T('buildMine'), mixTable, 'plain'), legal());
+  make();
+}
+function copyButton(make, box, note){
+  return button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copied'); }
+    catch (e) { box.select(); note.textContent = T('selectCopy'); } });
+}
+function mixTable(){
+  const box = el('textarea', {id:'codes', rows:'5'}), result = el('div', {'aria-live':'polite'});
+  if (state.codes) box.value = state.codes;
+  const build = () => { state.codes = box.value;
+    const guests = readSeats(box.value), people = (state.seat ? [{name:state.name || T('you'), s:state.seat}] : []).concat(guests);
+    if (people.length < 2) return result.replaceChildren(el('p', {}, T('needGuest')));
+    const sets = tables(people);
+    result.replaceChildren(
+      ...sets.map((order, n) => el('div', {}, el('h3', {}, sets.length > 1 ? T('tableN', {n:n+1}) : T('seatOrder')), el('ol', {class:'seats'}, ...order.map(p => el('li', {}, p.name))))),
+      el('ul', {}, ...tableTips(people).map(t => el('li', {}, t))),
+      people.length < 6 ? el('p', {class:'quiet'}, T('moreCodes')) : null,
+      button(T('reportBack'), () => mixReport(people.length), 'plain'));
+  };
+  show(heading(T('buildTitle')), el('label', {for:'codes'}, T('pasteGuests')), box,
+    button(T('seatThem'), build), result, legal());
+}
+function mixReport(count){
+  const got = {};
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('reportLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('reportMessage', {count, lively:got.lively || '?', civil:got.civil || '?', helped:got.helped || '?'});
+  const row = (key, label) => { const btns = [T('yes'),T('partly'),T('no')].map(v => el('button', {type:'button', class:'pill', 'aria-pressed':'false', onclick:e => { got[key] = v; btns.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, v));
+    return el('div', {}, el('p', {}, label), ...btns); };
+  show(heading(T('howWent')), row('lively', T('wasLively')), row('civil', T('wasCivil')), row('helped', T('didHelp')),
+    el('p', {}, T('sendReport')), out, copyButton(make, out, note), note, button(T('back'), home, 'plain'), legal());
+  make();
+}
+
+const COOKIES = L.jokes, SPICE = L.spice;
+const decks = [[], [], []];
+function drawCookie(level){
+  if (!decks[level].length){ const d = COOKIES[level].slice(); for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } decks[level] = d; }
+  return decks[level].pop();
+}
+
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
+let bellTick = null;
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+const heading = t => el('h2', {tabindex:'-1'}, t);
+const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
+const pad = n => String(n).padStart(2, '0');
+function localIso(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+const pageUrl = () => location.href.split('#')[0].split('?')[0];
+const params = new URLSearchParams(location.search);
+let friend = readLink(location.hash);
+// Links only work when the game is hosted on its own address. Inside a preview frame, send a code to paste instead.
+const hosted = /^(https?|file):$/.test(location.protocol) && window.top === window;
+let iso = friend ? friend.iso : (/^\d{4}-\d{2}-\d{2}$/.test(params.get('d') || '') ? params.get('d') : localIso());
+const state = {name:'', mine:[], guess:[], score:null, p:null, d:today(iso, friend ? friend.n : 0)};
+function useCode(text){ const f = readLink((/#t=\S+/.exec(text) || [''])[0]); if (!f) return false;
+  friend = f; iso = f.iso; state.d = today(iso, friend.n); state.mine = []; state.guess = []; state.p = null; home(); return true; }
+
+function home(){
+  state.p = state.p || puzzle(iso);
+  const when = new Date(iso + 'T12:00:00');
+  $('#date').textContent = L.meta.dateFormat.replace('{weekday}', L.meta.days[when.getDay()]).replace('{day}', when.getDate() === 1 && L.meta.code === 'fr' ? '1er' : when.getDate() === 1 && L.meta.code === 'it' ? '1°' : when.getDate()).replace('{month}', L.meta.months[when.getMonth()]);
+  if (friend) return show(scene(), heading(friend.name ? T('friendTitle', {name:friend.name}) : T('friendTitleAnon')),
+    el('p', {}, T('friendIntro')), button(T('sitDown'), () => ask(0, 'mine')));
+  show(scene(), heading(T('homeTitle')),
+    el('ol', {class:'courses'}, el('li', {}, T('course1')), el('li', {}, T('course2')), el('li', {}, T('course3'))),
+    button(T('noTable'), invite, 'plain'),
+    el('p', {class:'quiet'}, T('todayMode', {mode:state.p.mode.name})),
+    button(T('start'), board), button(T('skip'), () => ask(0, 'mine'), 'plain'), button(T('whoTable'), mixIntro, 'plain'), bellButton(), cookieButton(), button(T('research'), preamble, 'plain'), codeBox());
+}
+
+function cookies(){
+  const card = el('p', {class:'card', 'aria-live':'polite'});
+  const next = () => fillCard(card, drawCookie(state.spice || 0));
+  show(heading(T('cookiesTitle')), el('p', {}, T('cookiesIntro')), spicePills(next), card,
+    button(T('crack'), next), button(T('back'), home, 'plain'));
+  next();
+}
+const cookieButton = () => button(T('cookiesButton'), cookies, 'plain');
+
+const SWAPS = L.swaps;
+function bell(){
+  let audio = null, round = 0;
+  const big = el('p', {class:'big', role:'timer'}), move = el('p', {class:'card', 'aria-live':'assertive'}), stop = button(T('stop'), bell, 'plain');
+  function ring(){ try { [0, 0.35, 0.7].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + d;
+        o.frequency.value = 880; g.gain.setValueAtTime(0.25, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.3); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3); }); } catch (e) {} }
+  function start(mins){
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+    let end = Date.now() + mins * 60000;
+    const tick = () => { let left = Math.round((end - Date.now()) / 1000);
+      if (left <= 0) { ring(); fillCard(move, SWAPS[round++ % SWAPS.length] + ' ' + T('passFine')); end = Date.now() + mins * 60000; left = mins * 60; }
+      big.textContent = `${Math.floor(left / 60)}:${pad(left % 60)}`; };
+    show(heading(T('bellTitle')), el('p', {}, T('bellRunning', {mins})), big, move, stop);
+    fillCard(move, T('bellWait')); tick(); bellTick = setInterval(tick, 500);
+  }
+  show(heading(T('bellTitle')), el('p', {}, T('bellIntro')),
+    ...[10, 20, 30].map(m => button(T('bellEvery', {mins:m}), () => start(m), 'choice small')), button(T('back'), home, 'plain'));
+}
+const bellButton = () => button(T('bellButton'), bell, 'plain');
+
+// The step before the game: get people to the same table. Nothing typed here is stored or sent anywhere by the page.
+function invite(){
+  let what = L.inviteKinds[0][0];
+  const when = el('input', {id:'when', maxlength:'60', placeholder:T('whenPlaceholder'), autocomplete:'off'});
+  const out = el('textarea', {rows:'7', readonly:'', 'aria-label':T('invitationLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('inviteMessage', {what, when:when.value.trim() ? T('inviteWhenJoin', {when:when.value.trim()}) : ''})
+    + (hosted ? `\n${T('inviteGameLine')} ${pageUrl()}` : '');
+  const kinds = L.inviteKinds.map(([v, label], i) =>
+    el('button', {type:'button', class:'pill', 'aria-pressed':String(!i), onclick:e => { what = v; kinds.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, label));
+  when.addEventListener('input', make);
+  show(heading(T('inviteTitle')), el('p', {}, T('inviteIntro')),
+    el('div', {role:'group', 'aria-label':T('inviteGroup')}, ...kinds), el('label', {for:'when'}, T('whenLabel')), when, out, copyButton(make, out, note), note,
+    el('p', {class:'quiet'}, T('inviteSafety')), button(T('back'), home, 'plain'));
+  make();
+}
+
+// Shown first. Figures and quotes were checked against the linked pages on 11 December 2026.
+function preamble(){
+  const src = (href, text) => el('p', {class:'quiet'}, el('a', {href, target:'_blank', rel:'noopener'}, text));
+  const block = (h, body, ...more) => el('section', {class:'why'}, el('h3', {}, h), el('p', {}, body), ...more);
+  show(scene(), heading(T('preTitle')), el('p', {}, T('preIntro')),
+    button(T('inviteSomeone'), invite), button(T('goGame'), home, 'plain'),
+    block(T('preCompanyH'), T('preCompany'), src('https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515', 'Dunbar 2017, Breaking Bread')),
+    block(T('preHesitantH'), T('preHesitant'), src('https://faculty.haas.berkeley.edu/jschroeder/Publications/Epley%26Schroeder2014.pdf', 'Epley & Schroeder 2014, Mistakenly Seeking Solitude')),
+    block(T('preQuietH'), T('preQuiet'), src('https://durham-repository.worktribe.com/preview/1290143/29272.pdf', 'Nguyen, Ryan & Deci 2018, Solitude')),
+    block(T('preBookH'), T('preBook')), block(T('preWaysH'), T('preWays')),
+    button(T('goGame'), home, 'plain'));
+}
+
+function codeBox(){
+  const input = el('input', {id:'code', autocomplete:'off'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  return el('details', {}, el('summary', {}, T('codeSummary')), el('label', {for:'code'}, T('codeLabel')), input,
+    button(T('codeOpen'), () => { if (!useCode(input.value)) note.textContent = T('codeNone'); }, 'plain'), note);
+}
+
+function board(){
+  const p = state.p, g = fresh(p);
+  const stats = {scoring:0, quiet:0, best:0, bonus:0};
+  let busy = false;
+  const grid = el('div', {class:'grid', role:'grid', 'aria-label':T('boardLabel')});
+  const status = el('p', {class:'status'}), feedback = el('p', {class:'feedback', 'aria-live':'polite'}, T('yourMove'));
+  const fill = el('div', {class:'fill'}), bar = el('div', {class:'bar', 'aria-hidden':'true'}, fill);
+  const wrap = el('div', {class:'boardwrap'}, grid);
+  function draw(changed = new Set()){
+    grid.replaceChildren(...g.board.map((k, i) => el('button', {type:'button', class:'tile' + (g.want.includes(k) || k < 0 ? ' want' : '') + (changed.has(i) ? ' drop' : ''),
+      'data-i':i, 'aria-label':T('tileLabel', {thing:k < 0 ? T('candle') : L.tileNames[k], row:Math.floor(i/6)+1, col:i%6+1}),
+      onclick:() => tap(i)}, k < 0 ? '🕯️' : TILES[k])));
+    status.textContent = T('status', {score:g.score, target:p.target, left:g.left});
+    fill.style.width = Math.min(100, 100 * g.score / p.target) + '%';
+  }
+  function float(points, cell){
+    const f = el('span', {class:'float', 'aria-hidden':'true'}, '+' + points);
+    f.style.left = cell.offsetLeft + cell.offsetWidth / 2 + 'px'; f.style.top = cell.offsetTop + 'px';
+    wrap.append(f); setTimeout(() => f.remove(), 900);
+  }
+  function tap(i){
+    if (busy || g.left <= 0) return;
+    const cells = groupAt(g, i);
+    if (cells.length < 2) { const t = grid.children[i]; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+      feedback.textContent = T('onItsOwn'); return; }
+    busy = true;
+    const points = worth(g, cells), hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+    cells.forEach(c => grid.children[c].classList.add('pop'));
+    if (points) float(points, grid.children[i]);
+    setTimeout(() => {
+      const before = g.board.slice(), reached = g.score >= p.target;
+      play(g, cells); draw(new Set(g.board.map((k, n) => k !== before[n] || cells.includes(n) ? n : -1)));
+      if (points) { stats.scoring++; stats.best = Math.max(stats.best, points); stats.bonus += points - hits;
+        feedback.textContent = (points > hits ? T('plusBonus', {points, bonus:points - hits}) : T('plus', {points})) + (!reached && g.score >= p.target ? ' ' + T('targetReached') : ''); }
+      else { stats.quiet++; feedback.textContent = T('noPoints'); }
+      feedback.classList.remove('bump'); void feedback.offsetWidth; feedback.classList.add('bump');
+      busy = false;
+      if (g.left === 0) { busy = true; state.score = g.score; setTimeout(result, 900); }
+    }, 260);
+  }
+  function behind(){
+    const li = (h, t) => el('li', {}, el('strong', {}, h + ' '), t);
+    return el('details', {class:'behind'}, el('summary', {}, T('behindSummary')),
+      el('p', {}, T('behindUsed')),
+      el('ul', {}, li(T('goalH'), T('goal', {target:p.target})), li(T('rewardH'), T('reward', {n:stats.scoring, best:stats.best})),
+        li(T('luckH'), T('luck')), li(T('levelH'), T('level')), li(T('collectH'), T('collect'))),
+      el('p', {}, T('leftOut')),
+      el('ul', {}, li(T('soCloseH'), T('soClose')), li(T('livesH'), T('none')), li(T('daysH'), T('days')), li(T('payH'), T('pay')), li(T('notifyH'), T('none'))),
+      el('p', {class:'quiet'}, el('a', {href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5445157/', target:'_blank', rel:'noopener'}, T('readStudy'))));
+  }
+  function result(){
+    const p3 = Math.round(p.target * 1.5), p2 = Math.round(p.target * 1.25);
+    const n = g.score >= p3 ? 3 : g.score >= p2 ? 2 : g.score >= p.target ? 1 : 0;
+    state.stars = n;
+    const stars = el('p', {class:'big', 'aria-label':T('starsLabel', {n})}, ...[0,1,2].map(i => { const s = el('span', {class:'star' + (i < n ? ' won' : ''), 'aria-hidden':'true'}, i < n ? '★' : '☆'); s.style.animationDelay = i * 0.25 + 's'; return s; }));
+    show(heading(n ? T('cleared') : T('goodGo')), stars,
+      el('p', {}, T('resultLine', {score:g.score, target:p.target})), behind(),
+      button(T('next'), () => ask(0, 'mine')), button(T('again'), board, 'plain'));
+  }
+  const how = T(p.mode.id === 'diag' ? 'howTapDiag' : p.mode.id === 'wrap' ? 'howTapWrap' : 'howTap');
+  show(heading(p.mode.name),
+    el('ul', {class:'how'}, el('li', {}, how),
+      el('li', {}, T('howOnly', {a:TILES[p.want[0]], b:TILES[p.want[1]]}) + (p.mode.id === 'star' ? ' ' + T('howCandle') : '')),
+      el('li', {}, T('howOthers')),
+      el('li', {}, T('howBig') + (p.mode.id === 'rise' ? ' ' + T('howRise') : ''))),
+    bar, wrap, status, feedback);
+  draw();
+}
+
+function ask(i, who){
+  const name = friend && friend.name;
+  const pick = c => { state[who][i] = c;
+    if (i < 2) return ask(i + 1, who);
+    if (who === 'mine') return ask(0, 'guess');
+    friend ? reveal() : findOut(); };
+  show(dots((who === 'mine' ? 0 : 3) + i, 6), heading(who === 'mine' ? T('youQ', {n:i+1}) : name ? T('guessNameQ', {name, n:i+1}) : T('guessThemQ', {n:i+1})),
+    el('p', {}, who === 'mine' ? T('moreYou') : !friend ? T('whichWouldPick') : name ? T('whichNamePick', {name}) : T('whichTheyPick')),
+    el('div', {class:'choices slide'}, button(state.d.pairs[i][0], () => pick(0), 'choice'), el('span', {class:'or'}, T('or')), button(state.d.pairs[i][1], () => pick(1), 'choice')),
+    !friend && who === 'mine' && i === 0 ? button(T('differentQs'), () => { state.d = today(iso, (state.d.n + 1) % 30); ask(0, 'mine'); }, 'plain') : null);
+}
+// The payoff for playing alone: a guess is only a guess until you ask.
+function findOut(){
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.35}s`},
+    el('div', {}, T('youGuessed', {choice:pr[state.guess[i]]})), el('div', {class:'talk'}, T('askThem', {question:pr[2]}))));
+  show(heading(T('findTitle')), el('p', {}, T('findIntro')),
+    el('ul', {class:'reveal'}, ...rows), button(T('storyOrJoke'), story), button(T('sendThem'), share, 'plain'));
+}
+
+function reveal(){
+  const name = friend.name;
+  const right = state.guess.filter((v, i) => v === friend.mine[i]).length;
+  const theirRight = friend.guess.filter((v, i) => v === state.mine[i]).length;
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.45}s`}, el('strong', {}, pr[0] + ' / ' + pr[1]),
+    el('div', {}, T('revealLine', {a:pr[state.mine[i]], name:name || T('they'), b:pr[friend.mine[i]]})),
+    el('div', {class:'talk'}, (state.guess[i] === friend.mine[i] ? T('knew') : T('news')) + ' ' + T('askQ', {question:pr[2]}))));
+  show(heading(name ? T('readTitle', {name, n:right}) : T('readTitleAnon', {n:right})),
+    el('p', {}, name ? T('readYou', {name, n:theirRight}) : T('readYouAnon', {n:theirRight})), el('ul', {class:'reveal'}, ...rows),
+    button(T('oneStory'), story), button(T('whoTable'), mixIntro, 'plain'));
+}
+
+function spicePills(onPick){
+  const warn = el('p', {class:'quiet'});
+  const pills = SPICE.map((name, i) => el('button', {type:'button', class:'pill spice', 'aria-pressed':String(i === (state.spice || 0)), onclick:() => {
+    state.spice = i; pills.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    warn.textContent = i === 2 ? T('chilliWarn') : ''; onPick(); }}, (i ? '🌶️'.repeat(i) + ' ' : '') + name));
+  return el('div', {role:'group', 'aria-label':T('spiceLabel')}, ...pills, warn);
+}
+function fillCard(card, text){ card.textContent = text; card.classList.remove('crack'); void card.offsetWidth; card.classList.add('crack'); }
+
+function story(){
+  let kind = 'story', level = 0, extra = 0;
+  const card = el('p', {class:'card', 'aria-live':'polite'}), twist = el('p', {class:'quiet'});
+  const depth = ['depthLight', 'depthWarmer', 'depthDeep'];
+  const drawStory = () => { const deck = STORIES[level];
+    fillCard(card, extra ? deck[(deck.indexOf(state.d.stories[level]) + extra) % deck.length] : state.d.stories[level]);
+    twist.textContent = T(depth[level]) + (level && state.d.twist ? ' ' + state.d.twist : ''); };
+  const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
+  const deeperBtn = button(T('deeperBtn'), () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? T('lighterBtn') : T('deeperBtn'); drawStory(); }, 'plain');
+  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); extra++; drawStory(); }, 'plain');
+  const spice = spicePills(drawJoke);
+  const tabs = [['story', T('tabStory')], ['joke', T('tabJoke')]].map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
+  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(['story','joke'][i] === k)));
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k === 'joke'; k === 'joke' ? drawJoke() : drawStory(); }
+  show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, another, deeperBtn, button(T('passOn'), share));
+  choose('story');
+}
+
+function share(){
+  const input = el('input', {id:'name', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'6', readonly:'', 'aria-label':T('messageLabel')});
+  const note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    const code = packLink(iso, state.name, state.mine, state.guess, state.d.n);
+    const url = hosted ? pageUrl() + code : T('pasteUnder') + ' ' + code;
+    const line = friend ? T('shareLineFriend', {n:state.guess.filter((v,i)=>v===friend.mine[i]).length}) : T('shareLine');
+    out.value = `${T('title')} · ${iso}\n${state.stars !== undefined ? '★'.repeat(state.stars) + '☆'.repeat(3-state.stars) + '\n' : ''}${line}\n${url}`; return out.value; };
+  input.addEventListener('input', make);
+  const send = button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copiedOne'); }
+    catch (e) { out.select(); note.textContent = T('selectCopy'); } });
+  show(heading(T('shareTitle')), el('label', {for:'name'}, T('nameOptional')), input, out, send, note,
+    button(T('planMeal'), mixIntro, 'plain'),
+    cookieButton(),
+    button(T('done'), () => show(heading(T('doneTitle')), el('p', {}, T('doneText'))), 'plain'));
+  make();
+}
+// Language switcher. The part after # travels with it, so a friend link opens in either language.
+$('#lang').addEventListener('change', e => { const here = L.meta.code === 'en' ? '' : '../', code = e.target.value;
+  location.href = here + (code === 'en' ? '' : code + '/') + (location.protocol === 'file:' ? 'index.html' : '') + location.search + location.hash; });
+friend || params.has('d') ? home() : preamble();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ti ho tenuto il posto</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ti ho tenuto il posto">
+<meta property="og:site_name" content="Ti ho tenuto il posto">
+<meta property="og:description" content="Ti ho tenuto il posto. Un gioco quotidiano da cinque minuti per la tavola: un piccolo rompicapo, tre ipotesi su qualcuno che conosci e una cosa che vale la pena dire ad alta voce.">
+<meta name="description" content="Ti ho tenuto il posto. Un gioco quotidiano da cinque minuti per la tavola: un piccolo rompicapo, tre ipotesi su qualcuno che conosci e una cosa che vale la pena dire ad alta voce.">
+<meta property="og:url" content="https://be.gr8.pub/seat/it/">
+<meta property="og:image" content="https://be.gr8.pub/seat/it/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una tavola a festa con lucine, una candela, una pentola fumante e una sedia tenuta per te">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Un piccolo gioco di società quotidiano: un rompicapo da sparecchiare a colpi di dito, tre «questo o quello» da indovinare su qualcuno che conosci e una domanda per raccontarsi.">
+<style>
+:root{--bg:#10251f;--card:#f6efe0;--ink:#1d211c;--accent:#b8402a;--gold:#e9b949;--soft:#5d6459}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:430px;margin:0 auto;padding:16px}
+header{color:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
+#main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
+h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
+button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+.go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
+.go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
+.choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
+.or{display:block;text-align:center;color:var(--soft);padding:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:manipulation}
+.tile{aspect-ratio:1;border:2px solid transparent;background:#fff;font-size:26px;padding:0;min-width:0}
+.tile.want{border-color:var(--gold);background:#fff3cf}
+.status{font-weight:600;text-align:center} .quiet{color:var(--soft);font-size:15px}
+.card{font:600 21px/1.4 Georgia,serif;background:#fff;border-inline-start:5px solid var(--gold);padding:16px;border-radius:8px}
+.big{font-size:44px;text-align:center;margin:0;color:var(--accent)}
+details{margin-top:14px} summary{cursor:pointer;color:var(--accent)}
+.reveal{list-style:none;padding:0} .reveal li{border-top:1px solid #d8cfba;padding:10px 0} .talk{color:var(--accent)}
+input,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #9b957f;margin:4px 0}
+textarea{font-size:14px;resize:none;word-break:break-all}
+footer{color:#c9d3cc;font-size:13px;margin-top:12px}
+.how{padding-inline-start:20px;font-size:15px;margin:0 0 12px}
+.bar{height:10px;background:#e2d9c2;border-radius:6px;overflow:hidden;margin-bottom:10px} .fill{height:100%;width:0;background:var(--gold);transition:width .4s}
+.boardwrap{position:relative}
+.feedback{text-align:center;color:var(--accent);font-weight:600;min-height:1.5em;margin:0}
+.float{position:absolute;transform:translateX(-50%);font:700 30px Georgia,serif;color:var(--accent);text-shadow:0 0 6px #fff,0 0 6px #fff;pointer-events:none;animation:rise .9s ease-out forwards}
+.tile.pop{animation:pop .26s ease-in forwards} .tile.drop{animation:drop .3s ease-out} .tile.shake{animation:shake .3s}
+.bump{animation:bump .35s} .star{display:inline-block} .star.won{animation:bump .5s both}
+.behind{margin:10px 0;font-size:15px} .behind ul{padding-inline-start:20px} a{color:var(--accent)}
+@keyframes pop{40%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+@keyframes drop{from{transform:translateY(-14px);opacity:.2}}
+@keyframes rise{to{top:-40px;opacity:0}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes bump{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px} .dots span{width:9px;height:9px;border-radius:50%;background:#d8cfba} .dots .done{background:var(--gold)} .dots .now{background:var(--accent);transform:scale(1.4)}
+.slide{animation:slide .28s ease-out} .turn{animation:slide .4s ease-out both} .choice.small{padding:11px;margin-top:8px}
+.meters{list-style:none;padding:0} .meters .fill{display:block;transition:width .6s} .meters .bar{margin:4px 0 10px}
+.pill{padding:9px 18px;margin-inline-end:8px;border:2px solid var(--accent);background:#fff;color:var(--accent)} .pill[aria-pressed=true]{background:var(--accent);color:#fff}
+.legal{font-size:13px;color:var(--soft);border-top:1px solid #d8cfba;padding-top:10px;margin-top:16px} .seats{columns:2}
+@keyframes slide{from{transform:translateX(24px);opacity:0}}
+.crack{animation:crack .45s ease-out} .pill{margin-bottom:6px;margin-inline-end:6px;padding:9px 13px}
+@keyframes crack{0%{transform:scale(.6) rotate(-4deg);opacity:0}70%{transform:scale(1.05) rotate(1deg)}}
+.why{border-top:1px solid #d8cfba;margin-top:14px} .why h3{font:600 18px Georgia,serif;margin:12px 0 4px} .why p{margin:4px 0}
+.scene{margin:-6px -6px 14px} .scene svg{display:block;width:100%;height:auto}
+.flake{animation:fall 7s linear infinite} .bulb{animation:twinkle 2.6s ease-in-out infinite} .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite alternate}
+.glow{animation:twinkle 1.8s ease-in-out infinite} .steam{animation:steam 3s ease-in-out infinite} .steam.two{animation-delay:-1s} .steam.three{animation-delay:-2s}
+.saved{animation:twinkle 3s ease-in-out infinite} .spark{transform-box:fill-box;transform-origin:center;animation:spark 3s ease-in-out infinite}
+.courses li{animation:slide .45s ease-out both} .courses li:nth-child(2){animation-delay:.15s} .courses li:nth-child(3){animation-delay:.3s}
+@keyframes fall{to{transform:translateY(212px)}}
+@keyframes twinkle{50%{opacity:.45}}
+@keyframes flicker{from{transform:scale(.9,1.08) rotate(-3deg)}to{transform:scale(1.08,.94) rotate(3deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes spark{50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+.lang select{font:inherit;margin-inline-start:6px;padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Ti ho tenuto il posto</h1><span id="date"></span></header>
+<main id="main"><noscript>Per questo gioco serve JavaScript.</noscript></main>
+<footer><label class="lang">Lingua <select id="lang"><option value="en" lang="en-GB">English</option><option value="fr" lang="fr-FR">Français</option><option value="de" lang="de-DE">Deutsch</option><option value="it" lang="it-IT" selected>Italiano</option><option value="he" lang="he-IL">עברית</option><option value="zh-cn" lang="zh-CN">简体中文</option><option value="zh-hk" lang="zh-HK">繁體中文（香港・廣東話）</option><option value="zh-tw" lang="zh-TW">繁體中文（台灣）</option><option value="sv" lang="sv-SE">Svenska</option><option value="da" lang="da-DK">Dansk</option><option value="nb" lang="nb-NO">Norsk bokmål</option><option value="fi" lang="fi-FI">Suomi</option><option value="is" lang="is-IS">Íslenska</option></select></label><p>Versione di prova (alpha): racconta a chi te l&#x27;ha mandato cosa non ha funzionato o cosa ti è sembrato noioso. Niente account, niente pubblicità, nessun tracciamento, niente viene salvato. Un link per amici contiene il tuo nome (se lo aggiungi) e le tue scelte, quindi mandalo solo a chi vuoi tu. Un codice da tavola contiene il tuo nome e cinque punteggi.</p></footer>
+</div>
+<script>
+const L = {"meta":{"code":"it","htmlLang":"it-IT","dir":"ltr","name":"Italiano","days":["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],"months":["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],"dateFormat":"{weekday} {day} {month}"},"ui":{"title":"Ti ho tenuto il posto","searchDescription":"Un piccolo gioco di società quotidiano: un rompicapo da sparecchiare a colpi di dito, tre «questo o quello» da indovinare su qualcuno che conosci e una domanda per raccontarsi.","noscript":"Per questo gioco serve JavaScript.","footer":"Versione di prova (alpha): racconta a chi te l'ha mandato cosa non ha funzionato o cosa ti è sembrato noioso. Niente account, niente pubblicità, nessun tracciamento, niente viene salvato. Un link per amici contiene il tuo nome (se lo aggiungi) e le tue scelte, quindi mandalo solo a chi vuoi tu. Un codice da tavola contiene il tuo nome e cinque punteggi.","languageLabel":"Lingua","sceneAlt":"Una tavola a festa con lucine, una candela, una pentola fumante e una sedia tenuta per te","friendTitle":"{name} ti ha tenuto il posto","friendTitleAnon":"Qualcuno ti ha tenuto il posto","friendIntro":"Ha risposto a tre domande e ha provato a indovinare cosa diresti tu. Prima rispondi per te, poi indovina le sue scelte.","sitDown":"Siediti","homeTitle":"Tre portate, cinque minuti","course1":"Gioco (se la compagnia annoia): «Sparecchia», un piccolo rompicapo solo per te.","course2":"Per chi sa tutto (occhio all'aria che tira): indovina cosa sceglierebbero gli altri.","course3":"Una storia o una battuta: qualcosa da dire ad alta voce.","noTable":"Manca la tavolata? Invita qualcuno","todayMode":"Oggi: {mode}.","start":"Inizia","skip":"Vai alle domande","whoTable":"Chi c'è alla tua tavola?","research":"In compagnia o no? Gli studi","back":"Torna all'inizio","cookiesTitle":"Biscotti della fortuna","cookiesIntro":"Scegli quanto piccante, poi aprine quanti ti pare.","crack":"Aprine un altro 🥠","cookiesButton":"Biscotti della fortuna 🥠","chilliWarn":"Il livello Piccante punzecchia. Prima leggi la battuta come se parlasse di te, e salta chi non è in vena.","spiceLabel":"livello di piccante","bellTitle":"La campanella cambia-posto","bellButton":"Campanella cambia-posto 🔔","bellIntro":"Niente codici, niente da indovinare. La campanella suona, qualcuno si sposta, parte una nuova chiacchierata.","bellEvery":"Ogni {mins} minuti","bellRunning":"Una campanella ogni {mins} minuti. Lascia lo schermo acceso e il volume alto.","bellWait":"Siediti dove vuoi. Il primo spostamento arriva con la prima campanella.","passFine":"Chi vuole può passare.","stop":"Ferma","inviteTitle":"Prima organizza una tavolata","inviteIntro":"Anche piccola va bene. Anche in due vale. Scegli una proposta, poi mandala a una persona precisa, chiamandola per nome.","inviteGroup":"cosa organizzare","whenLabel":"Quando?","whenPlaceholder":"domenica alle 13","invitationLabel":"invito","inviteMessage":"Sto organizzando {what}{when}. Ti ho tenuto il posto. Vieni così come sei, e se conosci una persona che altrimenti mangerebbe da sola, chiedimi se puoi portarla. Ce la fai?","inviteWhenJoin":", {when}","inviteGameLine":"Un giochino per la tavola:","inviteSafety":"Invita persone che conosci, oppure scegli un luogo pubblico. Non scrivere il tuo indirizzo nei post di gruppo.","preTitle":"Un po' più di compagnia oggi?","preIntro":"Oppure no. La compagnia e la quiete valgono entrambe qualcosa. Scegli quello che fa per te.","inviteSomeone":"Invita qualcuno","goGame":"Vai al gioco","preCompanyH":"Per la compagnia","preCompany":"In un sondaggio su 2.000 adulti nel Regno Unito, chi mangiava più spesso in compagnia diceva di essere più felice e di fidarsi di più degli altri. Secondo l'autore, la direzione va «dal mangiare insieme al sentirsi legati» (traduzione nostra). Un sondaggio non può dimostrarlo, e lui stesso dice che servono esperimenti.","preHesitantH":"Per chi esita","preHesitant":"A Chicago, i pendolari a cui era stato chiesto di chiacchierare con uno sconosciuto hanno fatto un viaggio migliore di quelli a cui era stato chiesto di starsene per conto proprio, anche se altre persone avevano previsto il contrario. Come scrivono gli autori, «gli sconosciuti che si trovano vicini di norma si ignorano» (traduzione nostra). Parliamo di treni e autobus, non dei tuoi suoceri.","preQuietH":"Per chi socializza poco","preQuiet":"Il tempo in solitudine ha smorzato le emozioni forti, belle e brutte, e poteva alleviare lo stress quando era una scelta. Con le parole degli autori, «la solitudine ha in genere un effetto di disattivazione» (traduzione nostra). Si trattava di studenti, per lo più in solitudine per 15 minuti.","preBookH":"E il libro?","preBook":"Never Eat Alone, di Keith Ferrazzi con Tahl Raz, è un libro sul networking professionale, non uno studio. Un'idea che vale la pena rubare: fatti sentire quando non ti serve niente.","preWaysH":"Modi facili per cominciare (consigli nostri, non ricerca)","preWays":"Invita una persona, non otto. Dai alla visita un orario di fine. Fate qualcosa fianco a fianco, come cucinare o camminare. Prenditi dieci minuti di quiete prima o dopo. Si può anche dire «oggi no».","codeSummary":"Ho ricevuto un codice","codeLabel":"Incolla qui il messaggio","codeOpen":"Apri","codeNone":"In quel messaggio non c'è nessun codice.","boardLabel":"griglia del rompicapo","yourMove":"Tocca a te.","candle":"candela","tileLabel":"{thing}, riga {row}, colonna {col}","status":"Punti: {score} su {target} · mosse rimaste: {left}","onItsOwn":"Quella non ha vicine uguali. Mossa non usata.","plus":"+{points}.","plusBonus":"+{points}, con {bonus} extra per il gruppo grande.","targetReached":"Obiettivo raggiunto!","noPoints":"Niente punti per quelle, ma la griglia si è mossa.","howTap":"Tocca due o più figure uguali vicine in riga o in colonna.","howTapDiag":"Tocca due o più figure uguali vicine in orizzontale, verticale o diagonale.","howTapWrap":"Tocca due o più figure uguali vicine in riga o in colonna (il bordo sinistro e quello destro si toccano).","howOnly":"Fanno punti solo {a} e {b} (bordo dorato).","howCandle":"Una candela accanto al gruppo si unisce e fa punti.","howOthers":"Puoi togliere anche le altre: zero punti, una mossa in meno, ma la griglia cambia forma.","howBig":"Cinque o più figure da punti insieme valgono un extra.","howRise":"Oggi le caselle galleggiano verso l'alto.","behindSummary":"Cos'è che ha catturato la tua attenzione?","behindUsed":"Ecco cosa è stato usato con te in questo giro:","goalH":"Un traguardo vicino.","goal":"Un obiettivo di {target}, dieci mosse e una barra che si riempie.","rewardH":"Premio immediato.","reward":"Scoppiettii e numeri volanti sulle tue mosse da punti: {n}. La migliore: +{best}.","luckH":"Fortuna più abilità.","luck":"Le nuove caselle arrivano in un ordine che non vedi, ma la scelta del gruppo conta comunque.","levelH":"Un livello da battere.","level":"L'obiettivo di oggi è stato fissato facendo giocare il computer proprio su questa griglia.","collectH":"Una piccola collezione.","collect":"Tre stelle, così c'è un motivo per riprovare.","leftOut":"Trucchi usati spesso per tenere la gente davanti allo schermo, e che qui mancano:","soCloseH":"«C'eri quasi!» dopo una sconfitta di misura.","soClose":"In uno studio su 57 persone che giocavano a Candy Crush, le sconfitte per un soffio erano l'esito più frustrante e aumentavano la voglia di continuare.","livesH":"Vite e attese a tempo.","daysH":"Perdere una serie di giorni.","days":"Se salti una settimana, non ti togliamo niente.","payH":"Pagare per mosse extra.","pay":"Niente da comprare.","notifyH":"Notifiche e offerte con conto alla rovescia.","none":"Nessuna.","readStudy":"Leggi lo studio (Larche e colleghi, 2017)","starsLabel":"stelle: {n} su 3","cleared":"Tavola sparecchiata","goodGo":"Bella partita","resultLine":"Punti: {score}. L'obiettivo di oggi era {target}.","next":"Prossima portata","again":"Rigioca la griglia","youQ":"Tu: domanda {n} di 3","guessThemQ":"Indovina le sue scelte: {n} di 3","guessNameQ":"Le scelte di {name}: {n} di 3","moreYou":"Quale ti somiglia di più?","whichNamePick":"Cosa ha scelto {name}?","whichTheyPick":"Cosa ha scelto l'altra persona?","whichWouldPick":"Pensa alla persona a cui lo manderai. Cosa sceglierebbe?","or":"o","differentQs":"Dammi altre tre domande","youGuessed":"La tua ipotesi: {choice}.","askThem":"Chiedi: «{question}»","findTitle":"Ora scoprilo","findIntro":"Indovinare è la parte facile. Per scoprire bisogna chiedere. Parti dalla prima e aggiungi: «come mai?»","storyOrJoke":"Una storia o una battuta","sendThem":"Mandalo a questa persona","readTitle":"{name}: ne hai indovinate {n} su 3","readTitleAnon":"Ne hai indovinate {n} su 3","readYou":"Su di te {name} ne ha indovinate {n} su 3.","readYouAnon":"Su di te, l'altra persona ne ha indovinate {n} su 3.","revealLine":"Tu: {a}. {name}: {b}.","they":"L'altra persona","knew":"Lo sapevi.","news":"Questa ti mancava.","askQ":"Chiedi: «{question}»","oneStory":"Una storia","depthLight":"Una leggera.","depthWarmer":"Una più intima.","depthDeep":"Una profonda.","deeperBtn":"Un po' più a fondo","lighterBtn":"Torna alle leggere","another":"Un'altra","tabStory":"Una domanda","tabJoke":"Una battuta 🥠","oneForTable":"Una per la tavolata","oneForTableIntro":"Leggila ad alta voce, o mandala. Si può sempre passare.","tabsLabel":"storia o battuta","passOn":"Passala","messageLabel":"messaggio da inviare","pasteUnder":"Da incollare sotto «Ho ricevuto un codice»:","shareLineFriend":"Su di te ne ho indovinate {n} su 3. Ora tocca a te vedere com'è andata:","shareLine":"Ho provato a indovinare cosa sceglieresti. Ci ho preso?","sendCopy":"Invia o copia","copiedOne":"Copiato. Incollalo in chat a una sola persona.","copied":"Copiato.","selectCopy":"Seleziona il messaggio qui sopra e copialo.","shareTitle":"Tieni il posto a qualcuno","nameOptional":"Il tuo nome (facoltativo)","planMeal":"Organizza un pasto: chi c'è?","done":"Per oggi basta","doneTitle":"E la tavola è sparecchiata","doneText":"Domani arrivano una griglia nuova, nuove domande e nuove storie. Se salti, non perdi niente.","legal":"Solo per divertimento. Questa non è una valutazione psicologica e non può prevedere come si comporterà qualcuno. Non garantiamo il comportamento né il decoro di nessuno e, nei limiti consentiti dalla legge, non ci assumiamo alcuna responsabilità per come va un pasto.","dig":"Per approfondire: la raccolta di affermazioni di pubblico dominio dietro queste domande","ipipNote":"Queste affermazioni sono una nostra traduzione, non validata.","mixIntro":"Dieci tocchi veloci (i tratti «Big Five»). Poi chiedi agli invitati di fare lo stesso e di mandarti i loro codici, così componi una tavolata vivace e civile.","mixPrivacy":"Solo per persone maggiorenni. Facoltativo. Le risposte restano sul tuo telefono; il codice contiene solo il tuo nome e cinque punteggi.","haveCodes":"Ho i codici degli invitati","tooFiddly":"Troppo macchinoso? Usa la campanella","inBetween":"una via di mezzo","seatMessage":"Il mio posto a tavola (Ti ho tenuto il posto). Fai il tuo e rimandamelo:","seatCodeLabel":"il tuo codice ospite","yourSeat":"Il tuo posto","sendToComing":"Mandalo a chi viene. Più codici raccogli, migliore sarà il mix.","yourName":"Il tuo nome","buildMine":"Componi la mia tavola","you":"Tu","guest":"Ospite","needGuest":"Aggiungi almeno un codice ospite (due persone in tutto).","tableN":"Tavolo {n}, sedetevi in quest'ordine","seatOrder":"Sedetevi in quest'ordine","moreCodes":"Manda il tuo codice a qualche altra persona per un mix migliore.","reportBack":"Dopo il pasto: com'è andata","buildTitle":"Componi la tua tavola","pasteGuests":"Incolla qui i messaggi degli invitati, uno dopo l'altro. Aggiungi solo chi ti ha mandato il proprio codice.","seatThem":"Assegna i posti","reportMessage":"Resoconto della tavolata (Ti ho tenuto il posto): {count} persone. Vivace: {lively}. Civile: {civil}. La disposizione dei posti ha aiutato? {helped}.","reportLabel":"resoconto della tavolata","yes":"Sì","partly":"In parte","no":"No","howWent":"Com'è andata?","wasLively":"È stata una tavolata vivace?","wasCivil":"I toni sono rimasti civili?","didHelp":"La disposizione dei posti ha aiutato?","sendReport":"Mandalo a chi ha condiviso il gioco con te. Non contiene nomi.","tipNoTalkers":"Qui nessuno tiene banco per natura. Porta un gioco o le carte delle storie.","tipManyTalkers":"Tanta voglia di parlare. Fate girare un cucchiaio: parla chi ce l'ha in mano.","tipFair":"Buon equilibrio tra chi parla e chi ascolta. Fate scegliere la prima storia a chi ascolta.","tipDirect":"Gente che va dritta al punto. Scegliete insieme un argomento da lasciare fuori dalla tavola.","tipFeelings":"Le emozioni potrebbero scaldarsi. Prevedete due passi tra una portata e l'altra.","tipOrganisers":"C'è tanta gente che ama organizzare. Un solo compito a testa.","ogDescription":"Ti ho tenuto il posto. Un gioco quotidiano da cinque minuti per la tavola: un piccolo rompicapo, tre ipotesi su qualcuno che conosci e una cosa che vale la pena dire ad alta voce."},"inviteKinds":[["una zuppa in compagnia","Zuppa"],["un tè con qualcosa di dolce","Tè"],["una cena dove ognuno porta un piatto","Un piatto a testa"],["una passeggiata con il thermos","Passeggiata"]],"swaps":["Una persona sì e una no: spostatevi di due sedie a sinistra.","Le due persone più alte: scambiatevi di posto.","Chi ha cucinato sceglie una sedia qualsiasi e fa cambio con chi la occupa.","Tutti: scalate di una sedia a destra.","La persona adulta più giovane e quella più anziana: scambiatevi di posto.","I due capotavola: fate cambio con qualcuno al centro."],"tileNames":["arancia","castagna","stella","campanella","biscotto","ciliegia"],"modeNames":["Tavola semplice","Contano gli angoli","Tavola rotonda","Lume di candela","Pane che lievita"],"spice":["Delicato","Pepato","Piccante"],"traits":[["Parlantina","ascolta","parla"],["Calore","va al punto","cuore tenero"],["Ordine","come viene viene","organizza tutto"],["Calma","sente tutto forte","non fa una piega"],["Curiosità","piedi per terra","testa tra le nuvole"]],"items":["Sono l'anima della festa","Partecipo ai sentimenti degli altri","Sbrigo subito le faccende","Mi agito facilmente","Ho un'immaginazione vivace","Non parlo molto","Gli altri non mi interessano granché","Combino pasticci","Quasi sempre mi sento in relax","Le idee astratte non mi interessano"],"likert":["Mi somiglia molto","Mi somiglia un po'","Una via di mezzo","Non molto","Per niente"],"twists":["","Rispondi in venti parole al massimo.","Prima qualcun altro prova a indovinare la tua risposta.","Rispondi come avresti fatto a dieci anni, poi come adesso.","Chi ascolta può fare una sola domanda in più.","Aggiungi un dettaglio che non hai mai raccontato.","Alla fine passa la domanda a chi vuoi tu."],"tiers":[[["Colazione con calma","Partenza all'alba","Com'è la tua prima ora ideale?"],["Cucinare","Lavare i piatti dopo","Quale lavoro in cucina non rifaresti mai più, e senza rimpianti?"],["Un vecchio film del cuore","Qualcosa di nuovo","Quale film potresti rivedere ogni anno, e perché proprio quello?"],["Telefonata","Messaggio vocale","Chi ti fa più piacere sentire, e di cosa parlate?"],["Gita organizzata","Girare senza meta","Qual è la più bella gita nata senza nessun programma?"],["Musica ai fornelli","Silenzio ai fornelli","Quale canzone ti fa mollare quello che stai facendo?"],["Finestrino, per conto tuo","In mezzo alle chiacchiere","Quando ci si ritrova, dove ti piace sederti, e perché lì?"],["Regalo fatto a mano","Regalo scelto in negozio","Qual è il regalo che conservi da più tempo?"],["Passeggiata dopo pranzo","Pisolino dopo pranzo","Com'è la tua ora perfetta dopo un pranzone?"],["Gioco da tavolo","Carte","A quale gioco giocavi di più crescendo?"],["Provare il piatto strano","Andare sul sicuro","Quale cibo hai imparato ad amare tardi?"],["Sparecchiare subito","Prima due chiacchiere","Quale tua piccola abitudine vorresti che gli altri notassero?"],["Foto appese al muro","Foto in una scatola","Quale foto di te ti piace di più?"],["Ospitare","Essere ospite","Chi ti fa sentire davvero a casa, e come ci riesce?"],["Arrivare in anticipo","Arrivare a festa avviata","Cosa ti rende facili i primi dieci minuti di una visita?"],["Leggere qualcosa","Guardare qualcosa","Cosa hai letto o visto di recente che ti è rimasto dentro?"],["Un dolcetto","Formaggio e cracker","Quale sapore ti riporta subito in un posto?"],["Mare","Bosco","Che posto immagini quando cerchi la calma?"],["Bancarella al mercato","Grande magazzino","Qual è la cosa più bella che hai trovato per caso?"],["Ballare","Guardare chi balla","Quando è stata l'ultima volta che fare una figura buffa ti ha divertito?"],["Giardino","Cucina","In quale angolo di una casa ti senti più a tuo agio?"],["Viaggio in treno","Viaggio in auto","Quale viaggio racconti ancora oggi?"],["Lista su carta","Tutto a memoria","Cosa non dimentichi mai, per quanto tu abbia da fare?"],["Meglio la mattina","Meglio la sera","In quale momento della giornata dai il meglio?"],["Grande festa","Festa tranquilla","Come si festeggiava in famiglia una bella giornata durante la tua infanzia?"],["Una lettera","Una visita a sorpresa","Qual è la sorpresa più bella che ti hanno fatto?"],["Aggiustare da te","Chiedere a chi se ne intende","Cosa sai fare per cui gli altri vengono a cercarti?"],["Fuochi d'artificio","Stelle","Cosa hai visto una sola volta e ti torna ancora in mente?"],["Zuppa","Arrosto","Chi faceva la versione migliore del tuo piatto del conforto?"],["Scattare la foto","Essere nella foto","Quale momento vorresti che qualcuno avesse fotografato?"]],[["Complimento in privato","Complimento davanti a tutti","Quale complimento ti è rimasto impresso?"],["Un consiglio","Solo ascolto","Quando ti blocchi, cosa ti aiuta davvero?"],["Aiuto con un lavoro","Compagnia mentre lo fai","Quale lavoro peserebbe meno con qualcuno accanto?"],["Prima te lo chiedono","Ti fanno una sorpresa","Quando qualcuno ha capito esattamente di cosa avevi bisogno?"],["Un pomeriggio del suo tempo","Un regalo scelto bene","Cosa ti ha dato qualcuno senza spendere nulla?"],["Sentirsi spesso","Esserci quando conta","Chi c'è stato per te quando contava?"],["Insegnare qualcosa","Imparare qualcosa","Cosa ti piacerebbe imparare, e da chi?"],["Tenere una tradizione","Inventarne una nuova","Quale tradizione ti dispiacerebbe perdere?"],["Parlare mentre si fa altro","Parlare faccia a faccia","Dove nascono le tue chiacchierate migliori?"],["Fare piani per il futuro","Rivangare vecchie storie","Quale storia ami di più raccontare, e cosa ci trovi?"],["Un'amicizia stretta","Un giro largo","Com'è nata un'amicizia che non avresti mai previsto?"],["Dirlo chiaro","Dirlo con delicatezza","Quale consiglio sincero ti ha fatto piacere ricevere?"],["Farlo insieme","Dividersi i compiti","Quando hai fatto parte di una squadra che adoravi?"],["Invitare a casa tua","Andare a casa loro","Cosa rende una casa facile da frequentare?"],["Ricordare le date","Ricordare i dettagli","Quale piccola cosa su di te qualcuno si è ricordato?"],["Fare il tifo","Rimboccarsi le maniche","A cosa stai lavorando, per cui potrei fare il tifo?"],["Riderci su","Parlarne a fondo","Di cosa riesci a ridere oggi, e allora no?"],["Compagnia tranquilla","Compagnia vivace","Quando hai più voglia di gente intorno?"],["Un lavoro fatto bene","Un bel momento","Cosa, quest'anno, ti dà un orgoglio silenzioso?"],["Chiamare tu","Aspettare la chiamata","Con chi ti piacerebbe riprendere i contatti?"],["Cucinare per qualcuno","Che cucinino per te","Chi ti ha dato da mangiare quando ne avevi bisogno?"],["Dire grazie a voce","Dimostrarlo con i fatti","A chi devi un grazie, e per cosa?"],["Provare qualcosa di audace","Eccellere in qualcosa","Cosa proveresti se nessuno ti desse il voto?"],["Rendersi utili","Portare allegria","Per cosa ti piace che gli altri contino su di te?"],["Chiedere indicazioni","Trovare la strada da sé","Quando perdere la strada ti ha portato bene?"],["Dare subito la notizia","Prima tenerla un po' per sé","A chi lo dici per primo quando succede qualcosa di bello?"],["Tenerlo per dopo","Goderselo subito","Cosa ti fa piacere non aver rimandato?"],["Guidare chi comincia","Cominciare da zero","Quando è stata l'ultima volta che hai cominciato qualcosa da zero?"],["Tornare in un posto amato","Andare in un posto nuovo","Dove mi porteresti, con un giorno tutto per noi?"],["Ripararlo","Sostituirlo","Quale tuo oggetto ha una storia da raccontare?"]],[["Farsi capire","Farsi ammirare","Cosa sfugge spesso agli altri di te?"],["Tempo per te","Tempo con i tuoi","Cosa ti ricarica dopo una settimana dura?"],["Parlare quando stai male","Avere un po' di spazio","Da cosa capisco che hai bisogno di compagnia?"],["Guardare indietro","Guardare avanti","Cosa speri per l'anno prossimo?"],["Farsi conoscere per la gentilezza","Farsi conoscere per il coraggio","Quando la gentilezza di qualcuno ti ha cambiato la giornata?"],["Offrire aiuto","Chiedere aiuto","In cosa vorresti una mano, se chiedere fosse facile?"],["Restare vicino alle radici","Prendere il largo","Cosa ti ha dato la tua educazione che usi ancora?"],["Pace e tranquillità","Un bel litigio e poi la pace","Su cosa hai cambiato idea?"],["Sapere come stanno le cose","Avere il beneficio del dubbio","Quando hai sentito che si fidavano davvero di te?"],["Fare qualcosa che dura","Migliorare la giornata a qualcuno","Cosa vorresti lasciare dietro di te?"],["Che abbiano bisogno di te","Che scelgano te","Quando hai sentito, l'ultima volta, di far parte di qualcosa?"],["Certezze","Sorprese","Cosa è andato meglio di quanto temevi?"],["Perdonare e voltare pagina","Prima chiarirsi","Per te, come suonano delle scuse fatte bene?"],["Tenersi le vecchie amicizie","Fare spazio a quelle nuove","A quale amicizia vorresti dare più tempo?"],["Trovare ascolto","Farsi una bella risata","Quando hai sentito, l'ultima volta, che qualcuno ti ascoltava davvero?"],["Consigliare chi eri da giovane","Farti consigliare da chi eri","Di cosa sarebbe contenta la persona che eri da giovane?"],["Guidare","Sostenere chi è in gamba","Chi seguiresti ovunque, e perché?"],["Una vita calma","Una vita piena","Com'è oggi per te una bella giornata normale?"],["Parlare subito","Scegliere il momento","Quando è stato un bene aver detto la tua?"],["Ricevere un grazie","Ricevere un nuovo invito","Cosa ti fa sentire che il tuo impegno è contato?"],["Insegnare ai giovani","Imparare da loro","Cosa ti ha mostrato qualcuno più giovane di te?"],["Custodire ricordi","Crearne altri","Quale giorno rivivresti per notare più cose?"],["Condividere una preoccupazione","Condividere una speranza","Di quale speranza parli poco?"],["Fare da roccia agli altri","Lasciare che ti facciano da roccia","Chi ti tiene in equilibrio?"],["Una promessa mantenuta","Una regola piegata per gentilezza","Quale valore non scambieresti mai?"],["Dire cosa vuoi","Sperare che lo indovinino","Cosa vorresti che ti chiedessero più spesso?"],["Finire ciò che è iniziato","Iniziare ciò che sogni","Cosa vuoi ancora provare a fare?"],["Casa è un luogo","Casa sono le persone","Cosa significa casa per te?"],["Chiudere l'anno in quiete","Salutarlo in tanti","Cosa vuoi tenerti di quest'anno?"],["Restare nei ricordi per le storie","Restare nei ricordi per le azioni","Quale storia su di te dovrebbe sopravvivere?"]]],"stories":[["Quale odore ti riporta subito in un posto?","Cosa si mangiava nella tua infanzia che oggi non fa più nessuno?","Quale canzone fai finta che non ti piaccia?","Qual è la cosa più strana in cui, senza vantarti, te la cavi bene?","In quale stanza del passato sapresti ancora muoverti a occhi chiusi?","Qual è la prima cosa che hai comprato con i tuoi soldi?","Quale parola o frase ha senso solo nella tua famiglia o tra i tuoi amici?","Qual è la tua conoscenza più inutile?","Quale piccola cosa ha migliorato questa settimana?","Quale gioco hai inventato durante l'infanzia?","Qual è il peggior piatto che hai cucinato con assoluta sicurezza?","In quale posto, ignorato da tutte le guide, porteresti chi viene a trovarti?","A cosa hai creduto molto più a lungo del dovuto?","Quale oggetto di tutti i giorni ti dispiacerebbe tanto perdere?","Qual è stato il tuo primo lavoro, e cosa ti ha insegnato?","Se dovessi aprire un negozio domani, cosa venderesti?","Quale stagione è segretamente la tua, e perché?","Quale regola di casa della tua infanzia sembra strana agli altri?","Qual è la cosa più bella che hai mai trovato?","Quale film o libro citi senza accorgertene?","Qual è la tua mossa tipica alle feste?","Cosa volevi diventare a otto anni?","Qual è il viaggio più lungo che ricordi dell'infanzia?","A quale animale, tuo o no, pensi ancora?","Cosa finisci sempre per fare alle riunioni di famiglia?","Quale piccolo lusso difenderesti?","Che tempo faceva nella tua giornata più bella?","Che soprannome hai avuto, e chi l'ha inventato?","Cosa sai cucinare con il frigo quasi vuoto?","Qual è stato il momento più divertente che non ti è costato niente?"],["Chi ti ha insegnato qualcosa che usi ancora ogni settimana?","Su cosa hai cambiato idea quest'anno?","Quale persona sconosciuta ti ha fatto una gentilezza che ricordi ancora?","In cosa te la cavi meglio di un anno fa?","Quale tradizione salveresti, se potessi?","Quando è stata l'ultima volta che qualcuno, qui o a casa, ti ha dato un vero motivo d'orgoglio?","Quale consiglio hai ignorato e poi avresti voluto seguire?","Cosa hai provato una volta e vorresti riprovare?","Chi vorresti sentire, e cosa ti frena dal chiamare?","Cosa si fraintende spesso del tuo lavoro o delle tue giornate?","Quale cosa difficile alla fine è tornata utile?","Cosa faresti con un mese completamente libero?","Cosa hanno fatto i tuoi nonni, o qualcuno della loro età, che ti lascia a bocca aperta?","Quale amicizia è nata per puro caso?","Di cosa hai smesso di preoccuparti?","Cosa vorresti aver chiesto prima a qualcuno?","Quando un piano andato storto ha portato a qualcosa di buono?","Cosa ti fa perdere la cognizione del tempo?","Quale problema vicino a dove abiti risolveresti per primo?","Quale complimento non hai mai dimenticato?","Cosa hai imparato quando eri la faccia nuova?","Per cosa vorresti che il vicinato ti conoscesse?","Quale abitudine di una persona cara hai preso anche tu?","Cosa ha richiesto coraggio, anche se da fuori sembrava poco?","Cosa insegneresti per un'ora a una sala piena di gente?","Quale posto ti ha fatto sentire a casa quando non te l'aspettavi?","Di cosa vuoi di più l'anno prossimo?","Chi ti ha fatto ridere di più quest'anno?","Qual è una cosa che vuoi portare a termine?","Quando qualcuno ti ha dato fiducia prima ancora che tu sentissi di potercela fare?"],["Chi ringrazieresti stasera, se potessi, e per cosa?","Cosa speri che la persona più giovane che conosci non debba mai imparare a proprie spese?","Quando hai sentito di far davvero parte di qualcosa?","Di cosa vorresti che le persone qui ti chiedessero più spesso?","Quale peso porti che, condividendolo, sarebbe più leggero? Di' solo quello che vuoi.","Quale momento rivivresti solo per prestarci più attenzione?","Com'è oggi per te una bella giornata, rispetto a dieci anni fa?","Cosa hai perdonato, con tua stessa sorpresa?","Cosa ammiri nella persona alla tua sinistra, o in chi ti ha mandato il gioco?","Quale speranza dici di rado ad alta voce?","Chi ha creduto in te, e come l'ha dimostrato?","Cosa vorresti che si dicesse della tua gentilezza?","Quale cosa importante per te continui a rimandare?","Quando hai sentito, l'ultima volta, che qualcuno ti ascoltava davvero?","Cosa ti ha lasciato un anno difficile?","Cosa proteggeresti per chi verrà dopo di te?","Quale amicizia vorresti ricucire o far ripartire?","Di cosa ringrazi la persona che eri da giovane?","Cosa significa casa per te?","Dove trovi la calma quando intorno c'è confusione?","Cosa faresti se sapessi che la gente ti aiuterebbe?","Quale valore hai ereditato, e quale hai scelto?","Con quale domanda stai convivendo in questo periodo?","Chi passa queste feste senza compagnia e potrebbe unirsi a questo gruppo?","Quale piccolo gesto renderebbe speciale la settimana di qualcuno, e potresti farlo tu?","Cosa ha fatto per te qualcuno qui, forse senza sapere quanto contasse?","Cosa vuoi ricordare di oggi?","Quando hai scoperto di avere più forza di quanta pensassi?","Cosa vorresti che ti chiedessero tra un anno?","Quale cosa bella è nata da una sola conversazione?"]],"jokes":[["Qualcuno ti dirà «assaggia solo questo». Seguirà un secondo pranzo.","Tornerai a casa con tre vaschette di avanzi e nessun ricordo di averle chieste.","Farai ambo alla tombola e lo annuncerai come una vittoria olimpica.","Butterai via le bucce di mandarino con cui segnavi i numeri, a un passo dalla tombola.","Il tuo pisolino sul divano è stato approvato all'unanimità.","Il telecomando è sotto chi giura di non averlo visto.","Aprirai il cassetto delle batterie. Troverai tutto, tranne una batteria che funzioni.","L'ultimo tortellino nel brodo sta pensando a te.","Dirai «solo una fettina». La fettina avrà idee molto ambiziose.","Tra pandoro e panettone ti chiederanno da che parte stai. Preparati.","Lo zucchero a velo troverà il tuo maglione scuro. È destino.","Cercherai l'inizio dello scotch fino a primavera.","Scioglierai il groviglio delle lucine e ne uscirai una persona più saggia.","Il torrone metterà alla prova la tua determinazione.","Chi va ancora alle elementari ti batterà a un gioco e te lo spiegherà lentamente.","Il cane sa benissimo a chi cade il cibo. Scegli bene la sedia.","Saluterai alle sei. Alle otto avrai ancora il cappotto in mano.","La fortuna sorride a chi siede vicino al pane per la scarpetta.","Metterai da parte la carta dei regali per l'anno prossimo. Non la ritroverai mai più.","Un grande mistero ti attende: chi ha finito i cioccolatini e rimesso a posto la scatola?"],["La tua «storia veloce» ha già superato l'antipasto, il primo e il secondo.","Ti offrirai di lavare i piatti nell'istante esatto in cui l'ultimo sarà asciutto.","Il regalo che «adori» sta già pensando alla sua prossima famiglia.","Spiegherai le regole della tombola a persone che giocano da sempre.","Dirai «ultima mano» altre quattro volte.","Hai già un'opinione sulla cottura della pasta, e la pentola non è nemmeno tua.","«Non porto niente di che», hai detto, e infatti.","La chat di famiglia ha una seconda chat. Riflettici.","Non stai discutendo. Stai ripetendo, a volume più alto.","Canterai il ritornello con passione e il resto in playback.","Fotograferai ogni piatto mentre il brodo degli altri si raffredda.","Il tuo telefono è al nove per cento. E pure la tua pazienza per il Mercante in fiera.","Hai detto «niente regali». Era un test, e qualcuno l'ha fallito.","Presenterai un dolce di pasticceria con l'aria di chi ha impastato all'alba.","«Arrivo, sono per strada», hai scritto dal bagno di casa.","Porti grande energia nella stanza, poi ti ci addormenti.","Controllerai la cartella degli altri alla tombola. Per pura premura, certo.","Nella guerra del termosifone hai appena schierato il terzo maglione.","Aiuterai in cucina assaggiando. È un ruolo, dicono.","Hai riciclato un regalo. L'ha ricevuto proprio chi te l'aveva fatto."],["Sei il motivo per cui l'invito indicava anche l'orario di fine.","La tua cucina è coraggiosa. L'allarme antifumo di più.","Hai raccontato quella storia così spesso che il gatto sa il finale.","I tuoi pacchetti sembrano usciti da una rissa.","Non arrivi «con elegante ritardo». Arrivi tardi, con il maglione bello.","C'è chi illumina la stanza. Tu risistemi la lavastoviglie altrui.","Tagli il panettone come chi ha un conto in sospeso.","Il tuo canto è stato molto commentato, soprattutto dai vicini.","Non russi. Di notte ospiti un motorino.","Bari ai mimi e riesci a perdere lo stesso.","La tua «famosa ricetta» è famosa per altri motivi.","Avevi promesso di farla breve. Che tenero ottimismo.","La famiglia ha votato. La spazzatura tocca a te.","I tuoi consigli sul Wi-Fi hanno riportato questa casa indietro di anni.","Non hai mai riempito la brocca dell'acqua, e la tavola lo sa.","La tua faccia da poker è un bollettino meteo completo.","Attacchi il buffet come se ti avesse fatto un torto.","Per sederti vicino ai fritti hai studiato una strategia per tre giorni.","«Do solo una mano», e adesso in cucina nessuno trova più niente.","Sei il colpo di scena che nessuno aveva ordinato, e ti abbiamo tenuto il posto lo stesso."]]};
+// All wording lives in lang/<code>.json and is injected as L before this file.
+const TIERS = L.tiers, STORIES = L.stories, TWISTS = L.twists;
+const TILES = ['🍊','🌰','⭐','🔔','🍪','🍒'];
+const MODES = ['plain','diag','wrap','star','rise'].map((id, i) => ({id, name:L.modeNames[i]}));
+const T = (key, vars = {}) => L.ui[key].replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+
+// Original drawing for this game: lights, snow, candle, steam and one chair kept free. Static markup only, no user text.
+function scene(){
+  const bulbs = [[14,18],[48,29],[84,35],[120,31],[154,19],[188,30],[222,36],[258,31],[292,20],[326,27]];
+  const colours = ['#ffd45e','#ff6b52','#7ee0a1','#8fc7ff'];
+  const snow = [[28,0],[62,2.6],[97,1.1],[133,3.8],[171,.4],[206,2],[241,4.4],[277,1.6],[309,3.1],[46,5],[190,5.6],[262,.9]];
+  const chair = (x, saved) => `<g transform="translate(${x} 78)"${saved ? ' class="saved"' : ''}>
+    <path d="M4 52V6q0-6 6-6h24q6 0 6 6v46" fill="none" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 8v40M22 8v40M32 8v40" stroke="${saved ? '#ffd45e' : '#a9713f'}" stroke-width="2.5"/></g>`;
+  const box = document.createElement('div'); box.className = 'scene';
+  box.innerHTML = `<svg viewBox="0 0 340 200" role="img" aria-label="${T('sceneAlt').replace(/"/g, '&quot;')}">
+  <rect width="340" height="200" rx="14" fill="#17352c"/>
+  ${snow.map(([x, d], i) => `<circle class="flake" cx="${x}" cy="-6" r="${i % 3 ? 1.8 : 2.8}" fill="#fff" style="animation-delay:-${d}s"/>`).join('')}
+  <path d="M0 12 Q42 40 84 32 T154 16 Q200 44 258 28 T340 24" fill="none" stroke="#0b1d17" stroke-width="2"/>
+  ${bulbs.map(([x, y], i) => `<g class="bulb" style="animation-delay:-${(i * .37).toFixed(2)}s"><circle cx="${x}" cy="${y + 4}" r="9" fill="${colours[i % 4]}" opacity=".25"/><ellipse cx="${x}" cy="${y + 4}" rx="3.6" ry="5" fill="${colours[i % 4]}"/></g>`).join('')}
+  ${chair(42)}${chair(148, true)}${chair(254)}
+  <path class="spark" d="M170 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9a8"/>
+  <path d="M20 130h300l12 18H8z" fill="#f6efe0"/><path d="M8 148h324l-6 40q-13 8-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0t-26 0z" fill="#b8402a"/>
+  <g transform="translate(92 96)"><rect x="-5" y="12" width="10" height="28" rx="2" fill="#fff7e6"/><circle class="glow" cy="2" r="17" fill="#ffd45e" opacity=".25"/><path class="flame" d="M0-10C7 0 7 8 0 11-7 8-7 0 0-10z" fill="#ffb52e"/><ellipse cy="41" rx="13" ry="4" fill="#d9a441"/></g>
+  <g transform="translate(222 108)"><path d="M0 8h52v18q0 10-10 10H10Q0 36 0 26z" fill="#2f6f8f"/><rect x="-4" y="5" width="60" height="6" rx="3" fill="#3d87aa"/><circle cx="26" cy="3" r="4" fill="#d9a441"/>
+    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="steam" d="M14-4q-7-8 0-15t0-14"/><path class="steam two" d="M28-6q7-8 0-15t0-14"/><path class="steam three" d="M42-4q-7-8 0-15t0-14"/></g></g>
+  <circle cx="145" cy="138" r="9" fill="#ff9a2e"/><circle cx="160" cy="140" r="8" fill="#ffab3d"/><path d="M145 129q4-6 9-4-2 5-9 4" fill="#4f9a55"/>
+  <path d="M184 128h18l-3 15h-12z" fill="#6fae7b"/><path d="M202 131q9 2 0 8" fill="none" stroke="#6fae7b" stroke-width="3"/>
+  </svg>`;
+  return box;
+}
+
+// Pure game logic: no DOM, so the same code is played by the test bots.
+const W = 6, H = 6, MOVES = 10, EPOCH = Date.UTC(2026, 11, 1);
+
+function hash(s){ let h = 2166136261; for (const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dayNumber(iso){ const [y,m,d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m-1, d) - EPOCH) / 864e5); }
+const mod = (n, m) => ((n % m) + m) % m;
+
+// Walk a fixed shuffle of a list, k items a day, so nothing repeats until the list is used up.
+function dealt(list, day, k, salt){
+  const cycle = Math.floor(list.length / k), r = rng(hash(salt));
+  const order = list.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const at = mod(day, cycle) * k;
+  return order.slice(at, at + k).map(i => list[i]);
+}
+
+function newTile(g){ if (g.mode === 'star' && g.next() < 0.07) return -1; return Math.floor(g.next() * g.kinds); }
+function neighbours(g, i){
+  const x = i % W, y = Math.floor(i / W), out = [];
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+    if (!dx && !dy) continue;
+    if (dx && dy && g.mode !== 'diag') continue;
+    let nx = x + dx; const ny = y + dy;
+    if (g.mode === 'wrap') nx = mod(nx, W);
+    if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
+  }
+  return out;
+}
+function groupAt(g, i){
+  const kind = g.board[i];
+  if (kind < 0) return [];                     // candles are not tapped on their own
+  const seen = new Set([i]), stack = [i];
+  while (stack.length){ const c = stack.pop();
+    for (const n of neighbours(g, c)) if (!seen.has(n) && g.board[n] === kind){ seen.add(n); stack.push(n); } }
+  if (g.mode === 'star') for (const c of [...seen]) for (const n of neighbours(g, c)) if (g.board[n] < 0) seen.add(n);
+  return [...seen];
+}
+function moves(g){ const done = new Set(), out = [];
+  for (let i = 0; i < W*H; i++){ if (done.has(i) || g.board[i] < 0) continue;
+    const grp = groupAt(g, i); grp.forEach(c => done.add(c)); if (grp.length >= 2) out.push({at:i, cells:grp}); }
+  return out; }
+// Points: wanted tiles cleared, plus a bonus for big groups (5+), so planning pays.
+function worth(g, cells){ const hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+  return hits + (hits ? Math.max(0, cells.length - 4) : 0); }
+function play(g, cells){
+  g.score += worth(g, cells); g.left--;
+  const gone = new Set(cells);
+  for (let x = 0; x < W; x++){
+    const col = [];
+    for (let y = 0; y < H; y++) if (!gone.has(y*W + x)) col.push(g.board[y*W + x]);
+    while (col.length < H) g.mode === 'rise' ? col.push(newTile(g)) : col.unshift(newTile(g));
+    for (let y = 0; y < H; y++) g.board[y*W + x] = col[y];
+  }
+  let guard = 0;
+  while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+}
+function start(seed, mode, kinds, want){
+  const g = {mode, kinds, want, score:0, left:MOVES, next:rng(seed), board:[]};
+  g.board = Array.from({length:W*H}, () => newTile(g));
+  let guard = 0; while (!moves(g).length && guard++ < 50) g.board = g.board.map(() => newTile(g));
+  return g;
+}
+function randomRun(g, r){ while (g.left > 0){ const m = moves(g); if (!m.length) break; play(g, m[Math.floor(r() * m.length)].cells); } return g.score; }
+// Takes the best immediate points, preferring the larger group on a tie.
+function lookahead(g){ while (g.left > 0){ const m = moves(g); if (!m.length) break;
+  m.sort((a, b) => (worth(g, b.cells) - worth(g, a.cells)) || (b.cells.length - a.cells.length)); play(g, m[0].cells); } return g.score; }
+// The day calibrates itself: play it 200 times at random, set the target above the typical result,
+// and never above what the simple lookahead player actually reaches, so every board is winnable.
+function puzzle(iso){
+  const day = dayNumber(iso), r = rng(hash('mode' + iso));
+  const mode = MODES[mod(day, MODES.length)], kinds = mode.id === 'diag' ? 6 : 5;
+  const a = Math.floor(r() * kinds), b = (a + 1 + Math.floor(r() * (kinds - 1))) % kinds;
+  const seed = hash('board' + iso), want = [a, b];
+  const scores = [], bot = rng(seed ^ 0x9e3779b9);
+  for (let i = 0; i < 200; i++) scores.push(randomRun(start(seed, mode.id, kinds, want), bot));
+  scores.sort((p, q) => p - q);
+  const target = Math.min(scores[Math.floor(scores.length * 0.65)] + 1, lookahead(start(seed, mode.id, kinds, want)));
+  return {iso, day, mode, kinds, want, seed, target};
+}
+const fresh = p => start(p.seed, p.mode.id, p.kinds, p.want);
+function today(iso, n = 0){
+  const day = dayNumber(iso);
+  return { n, pairs: TIERS.map((deck, i) => dealt(deck, day + n, 1, 'tier' + i)[0]),
+    stories: STORIES.map((deck, i) => dealt(deck, day, 1, 'story' + i)[0]),
+    twist: TWISTS[mod(day, TWISTS.length)] };
+}
+// A friend link carries only the date, a first name, six bits and which set of questions was used. It lives after the # so it is never sent to a server.
+function packLink(iso, name, mine, guess, n = 0){ return '#t=' + [iso, encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E'), mine.join(''), guess.join(''), n].join('~'); }
+function readLink(h){
+  const m = /^#t=(\d{4}-\d{2}-\d{2})~([^~]{0,200})~([01]{3})~([01]{3})(?:~(\d{1,2}))?$/.exec(h || ''); if (!m) return null;
+  let name; try { name = decodeURIComponent(m[2]).slice(0, 20); } catch { return null; }
+  return {iso:m[1], name, mine:[...m[3]].map(Number), guess:[...m[4]].map(Number), n:Number(m[5] || 0)};
+}
+
+// Optional table-mix round. Ten statements from the public-domain IPIP pool, two per trait, as worded in the Mini-IPIP.
+// A ten-statement taster is not a validated test, and the seating rules below are house rules, not research findings.
+const TRAITS = L.traits.map(([key, low, high]) => ({key, low, high}));
+// [statement, trait, reversed]
+const ITEMS = [[0,false],[1,false],[2,false],[3,true],[4,false],[0,true],[1,true],[2,true],[3,false],[4,true]].map(([t, rev], i) => [L.items[i], t, rev]);
+function score(answers){ const s = [0,0,0,0,0]; ITEMS.forEach(([, t, rev], i) => s[t] += rev ? 6 - answers[i] : answers[i]); return s; }
+function packSeat(name, s){ return '#m=' + encodeURIComponent(name.slice(0, 20)).replace(/~/g, '%7E') + '~' + s.join('.'); }
+function readSeats(text){
+  const out = [], re = /#m=([^~\s]{0,200})~((?:10|[2-9])(?:\.(?:10|[2-9])){4})(?![\d.])/g; let m;
+  while ((m = re.exec(text || ''))) { try { out.push({name:decodeURIComponent(m[1]).slice(0, 20) || T('guest'), s:m[2].split('.').map(Number)}); } catch {} }
+  return out;
+}
+// Alternate the chattiest with the quietest round the table.
+function seating(people){
+  const q = people.slice().sort((a, b) => b.s[0] - a.s[0]), order = [];
+  while (q.length){ order.push(q.shift()); if (q.length) order.push(q.pop()); }
+  return order;
+}
+// Eight or more: two tables with talkers shared out evenly. Nobody is left out.
+function tables(people){
+  if (people.length < 8) return [seating(people)];
+  const sorted = people.slice().sort((a, b) => b.s[0] - a.s[0]), two = [[], []];
+  sorted.forEach((p, i) => two[[0,1,1,0][i % 4]].push(p));
+  return two.map(seating);
+}
+const mean = (people, t) => people.reduce((a, p) => a + p.s[t], 0) / people.length;
+function tableTips(people){
+  const talkers = people.filter(p => p.s[0] >= 7).length, tips = [];
+  if (!talkers) tips.push(T('tipNoTalkers'));
+  else if (talkers * 2 > people.length) tips.push(T('tipManyTalkers'));
+  else tips.push(T('tipFair'));
+  if (mean(people, 1) < 6) tips.push(T('tipDirect'));
+  if (mean(people, 3) < 6) tips.push(T('tipFeelings'));
+  if (mean(people, 2) >= 7) tips.push(T('tipOrganisers'));
+  return tips;
+}
+
+const legal = () => el('p', {class:'legal'}, T('legal'));
+const deeper = () => el('p', {class:'quiet'}, el('a', {href:'https://ipip.ori.org', target:'_blank', rel:'noopener'}, T('dig')), L.ui.ipipNote ? el('span', {}, ' ' + L.ui.ipipNote) : null);
+function dots(i, n){ return el('div', {class:'dots', 'aria-hidden':'true'}, ...Array.from({length:n}, (_, k) => el('span', {class:k < i ? 'done' : k === i ? 'now' : ''}))); }
+
+function mixIntro(){
+  show(heading(T('whoTable')),
+    el('p', {}, T('mixIntro')),
+    el('p', {class:'quiet'}, T('mixPrivacy')),
+    button(T('start'), () => mixAsk(0, [])), button(T('haveCodes'), mixTable, 'plain'), button(T('tooFiddly'), bell, 'plain'), legal());
+}
+function mixAsk(i, answers){
+  const pick = v => { answers[i] = v; if (i < ITEMS.length - 1) return mixAsk(i + 1, answers); state.seat = score(answers); mixResult(); };
+  show(dots(i, ITEMS.length), heading(ITEMS[i][0]),
+    el('div', {class:'slide'}, ...L.likert.map((t, k) => [t, 5 - k]).map(([t, v]) => button(t, () => pick(v), 'choice small'))));
+}
+function meters(s){
+  return el('ul', {class:'meters'}, ...TRAITS.map((t, i) => { const f = el('span', {class:'fill'}); setTimeout(() => f.style.width = (s[i] - 2) / 8 * 100 + '%', 60 + i * 120);
+    return el('li', {}, el('strong', {}, t.key), ' ', el('span', {class:'quiet'}, s[i] >= 7 ? t.high : s[i] <= 5 ? t.low : T('inBetween')), el('div', {class:'bar'}, f)); }));
+}
+function mixResult(){
+  const input = el('input', {id:'seatname', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('seatCodeLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    out.value = `${T('seatMessage')}\n${hosted ? pageUrl() : ''}\n${packSeat(state.name, state.seat)}`; return out.value; };
+  input.addEventListener('input', make);
+  show(heading(T('yourSeat')), meters(state.seat), deeper(),
+    el('p', {}, T('sendToComing')),
+    el('label', {for:'seatname'}, T('yourName')), input, out, copyButton(make, out, note), note,
+    button(T('buildMine'), mixTable, 'plain'), legal());
+  make();
+}
+function copyButton(make, box, note){
+  return button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copied'); }
+    catch (e) { box.select(); note.textContent = T('selectCopy'); } });
+}
+function mixTable(){
+  const box = el('textarea', {id:'codes', rows:'5'}), result = el('div', {'aria-live':'polite'});
+  if (state.codes) box.value = state.codes;
+  const build = () => { state.codes = box.value;
+    const guests = readSeats(box.value), people = (state.seat ? [{name:state.name || T('you'), s:state.seat}] : []).concat(guests);
+    if (people.length < 2) return result.replaceChildren(el('p', {}, T('needGuest')));
+    const sets = tables(people);
+    result.replaceChildren(
+      ...sets.map((order, n) => el('div', {}, el('h3', {}, sets.length > 1 ? T('tableN', {n:n+1}) : T('seatOrder')), el('ol', {class:'seats'}, ...order.map(p => el('li', {}, p.name))))),
+      el('ul', {}, ...tableTips(people).map(t => el('li', {}, t))),
+      people.length < 6 ? el('p', {class:'quiet'}, T('moreCodes')) : null,
+      button(T('reportBack'), () => mixReport(people.length), 'plain'));
+  };
+  show(heading(T('buildTitle')), el('label', {for:'codes'}, T('pasteGuests')), box,
+    button(T('seatThem'), build), result, legal());
+}
+function mixReport(count){
+  const got = {};
+  const out = el('textarea', {rows:'4', readonly:'', 'aria-label':T('reportLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('reportMessage', {count, lively:got.lively || '?', civil:got.civil || '?', helped:got.helped || '?'});
+  const row = (key, label) => { const btns = [T('yes'),T('partly'),T('no')].map(v => el('button', {type:'button', class:'pill', 'aria-pressed':'false', onclick:e => { got[key] = v; btns.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, v));
+    return el('div', {}, el('p', {}, label), ...btns); };
+  show(heading(T('howWent')), row('lively', T('wasLively')), row('civil', T('wasCivil')), row('helped', T('didHelp')),
+    el('p', {}, T('sendReport')), out, copyButton(make, out, note), note, button(T('back'), home, 'plain'), legal());
+  make();
+}
+
+const COOKIES = L.jokes, SPICE = L.spice;
+const decks = [[], [], []];
+function drawCookie(level){
+  if (!decks[level].length){ const d = COOKIES[level].slice(); for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } decks[level] = d; }
+  return decks[level].pop();
+}
+
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
+let bellTick = null;
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+const heading = t => el('h2', {tabindex:'-1'}, t);
+const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
+const pad = n => String(n).padStart(2, '0');
+function localIso(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+
+const pageUrl = () => location.href.split('#')[0].split('?')[0];
+const params = new URLSearchParams(location.search);
+let friend = readLink(location.hash);
+// Links only work when the game is hosted on its own address. Inside a preview frame, send a code to paste instead.
+const hosted = /^(https?|file):$/.test(location.protocol) && window.top === window;
+let iso = friend ? friend.iso : (/^\d{4}-\d{2}-\d{2}$/.test(params.get('d') || '') ? params.get('d') : localIso());
+const state = {name:'', mine:[], guess:[], score:null, p:null, d:today(iso, friend ? friend.n : 0)};
+function useCode(text){ const f = readLink((/#t=\S+/.exec(text) || [''])[0]); if (!f) return false;
+  friend = f; iso = f.iso; state.d = today(iso, friend.n); state.mine = []; state.guess = []; state.p = null; home(); return true; }
+
+function home(){
+  state.p = state.p || puzzle(iso);
+  const when = new Date(iso + 'T12:00:00');
+  $('#date').textContent = L.meta.dateFormat.replace('{weekday}', L.meta.days[when.getDay()]).replace('{day}', when.getDate() === 1 && L.meta.code === 'fr' ? '1er' : when.getDate() === 1 && L.meta.code === 'it' ? '1°' : when.getDate()).replace('{month}', L.meta.months[when.getMonth()]);
+  if (friend) return show(scene(), heading(friend.name ? T('friendTitle', {name:friend.name}) : T('friendTitleAnon')),
+    el('p', {}, T('friendIntro')), button(T('sitDown'), () => ask(0, 'mine')));
+  show(scene(), heading(T('homeTitle')),
+    el('ol', {class:'courses'}, el('li', {}, T('course1')), el('li', {}, T('course2')), el('li', {}, T('course3'))),
+    button(T('noTable'), invite, 'plain'),
+    el('p', {class:'quiet'}, T('todayMode', {mode:state.p.mode.name})),
+    button(T('start'), board), button(T('skip'), () => ask(0, 'mine'), 'plain'), button(T('whoTable'), mixIntro, 'plain'), bellButton(), cookieButton(), button(T('research'), preamble, 'plain'), codeBox());
+}
+
+function cookies(){
+  const card = el('p', {class:'card', 'aria-live':'polite'});
+  const next = () => fillCard(card, drawCookie(state.spice || 0));
+  show(heading(T('cookiesTitle')), el('p', {}, T('cookiesIntro')), spicePills(next), card,
+    button(T('crack'), next), button(T('back'), home, 'plain'));
+  next();
+}
+const cookieButton = () => button(T('cookiesButton'), cookies, 'plain');
+
+const SWAPS = L.swaps;
+function bell(){
+  let audio = null, round = 0;
+  const big = el('p', {class:'big', role:'timer'}), move = el('p', {class:'card', 'aria-live':'assertive'}), stop = button(T('stop'), bell, 'plain');
+  function ring(){ try { [0, 0.35, 0.7].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + d;
+        o.frequency.value = 880; g.gain.setValueAtTime(0.25, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.3); o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3); }); } catch (e) {} }
+  function start(mins){
+    try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    try { navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+    let end = Date.now() + mins * 60000;
+    const tick = () => { let left = Math.round((end - Date.now()) / 1000);
+      if (left <= 0) { ring(); fillCard(move, SWAPS[round++ % SWAPS.length] + ' ' + T('passFine')); end = Date.now() + mins * 60000; left = mins * 60; }
+      big.textContent = `${Math.floor(left / 60)}:${pad(left % 60)}`; };
+    show(heading(T('bellTitle')), el('p', {}, T('bellRunning', {mins})), big, move, stop);
+    fillCard(move, T('bellWait')); tick(); bellTick = setInterval(tick, 500);
+  }
+  show(heading(T('bellTitle')), el('p', {}, T('bellIntro')),
+    ...[10, 20, 30].map(m => button(T('bellEvery', {mins:m}), () => start(m), 'choice small')), button(T('back'), home, 'plain'));
+}
+const bellButton = () => button(T('bellButton'), bell, 'plain');
+
+// The step before the game: get people to the same table. Nothing typed here is stored or sent anywhere by the page.
+function invite(){
+  let what = L.inviteKinds[0][0];
+  const when = el('input', {id:'when', maxlength:'60', placeholder:T('whenPlaceholder'), autocomplete:'off'});
+  const out = el('textarea', {rows:'7', readonly:'', 'aria-label':T('invitationLabel')}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => out.value = T('inviteMessage', {what, when:when.value.trim() ? T('inviteWhenJoin', {when:when.value.trim()}) : ''})
+    + (hosted ? `\n${T('inviteGameLine')} ${pageUrl()}` : '');
+  const kinds = L.inviteKinds.map(([v, label], i) =>
+    el('button', {type:'button', class:'pill', 'aria-pressed':String(!i), onclick:e => { what = v; kinds.forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); make(); }}, label));
+  when.addEventListener('input', make);
+  show(heading(T('inviteTitle')), el('p', {}, T('inviteIntro')),
+    el('div', {role:'group', 'aria-label':T('inviteGroup')}, ...kinds), el('label', {for:'when'}, T('whenLabel')), when, out, copyButton(make, out, note), note,
+    el('p', {class:'quiet'}, T('inviteSafety')), button(T('back'), home, 'plain'));
+  make();
+}
+
+// Shown first. Figures and quotes were checked against the linked pages on 11 December 2026.
+function preamble(){
+  const src = (href, text) => el('p', {class:'quiet'}, el('a', {href, target:'_blank', rel:'noopener'}, text));
+  const block = (h, body, ...more) => el('section', {class:'why'}, el('h3', {}, h), el('p', {}, body), ...more);
+  show(scene(), heading(T('preTitle')), el('p', {}, T('preIntro')),
+    button(T('inviteSomeone'), invite), button(T('goGame'), home, 'plain'),
+    block(T('preCompanyH'), T('preCompany'), src('https://pmc.ncbi.nlm.nih.gov/articles/PMC6979515', 'Dunbar 2017, Breaking Bread')),
+    block(T('preHesitantH'), T('preHesitant'), src('https://faculty.haas.berkeley.edu/jschroeder/Publications/Epley%26Schroeder2014.pdf', 'Epley & Schroeder 2014, Mistakenly Seeking Solitude')),
+    block(T('preQuietH'), T('preQuiet'), src('https://durham-repository.worktribe.com/preview/1290143/29272.pdf', 'Nguyen, Ryan & Deci 2018, Solitude')),
+    block(T('preBookH'), T('preBook')), block(T('preWaysH'), T('preWays')),
+    button(T('goGame'), home, 'plain'));
+}
+
+function codeBox(){
+  const input = el('input', {id:'code', autocomplete:'off'}), note = el('p', {class:'quiet', 'aria-live':'polite'});
+  return el('details', {}, el('summary', {}, T('codeSummary')), el('label', {for:'code'}, T('codeLabel')), input,
+    button(T('codeOpen'), () => { if (!useCode(input.value)) note.textContent = T('codeNone'); }, 'plain'), note);
+}
+
+function board(){
+  const p = state.p, g = fresh(p);
+  const stats = {scoring:0, quiet:0, best:0, bonus:0};
+  let busy = false;
+  const grid = el('div', {class:'grid', role:'grid', 'aria-label':T('boardLabel')});
+  const status = el('p', {class:'status'}), feedback = el('p', {class:'feedback', 'aria-live':'polite'}, T('yourMove'));
+  const fill = el('div', {class:'fill'}), bar = el('div', {class:'bar', 'aria-hidden':'true'}, fill);
+  const wrap = el('div', {class:'boardwrap'}, grid);
+  function draw(changed = new Set()){
+    grid.replaceChildren(...g.board.map((k, i) => el('button', {type:'button', class:'tile' + (g.want.includes(k) || k < 0 ? ' want' : '') + (changed.has(i) ? ' drop' : ''),
+      'data-i':i, 'aria-label':T('tileLabel', {thing:k < 0 ? T('candle') : L.tileNames[k], row:Math.floor(i/6)+1, col:i%6+1}),
+      onclick:() => tap(i)}, k < 0 ? '🕯️' : TILES[k])));
+    status.textContent = T('status', {score:g.score, target:p.target, left:g.left});
+    fill.style.width = Math.min(100, 100 * g.score / p.target) + '%';
+  }
+  function float(points, cell){
+    const f = el('span', {class:'float', 'aria-hidden':'true'}, '+' + points);
+    f.style.left = cell.offsetLeft + cell.offsetWidth / 2 + 'px'; f.style.top = cell.offsetTop + 'px';
+    wrap.append(f); setTimeout(() => f.remove(), 900);
+  }
+  function tap(i){
+    if (busy || g.left <= 0) return;
+    const cells = groupAt(g, i);
+    if (cells.length < 2) { const t = grid.children[i]; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+      feedback.textContent = T('onItsOwn'); return; }
+    busy = true;
+    const points = worth(g, cells), hits = cells.filter(c => g.want.includes(g.board[c]) || g.board[c] < 0).length;
+    cells.forEach(c => grid.children[c].classList.add('pop'));
+    if (points) float(points, grid.children[i]);
+    setTimeout(() => {
+      const before = g.board.slice(), reached = g.score >= p.target;
+      play(g, cells); draw(new Set(g.board.map((k, n) => k !== before[n] || cells.includes(n) ? n : -1)));
+      if (points) { stats.scoring++; stats.best = Math.max(stats.best, points); stats.bonus += points - hits;
+        feedback.textContent = (points > hits ? T('plusBonus', {points, bonus:points - hits}) : T('plus', {points})) + (!reached && g.score >= p.target ? ' ' + T('targetReached') : ''); }
+      else { stats.quiet++; feedback.textContent = T('noPoints'); }
+      feedback.classList.remove('bump'); void feedback.offsetWidth; feedback.classList.add('bump');
+      busy = false;
+      if (g.left === 0) { busy = true; state.score = g.score; setTimeout(result, 900); }
+    }, 260);
+  }
+  function behind(){
+    const li = (h, t) => el('li', {}, el('strong', {}, h + ' '), t);
+    return el('details', {class:'behind'}, el('summary', {}, T('behindSummary')),
+      el('p', {}, T('behindUsed')),
+      el('ul', {}, li(T('goalH'), T('goal', {target:p.target})), li(T('rewardH'), T('reward', {n:stats.scoring, best:stats.best})),
+        li(T('luckH'), T('luck')), li(T('levelH'), T('level')), li(T('collectH'), T('collect'))),
+      el('p', {}, T('leftOut')),
+      el('ul', {}, li(T('soCloseH'), T('soClose')), li(T('livesH'), T('none')), li(T('daysH'), T('days')), li(T('payH'), T('pay')), li(T('notifyH'), T('none'))),
+      el('p', {class:'quiet'}, el('a', {href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5445157/', target:'_blank', rel:'noopener'}, T('readStudy'))));
+  }
+  function result(){
+    const p3 = Math.round(p.target * 1.5), p2 = Math.round(p.target * 1.25);
+    const n = g.score >= p3 ? 3 : g.score >= p2 ? 2 : g.score >= p.target ? 1 : 0;
+    state.stars = n;
+    const stars = el('p', {class:'big', 'aria-label':T('starsLabel', {n})}, ...[0,1,2].map(i => { const s = el('span', {class:'star' + (i < n ? ' won' : ''), 'aria-hidden':'true'}, i < n ? '★' : '☆'); s.style.animationDelay = i * 0.25 + 's'; return s; }));
+    show(heading(n ? T('cleared') : T('goodGo')), stars,
+      el('p', {}, T('resultLine', {score:g.score, target:p.target})), behind(),
+      button(T('next'), () => ask(0, 'mine')), button(T('again'), board, 'plain'));
+  }
+  const how = T(p.mode.id === 'diag' ? 'howTapDiag' : p.mode.id === 'wrap' ? 'howTapWrap' : 'howTap');
+  show(heading(p.mode.name),
+    el('ul', {class:'how'}, el('li', {}, how),
+      el('li', {}, T('howOnly', {a:TILES[p.want[0]], b:TILES[p.want[1]]}) + (p.mode.id === 'star' ? ' ' + T('howCandle') : '')),
+      el('li', {}, T('howOthers')),
+      el('li', {}, T('howBig') + (p.mode.id === 'rise' ? ' ' + T('howRise') : ''))),
+    bar, wrap, status, feedback);
+  draw();
+}
+
+function ask(i, who){
+  const name = friend && friend.name;
+  const pick = c => { state[who][i] = c;
+    if (i < 2) return ask(i + 1, who);
+    if (who === 'mine') return ask(0, 'guess');
+    friend ? reveal() : findOut(); };
+  show(dots((who === 'mine' ? 0 : 3) + i, 6), heading(who === 'mine' ? T('youQ', {n:i+1}) : name ? T('guessNameQ', {name, n:i+1}) : T('guessThemQ', {n:i+1})),
+    el('p', {}, who === 'mine' ? T('moreYou') : !friend ? T('whichWouldPick') : name ? T('whichNamePick', {name}) : T('whichTheyPick')),
+    el('div', {class:'choices slide'}, button(state.d.pairs[i][0], () => pick(0), 'choice'), el('span', {class:'or'}, T('or')), button(state.d.pairs[i][1], () => pick(1), 'choice')),
+    !friend && who === 'mine' && i === 0 ? button(T('differentQs'), () => { state.d = today(iso, (state.d.n + 1) % 30); ask(0, 'mine'); }, 'plain') : null);
+}
+// The payoff for playing alone: a guess is only a guess until you ask.
+function findOut(){
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.35}s`},
+    el('div', {}, T('youGuessed', {choice:pr[state.guess[i]]})), el('div', {class:'talk'}, T('askThem', {question:pr[2]}))));
+  show(heading(T('findTitle')), el('p', {}, T('findIntro')),
+    el('ul', {class:'reveal'}, ...rows), button(T('storyOrJoke'), story), button(T('sendThem'), share, 'plain'));
+}
+
+function reveal(){
+  const name = friend.name;
+  const right = state.guess.filter((v, i) => v === friend.mine[i]).length;
+  const theirRight = friend.guess.filter((v, i) => v === state.mine[i]).length;
+  const rows = state.d.pairs.map((pr, i) => el('li', {class:'turn', style:`animation-delay:${i*0.45}s`}, el('strong', {}, pr[0] + ' / ' + pr[1]),
+    el('div', {}, T('revealLine', {a:pr[state.mine[i]], name:name || T('they'), b:pr[friend.mine[i]]})),
+    el('div', {class:'talk'}, (state.guess[i] === friend.mine[i] ? T('knew') : T('news')) + ' ' + T('askQ', {question:pr[2]}))));
+  show(heading(name ? T('readTitle', {name, n:right}) : T('readTitleAnon', {n:right})),
+    el('p', {}, name ? T('readYou', {name, n:theirRight}) : T('readYouAnon', {n:theirRight})), el('ul', {class:'reveal'}, ...rows),
+    button(T('oneStory'), story), button(T('whoTable'), mixIntro, 'plain'));
+}
+
+function spicePills(onPick){
+  const warn = el('p', {class:'quiet'});
+  const pills = SPICE.map((name, i) => el('button', {type:'button', class:'pill spice', 'aria-pressed':String(i === (state.spice || 0)), onclick:() => {
+    state.spice = i; pills.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    warn.textContent = i === 2 ? T('chilliWarn') : ''; onPick(); }}, (i ? '🌶️'.repeat(i) + ' ' : '') + name));
+  return el('div', {role:'group', 'aria-label':T('spiceLabel')}, ...pills, warn);
+}
+function fillCard(card, text){ card.textContent = text; card.classList.remove('crack'); void card.offsetWidth; card.classList.add('crack'); }
+
+function story(){
+  let kind = 'story', level = 0, extra = 0;
+  const card = el('p', {class:'card', 'aria-live':'polite'}), twist = el('p', {class:'quiet'});
+  const depth = ['depthLight', 'depthWarmer', 'depthDeep'];
+  const drawStory = () => { const deck = STORIES[level];
+    fillCard(card, extra ? deck[(deck.indexOf(state.d.stories[level]) + extra) % deck.length] : state.d.stories[level]);
+    twist.textContent = T(depth[level]) + (level && state.d.twist ? ' ' + state.d.twist : ''); };
+  const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
+  const deeperBtn = button(T('deeperBtn'), () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? T('lighterBtn') : T('deeperBtn'); drawStory(); }, 'plain');
+  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); extra++; drawStory(); }, 'plain');
+  const spice = spicePills(drawJoke);
+  const tabs = [['story', T('tabStory')], ['joke', T('tabJoke')]].map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
+  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(['story','joke'][i] === k)));
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k === 'joke'; k === 'joke' ? drawJoke() : drawStory(); }
+  show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, another, deeperBtn, button(T('passOn'), share));
+  choose('story');
+}
+
+function share(){
+  const input = el('input', {id:'name', maxlength:'20', autocomplete:'off', value:state.name});
+  const out = el('textarea', {rows:'6', readonly:'', 'aria-label':T('messageLabel')});
+  const note = el('p', {class:'quiet', 'aria-live':'polite'});
+  const make = () => { state.name = input.value.trim();
+    const code = packLink(iso, state.name, state.mine, state.guess, state.d.n);
+    const url = hosted ? pageUrl() + code : T('pasteUnder') + ' ' + code;
+    const line = friend ? T('shareLineFriend', {n:state.guess.filter((v,i)=>v===friend.mine[i]).length}) : T('shareLine');
+    out.value = `${T('title')} · ${iso}\n${state.stars !== undefined ? '★'.repeat(state.stars) + '☆'.repeat(3-state.stars) + '\n' : ''}${line}\n${url}`; return out.value; };
+  input.addEventListener('input', make);
+  const send = button(T('sendCopy'), async () => { const text = make();
+    try { if (hosted && navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); note.textContent = T('copiedOne'); }
+    catch (e) { out.select(); note.textContent = T('selectCopy'); } });
+  show(heading(T('shareTitle')), el('label', {for:'name'}, T('nameOptional')), input, out, send, note,
+    button(T('planMeal'), mixIntro, 'plain'),
+    cookieButton(),
+    button(T('done'), () => show(heading(T('doneTitle')), el('p', {}, T('doneText'))), 'plain'));
+  make();
+}
+// Language switcher. The part after # travels with it, so a friend link opens in either language.
+$('#lang').addEventListener('change', e => { const here = L.meta.code === 'en' ? '' : '../', code = e.target.value;
+  location.href = here + (code === 'en' ? '' : code + '/') + (location.protocol === 'file:' ? 'index.html' : '') + location.search + location.hash; });
+friend || params.has('d') ? home() : preamble();
+
+</script>
+</body>
+</html>
