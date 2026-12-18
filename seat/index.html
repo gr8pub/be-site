@@ -28,7 +28,7 @@ header{color:var(--card);display:flex;justify-content:space-between;align-items:
 h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
 #main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
 h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
-button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+[hidden]{display:none!important} button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
 .go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
 .go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
 .choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
@@ -328,7 +328,7 @@ function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
   e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
 let bellTick = null;
-function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes.filter(n => n !== null && n !== undefined && n !== false)); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
 const heading = t => el('h2', {tabindex:'-1'}, t);
 const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
 const pad = n => String(n).padStart(2, '0');
@@ -550,7 +550,7 @@ function story(){
     if (movie) movie.box.hidden = k !== 'movie';
     k === 'joke' ? drawJoke() : k === 'movie' ? movie.next() : drawStory(); }
   show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
-    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, movie && movie.box, another, deeperBtn, button(T('passOn'), share));
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, ...(movie ? [movie.box] : []), another, deeperBtn, button(T('passOn'), share));
   choose('story');
 }
 
