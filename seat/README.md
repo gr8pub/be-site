@@ -8,7 +8,7 @@ No account, no adverts, no tracking, nothing stored. It's an early test, so tell
 
 ## Why it exists
 
-Two years ago, in the #FixTheWorld or #GiveUp? newsletter (issue 42, 22 Dec 2023), we asked: "can we get together to fix Loneliness in 2024?" This is a small, testable answer. It doesn't promise to end loneliness. It gives people at a table one easy reason to talk to each other, and it says plainly that quiet is fine too.
+Three years ago, in the #FixTheWorld or #GiveUp? newsletter (issue 42, 22 Dec 2023), we asked: "can we get together to fix Loneliness in 2024?" This is a small, testable answer. It doesn't promise to end loneliness. It gives people at a table one easy reason to talk to each other, and it says plainly that quiet is fine too.
 
 ## The research it leans on
 
