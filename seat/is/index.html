@@ -28,7 +28,7 @@ header{color:var(--card);display:flex;justify-content:space-between;align-items:
 h1{font:600 26px/1.2 Georgia,serif;margin:4px 0;color:var(--gold)} #date{font-size:14px;opacity:.85}
 #main{background:var(--card);border-radius:18px;padding:20px;margin-top:10px}
 h2{font:600 22px/1.25 Georgia,serif;margin:0 0 10px} h2:focus{outline:none}
-button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
+[hidden]{display:none!important} button{font:inherit;cursor:pointer;border-radius:12px} button:focus-visible,input:focus-visible{outline:3px solid #1b6ec2;outline-offset:2px}
 .go,.plain{display:block;width:100%;padding:13px;margin-top:10px;border:2px solid var(--accent)}
 .go{background:var(--accent);color:#fff;font-weight:600} .plain{background:transparent;color:var(--accent)}
 .choice{display:block;width:100%;padding:20px 12px;background:#fff;border:2px solid var(--bg);color:var(--ink);font-weight:600}
@@ -64,7 +64,7 @@ footer{color:#c9d3cc;font-size:13px;margin-top:12px}
 .pill{padding:9px 18px;margin-inline-end:8px;border:2px solid var(--accent);background:#fff;color:var(--accent)} .pill[aria-pressed=true]{background:var(--accent);color:#fff}
 .legal{font-size:13px;color:var(--soft);border-top:1px solid #d8cfba;padding-top:10px;margin-top:16px} .seats{columns:2}
 @keyframes slide{from{transform:translateX(24px);opacity:0}}
-.crack{animation:crack .45s ease-out} .pill{margin-bottom:6px;margin-inline-end:6px;padding:9px 13px}
+.crack{animation:crack .45s ease-out} .moviecard{font:600 19px/1.4 Georgia,serif;margin-bottom:6px} .finding{border-inline-start:3px solid var(--gold);padding-inline-start:10px} .pill{margin-bottom:6px;margin-inline-end:6px;padding:9px 13px}
 @keyframes crack{0%{transform:scale(.6) rotate(-4deg);opacity:0}70%{transform:scale(1.05) rotate(1deg)}}
 .why{border-top:1px solid #d8cfba;margin-top:14px} .why h3{font:600 18px Georgia,serif;margin:12px 0 4px} .why p{margin:4px 0}
 .scene{margin:-6px -6px 14px} .scene svg{display:block;width:100%;height:auto}
@@ -328,7 +328,7 @@ function el(tag, attrs = {}, ...kids){ const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
   e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; }
 let bellTick = null;
-function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
+function show(...nodes){ clearInterval(bellTick); const m = $('#main'); m.replaceChildren(...nodes.filter(n => n !== null && n !== undefined && n !== false)); window.scrollTo(0, 0); const h = m.querySelector('h2'); if (h) h.focus(); }
 const heading = t => el('h2', {tabindex:'-1'}, t);
 const button = (t, fn, cls = 'go') => el('button', {class:cls, type:'button', onclick:fn}, t);
 const pad = n => String(n).padStart(2, '0');
@@ -540,14 +540,43 @@ function story(){
     twist.textContent = T(depth[level]) + (level && state.d.twist ? ' ' + state.d.twist : ''); };
   const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
   const deeperBtn = button(T('deeperBtn'), () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? T('lighterBtn') : T('deeperBtn'); drawStory(); }, 'plain');
-  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); extra++; drawStory(); }, 'plain');
+  const movie = L.movie ? movieBox() : null;
+  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); if (kind === 'movie') return movie.next(); extra++; drawStory(); }, 'plain');
   const spice = spicePills(drawJoke);
-  const tabs = [['story', T('tabStory')], ['joke', T('tabJoke')]].map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
-  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(['story','joke'][i] === k)));
-    spice.hidden = k !== 'joke'; deeperBtn.hidden = k === 'joke'; k === 'joke' ? drawJoke() : drawStory(); }
+  const kinds = [['story', T('tabStory')], ['joke', T('tabJoke')]].concat(movie ? [['movie', L.movie.tab]] : []);
+  const tabs = kinds.map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
+  function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(kinds[i][0] === k)));
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k !== 'story'; card.hidden = twist.hidden = k === 'movie';
+    if (movie) movie.box.hidden = k !== 'movie';
+    k === 'joke' ? drawJoke() : k === 'movie' ? movie.next() : drawStory(); }
   show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
-    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, another, deeperBtn, button(T('passOn'), share));
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, ...(movie ? [movie.box] : []), another, deeperBtn, button(T('passOn'), share));
   choose('story');
+}
+
+// "At the movies": English only (shown when L.movie exists). Group-level findings, nothing stored or shared.
+let movieDeck = [], movieLast = null;
+function drawMovie(){
+  const all = L.movie.cards;
+  if (!movieDeck.length){ const d = all.slice(); for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    if (d.length > 1 && d[d.length - 1] === movieLast) [d[0], d[d.length - 1]] = [d[d.length - 1], d[0]];
+    movieDeck = d; }
+  return movieLast = movieDeck.pop();
+}
+function movieBox(){
+  const M = L.movie, prompt = el('p', {class:'moviecard'}), pills = el('div', {role:'group', 'aria-label':M.pickLabel}), out = el('div', {'aria-live':'polite'});
+  const box = el('div', {class:'movie'}, el('p', {class:'quiet'}, M.intro), prompt, pills, out, el('p', {class:'quiet'}, M.footnote));
+  function pick(c, side, btns){
+    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === side)));
+    const lines = [el('p', {}, M.picked.replace('{pick}', side ? c.b : c.a))];
+    if (c.na || c.nb){ if (c.na) lines.push(el('p', {class:'finding'}, c.na)); if (c.nb) lines.push(el('p', {class:'finding'}, c.nb)); lines.push(el('p', {class:'quiet'}, M.average)); }
+    else lines.push(el('p', {class:'quiet'}, M.noStudy));
+    out.replaceChildren(...lines);
+  }
+  function next(){ const c = drawMovie(); prompt.textContent = M.prompt;
+    const btns = [c.a, c.b].map((t, i) => el('button', {type:'button', class:'pill ingredient', 'aria-pressed':'false', onclick:() => pick(c, i, btns)}, t));
+    pills.replaceChildren(...btns); out.replaceChildren(); }
+  return {box, next};
 }
 
 function share(){
