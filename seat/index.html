@@ -541,17 +541,31 @@ function story(){
   const drawJoke = () => { fillCard(card, drawCookie(state.spice || 0)); twist.textContent = ''; };
   const deeperBtn = button(T('deeperBtn'), () => { level = (level + 1) % 3; extra = 0; deeperBtn.textContent = level === 2 ? T('lighterBtn') : T('deeperBtn'); drawStory(); }, 'plain');
   const movie = L.movie ? movieBox() : null;
-  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); if (kind === 'movie') return movie.next(); extra++; drawStory(); }, 'plain');
+  const hyde = L.meta.code === 'en' ? hydeBox() : null;
+  const another = button(T('another'), () => { if (kind === 'joke') return drawJoke(); if (kind === 'movie') return movie.next(); if (kind === 'hyde') return hyde.next(); extra++; drawStory(); }, 'plain');
   const spice = spicePills(drawJoke);
-  const kinds = [['story', T('tabStory')], ['joke', T('tabJoke')]].concat(movie ? [['movie', L.movie.tab]] : []);
+  const kinds = [['story', T('tabStory')], ['joke', T('tabJoke')]].concat(movie ? [['movie', L.movie.tab]] : []).concat(hyde ? [['hyde', 'Jekyll or Hyde']] : []);
   const tabs = kinds.map(([k, label]) => el('button', {type:'button', class:'pill tab', 'aria-pressed':String(k === kind), onclick:() => choose(k)}, label));
   function choose(k){ kind = k; tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(kinds[i][0] === k)));
-    spice.hidden = k !== 'joke'; deeperBtn.hidden = k !== 'story'; card.hidden = twist.hidden = k === 'movie';
+    spice.hidden = k !== 'joke'; deeperBtn.hidden = k !== 'story'; card.hidden = twist.hidden = k === 'movie' || k === 'hyde';
+    if (hyde) hyde.box.hidden = k !== 'hyde';
     if (movie) movie.box.hidden = k !== 'movie';
-    k === 'joke' ? drawJoke() : k === 'movie' ? movie.next() : drawStory(); }
+    k === 'joke' ? drawJoke() : k === 'movie' ? movie.next() : k === 'hyde' ? hyde.next() : drawStory(); }
   show(heading(T('oneForTable')), el('p', {}, T('oneForTableIntro')),
-    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, ...(movie ? [movie.box] : []), another, deeperBtn, button(T('passOn'), share));
+    el('div', {role:'group', 'aria-label':T('tabsLabel')}, ...tabs), spice, card, twist, ...(movie ? [movie.box] : []), ...(hyde ? [hyde.box] : []), another, deeperBtn, button(T('passOn'), share));
   choose('story');
+}
+
+// "Jekyll or Hyde": English only. One table round about flattery. No chatbot, nothing typed or stored.
+const HYDE_IDEAS = ['a subscription box of socks for cats', 'a restaurant that only serves toast', 'a hat that keeps your soup warm',
+  'an alarm clock that argues back', 'a holiday where everyone swaps names', 'a museum of lost gloves', 'an umbrella for two dogs', 'a cinema that only shows the last five minutes'];
+let hydeAt = Math.floor(Math.random() * HYDE_IDEAS.length);
+function hydeBox(){
+  const idea = el('p', {class:'moviecard', 'aria-live':'polite'});
+  const box = el('div', {class:'movie'}, el('p', {class:'quiet'}, 'Pitch the idea below as if you love it. The player on your left is Hyde and can only praise it. The player on your right is Jekyll, who is kind and asks one hard question. Which one helped?'), idea,
+    el('p', {class:'quiet'}, 'Stick to daft ideas. No teasing about real people, bodies or money worries, and anyone can skip.'),
+    el('p', {class:'quiet'}, 'Chatbots can play Hyde too. ', el('a', {href:'https://gr8pub.github.io/flattery-dial/', target:'_blank', rel:'noopener'}, 'Read more about it'), ' (adults first: it remembers people who have died).'));
+  return {box, next:() => { hydeAt = (hydeAt + 1) % HYDE_IDEAS.length; idea.textContent = 'Your idea: ' + HYDE_IDEAS[hydeAt] + '.'; }};
 }
 
 // "At the movies": English only (shown when L.movie exists). Group-level findings, nothing stored or shared.
