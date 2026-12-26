@@ -14,3 +14,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper-deep);bor
 .progress li{border:1px solid var(--rule);border-radius:999px;padding:.1rem .7rem;font-size:.9rem;margin:0}
 .progress li.done{background:var(--green-pale);border-color:var(--green)}
 #past li,a{overflow-wrap:anywhere}
+pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.sheet main{max-width:46rem;margin:0 auto;padding:1rem}
+.sheet h2{font-size:1rem;margin:1rem 0 .25rem}
+.lines{height:4rem;border:1px solid #777}
+.draw{height:10rem;border:1px solid #777}
+@media print{.noprint,.skip{display:none}.sheet{background:#fff;color:#000;font-size:11pt}.sheet h1,.sheet h2{color:#000;break-after:avoid}}
