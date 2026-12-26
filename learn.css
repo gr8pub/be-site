@@ -1,0 +1,16 @@
+fieldset{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;margin:1.5rem 0;min-width:0;background:#fff}
+legend{font-family:var(--serif);color:var(--navy);font-size:1.25rem;font-weight:600;padding:0 .4rem}
+.field{margin:1rem 0}.field label{display:block;font-weight:600}
+.help,.hint,.example{display:block;font-size:.92rem;color:var(--muted)}
+.hint:not(:empty){border-left:4px solid var(--focus);padding-left:.6rem;margin-top:.3rem;color:var(--ink)}
+textarea,input[type=date],select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--muted);border-radius:4px;padding:.45rem .6rem;max-width:100%}
+textarea{width:100%;resize:vertical}
+button{font:inherit;font-weight:600;color:var(--paper);background:var(--navy);border:0;border-radius:3px;padding:.55rem 1rem;cursor:pointer}
+button:hover{background:var(--navy-soft)}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.file{font-weight:600;max-width:100%;min-width:0}.file input{font:inherit;display:block;width:100%;max-width:100%;min-width:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper-deep);border-radius:6px;padding:1rem;font-size:.92rem}
+.progress{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+.progress li{border:1px solid var(--rule);border-radius:999px;padding:.1rem .7rem;font-size:.9rem;margin:0}
+.progress li.done{background:var(--green-pale);border-color:var(--green)}
+#past li,a{overflow-wrap:anywhere}
