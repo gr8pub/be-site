@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who can fix this?</title>
+<meta name="claude:search" content="A free one page tool that turns one local problem into the right question, a ready message, a next step if it fails and a request to two helpers. The person fills a short form and a card builds beside it. Works in English, French and Spanish, keeps cards in the browser and leads to the Be.Gr8.pub network.">
+<meta name="description" content="Bring one thing that's broken near you. Leave with the right question, the person to ask and two people to help. Free, private, no account.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--navy:#13233f;--paper:light-dark(#fff,#0f1a2d);--ground:light-dark(#e3eee7,#14291f);--ink:light-dark(#1b2233,#e9edf4);--mute:light-dark(#4a5468,#adb8ca);--green:light-dark(#2e6a4c,#8fd1ab);--on:light-dark(#fff,#0f1a2d);--rule:light-dark(#c9d3cd,#34465f);--sun:#f2b56b;--field:light-dark(#6a7b73,#8496b0);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;overflow-wrap:break-word}
+.in{max-width:1120px;margin:0 auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance}h2{font-size:1.55rem}h3{font-size:1.15rem}
+p{margin:.5em 0;max-width:62ch}a{color:var(--green)}
+button,input,select{font:inherit;color:inherit}
+.b{min-height:46px;padding:.55em 1.1em;border-radius:6px;border:1.5px solid var(--green);background:none;color:var(--green);font-weight:600;cursor:pointer}.b.p{background:var(--green);color:var(--on)}
+:focus-visible{outline:3px solid #c26a12;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#faf7f1;padding:14px 0 34px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--serif);font-size:1.15rem}.bar a{color:#faf7f1;text-decoration:none;padding:10px 0}.bar a b{color:#9fd1b4;font-weight:400}
+.bar select{background:#22355a;color:#fff;border:1px solid #6d7f9f;border-radius:6px;min-height:44px;padding:0 10px;font:16px var(--sans)}
+h1{font-size:clamp(2.3rem,8vw,3.25rem);margin-top:18px;letter-spacing:-.01em}
+.lede{font-size:1.15rem;color:#dbe3ef;max-width:46ch}.safe{color:var(--sun);font-weight:600;margin-bottom:0}
+</style>
+<header><div class="in">
+<div class="bar"><a href="https://be.gr8.pub/">Be.Gr8<b>.pub</b></a><select id="lang" aria-label="Language, langue, idioma"></select></div>
+<h1 data-t="h1">Who can fix this?</h1>
+<p class="lede" data-t="lede">Bring one thing that's broken near you. Leave with the right question, the person to ask and two people to help.</p>
+<p class="safe" data-t="safe">If someone is in danger now, call your local emergency number first.</p>
+</div></header>
+<style>
+#friend{color-scheme:light;background:var(--sun);color:#1b2233;padding:26px 0}#friend .b{border-color:#13233f;color:#13233f}#friend .b.p{background:#13233f;color:#fff}#friend :focus-visible{outline-color:#13233f}#friend pre{background:#fff}
+.quote{font:600 1.5rem/1.3 var(--serif);margin:.4em 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:10px 0;padding:14px 16px;border-radius:8px;background:var(--ground);max-width:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+.pick{display:flex;gap:12px;align-items:center;padding:9px 12px;border:1.5px solid var(--rule);border-radius:8px;cursor:pointer;min-height:48px;margin:0;font-weight:400}
+.pick:has(:checked){border-color:var(--green);background:var(--ground)}#friend .pick{border-color:#8a5a1c;background:#fff}
+.pick input{width:20px;height:20px;margin:0;flex:none;accent-color:#2e6a4c}.pick small{display:block;color:var(--mute);font-size:.88rem;line-height:1.35}
+.pick svg{width:44px;height:44px;flex:none;margin-inline-start:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
+</style>
+<section id="friend" hidden aria-live="polite"><div class="in"><div id="fbad" hidden data-t="bad"></div><div id="fok">
+<h2 data-t="friendT"></h2><p class="quote" id="fwhat"></p><p id="fmore"></p>
+<fieldset style="border:0;padding:0;margin:0"><legend><b data-t="canT"></b></legend><div class="two" id="fcan"></div></fieldset>
+<h3 data-t="replyT" style="margin-top:18px"></h3><pre id="freply"></pre>
+<div class="row"><button class="b p" data-copy="freply" data-t="copy"></button><button class="b" id="fown" data-t="own"></button></div>
+</div></div></section>
+<style>
+main{padding:28px 0 10px}.work{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.work{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px}}
+form label.f,form legend,.lab{display:block;font-weight:600;margin:20px 0 6px;padding:0}form fieldset{border:0;margin:22px 0 0;padding:0}form legend{margin-top:0}
+input[type=text],input[type=date]{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--field);border-radius:8px;background:var(--paper);font-size:17px}
+.hint{color:var(--mute);font-size:.94rem;margin:0 0 6px}.big{background:var(--sun);color:#1b2233;padding:12px 14px;border-radius:8px;font-weight:500}
+.exs{display:flex;gap:8px;flex-wrap:wrap}.exs button{border:1.5px solid var(--rule);background:none;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:start;font-size:.95rem}
+</style>
+<main><div class="in work">
+<form id="form" autocomplete="off">
+<label class="f" for="what" data-t="what" style="margin-top:0">What's wrong?</label><p class="hint" id="wh" data-t="whatH">One sentence. Something you could photograph, count or visit.</p><input type="text" id="what" maxlength="160" aria-describedby="wh"><p class="big" id="big" hidden role="status" data-t="big"></p>
+<details><summary class="lab" style="cursor:pointer;margin-top:12px;color:var(--green)" data-t="start">Start from an example</summary><div class="exs" id="exs"></div></details>
+<label class="f" for="where" data-t="where">Where?</label><input type="text" id="where" maxlength="90">
+<label class="f" for="fixed" data-t="fixed">What would you see if it was fixed?</label><input type="text" id="fixed" maxlength="160">
+<fieldset><legend data-t="power">Who could change it?</legend><div id="power" style="display:grid;gap:8px"></div></fieldset>
+<fieldset id="triedbox"><legend data-t="tried">Have you asked already?</legend><div id="tried" class="two"></div></fieldset>
+<label class="pick" style="margin-top:20px"><input type="checkbox" id="risk"><span data-t="risk"></span></label>
+<fieldset><legend data-t="need">What help would you like?</legend><div id="need" class="two"></div></fieldset>
+<label class="f" for="by" data-t="by">When will you look at it again?</label><input type="date" id="by">
+<div class="row"><button type="button" class="b" id="clear" data-t="blank">Start blank</button></div>
+</form>
+<style>
+#out{background:var(--ground);border-radius:12px;padding:22px 20px;align-self:start}#out pre{background:var(--paper)}#out h3{margin-top:26px}
+.exn{color:var(--mute);margin:0 0 8px;font-size:.94rem}.mv{font-size:1.1rem;margin:0 0 14px}
+.ask{background:var(--navy);color:#fff;border-radius:10px;padding:20px;margin:0}.ask span{display:block;color:#9fd1b4;font-weight:600}.ask strong{display:block;font:600 clamp(1.5rem,5vw,2rem)/1.2 var(--serif);margin-top:8px}
+#card.blank [data-copy]{display:none}#q:focus{outline:none}#out li{margin:.45em 0}#out ol{padding-inline-start:1.3em;margin:.5em 0}
+.note{color:var(--mute);font-size:.94rem}
+</style>
+<section id="out" >
+<p class="exn" id="exn" data-t="ex"></p>
+<div id="danger" hidden role="status"><h2 data-t="riskT"></h2><p data-t="riskB"></p><button type="button" class="b" id="wipe" data-t="wipe"></button></div>
+<div id="card">
+<p class="mv" id="move"></p>
+<p class="ask"><span data-t="askT">The question to ask</span><strong id="q" tabindex="-1"></strong></p>
+<h3 data-t="msgT"></h3><pre id="msg"></pre>
+<div class="row"><button class="b p" data-copy="msg" data-t="copy"></button><button class="b" id="save" data-t="save"></button><button class="b" id="cal" data-t="cal"></button></div>
+<h3 data-t="nextT"></h3><ol id="next"></ol>
+<h3 data-t="twoT"></h3><p data-t="twoB"></p><pre id="inv"></pre><p class="note" id="lnote"></p>
+<div class="row"><button class="b p" data-copy="inv" data-t="copy"></button></div>
+<h3 data-t="gT"></h3><p data-t="gB"></p><pre id="chal"></pre>
+<div class="row"><button class="b p" data-copy="chal" data-t="copy"></button><a class="b" style="text-decoration:none" href="https://be.gr8.pub/apply.html" data-t="apply"></a></div>
+</div></section>
+</div>
+<style>
+#mine{padding-block:34px 8px}.saved{border-top:1px solid var(--rule);padding:14px 0}.saved p{margin:0 0 4px}.saved .b{min-height:44px;padding:.4em .9em}
+.why{background:var(--navy);color:#e9edf4;margin-top:34px;padding:34px 0}.why a{color:#9fd1b4}.why .two{gap:10px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+#toast{position:fixed;inset-inline:16px;bottom:90px;margin:auto;width:fit-content;background:#1b2233;color:#fff;border:1px solid #6d7f9f;padding:10px 18px;border-radius:8px;z-index:5}
+footer{padding-block:26px 90px}
+#peek{position:fixed;inset-inline:0;bottom:0;z-index:4;background:var(--navy);color:#fff;border:0;border-top:3px solid #9fd1b4;width:100%;text-align:start;padding:10px 16px calc(10px + env(safe-area-inset-bottom));cursor:pointer;min-height:56px}#peek span{display:block;color:#9fd1b4;font-size:.88rem;font-weight:600}#peek b{font-family:var(--serif)}@media(min-width:900px){#peek{display:none}}
+</style>
+<section id="mine" class="in"><h2 data-t="mine"></h2><p id="count" hidden></p><p id="none" class="note" data-t="mineN"></p><div id="list"></div></section>
+</main>
+<section class="why"><div class="in"><h2 data-t="whyT"></h2><div class="two">
+<div><p data-t="why1"></p><p><a href="https://ecommons.cornell.edu/entities/publication/9c0adbfb-985c-4f7d-aae3-96959822bc4c" data-t="src1"></a></p></div>
+<div><p data-t="why2"></p><p><a href="https://www.un.org/en/observances/information-access-day" data-t="src2"></a></p></div></div></div></section>
+<footer class="in"><h2 data-t="limT"></h2><p data-t="lim"></p><p class="note" data-t="trans"></p></footer>
+<button id="peek" type="button" hidden><span data-t="askT"></span><b id="peekq"></b></button>
+<div id="toast" role="status" hidden></div>
+<script>
+const S={
+en:{name:"English",loc:"en-GB",
+h1:"Who can fix this?",lede:"Bring one thing that's broken near you. Leave with the right question, the person to ask and two people to help.",
+safe:"If someone is in danger now, call your local emergency number first.",
+start:"Start from an example",blank:"Start blank",
+what:"What's wrong?",whatH:"One sentence. Something you could photograph, count or visit.",
+where:"Where?",fixed:"What would you see if it was fixed?",
+big:"That's a big one, and it matters. Which piece of it could you photograph, count or visit this week? Put that piece here.",
+power:"Who could change it?",
+p:{me:["Me","I could do it, or start it"],us:["Me and people I know","A few of us could sort it"],job:["Somebody whose job it is","Landlord, school, council, shop, employer"],rule:["It's a rule","The rule itself would have to change"],unk:["I don't know","Finding out is the first job"]},
+tried:"Have you asked already?",t:{no:"Not yet",quiet:"Yes, no answer",refused:"Yes, they said no"},
+need:"What help would you like?",n:{time:"An hour of someone's time",know:"Someone who knows how this works",hands:"Hands or tools",seen:"Others who've seen it too",write:"Help with writing or translating",before:"Someone who has fixed one before"},
+by:"When will you look at it again?",
+risk:"Asking could get me, or someone else, hurt or punished",
+riskT:"Then don't send anything yet",riskB:"Talk first to a confidential advice line or specialist service in your country, or to a lawyer or union. Choose someone with no link to the people involved, even if a friend or community leader seems easier. If anyone checks your phone or account, use a different one. Ask them: \"What could happen to me if I raise this, and who can raise it for me?\" We've hidden the messages and your saved cards, and turned off saving. Delete saved cards below, clear this page from your browser history and close it when you're done.",
+wipe:"Delete everything saved on this page",wiped:"Deleted",card:"Your card",sep:"; ",ex:"Example card. Type in the form and it becomes yours.",
+move:{me:"This one is in your hands. Start smaller than feels useful.",us:"You don't need permission. You need two people and a date.",job:"This is somebody's job. Ask for a name and a date.",rule:"A person keeps this rule. Find out who, and when it's next looked at.",unk:"Find the owner before you argue the case.",quiet:"Silence isn't a no. Ask again, in writing, and say you haven't had a reply.",refused:"A no has a reason and a route. Ask for both."},
+askT:"The question to ask",
+q:{me:"What can I do about this in the next ten minutes?",us:"Could you give this one hour with me?",job:"Who decides this, and by what date could it be done?",rule:"Which rule is this, who can change it, and when is it next reviewed?",unk:"If this got worse tomorrow, who would get the call?",quiet:"Who is dealing with this now, and by what date will I hear back?",refused:"What was the reason, and how do I ask for it to be looked at again?"},
+msgT:"Your message",
+m:{hi:"Hello,",me:"A note to myself.",job:"I'm writing about something I hope you can help with.",quiet:"I asked about this before and haven't had an answer yet.",refused:"I understand the answer so far is no. I'd like to understand it.",unk:"I'm trying to find out who looks after this.",us:"I'd like to get something fixed and I thought of you.",see:"What I see",where:"Where",fixed:"Fixed would look like this",q:"My question",other:"If it isn't you, could you tell me who it is?",free:"It's fine to say no.",done:"I'd like it done by",first:"I'll do the first small piece by",hear:"Could you let me know by",thanks:"Thank you"},
+nextT:"If that doesn't work",
+next:{me:["Halve the job and do that half.","Ask one person to do it alongside you.","If it keeps coming back, it may be somebody's job. Change the answer above."],us:["Ask one person by name. A message to a whole group is easy to leave for someone else.","Offer a job that takes one hour, with a date.","Still short of people? Put it to a wider group."],job:["No reply by your date: ask again and keep a copy of both messages.","Ask for the complaints route in writing.","Find the outside body that checks them: an ombudsman, inspector, regulator, union or elected representative."],rule:["Ask to see the rule in writing.","Find two others it affects, and ask together.","Ask when people can comment on it. Many rules have a review or a public meeting."],unk:["Ask three people who've been there longer than you.","Look for a name on the notice, bill, contract or gate.","Ask the nearest office: \"If it isn't you, who is it?\""],quiet:["Still nothing? Ask for the complaints route in writing, and keep copies.","Ask by phone or in person, and note the name and date.","Find the outside body that checks them: an ombudsman, inspector, regulator, union or elected representative."],refused:["Ask for the reason in writing, and the rule it rests on.","Ask how to appeal, and by what date. Appeals often have a deadline.","If the appeal fails, look for the outside body that checks them: an ombudsman, inspector, regulator, union or elected representative."]},
+twoT:"Bring two people",twoB:"Send this to two people by name. They can answer without joining anything.",
+two:{hi:"Hi, I'm trying to get one thing fixed and could use you.",help:"What would help",open:"Open the card and tell me what you can do:",end:"No is a fine answer too."},
+gT:"Take it to Be.Gr8.pub",gB:"Be.Gr8.pub is a small network where members offer help, ask for it and take on challenges together. It's in closed beta and joining takes time: two members who know you vouch for you, then a short call. If you're a member, paste this in as a challenge.",
+g:{o:"Objective",s:"Skills or help needed",i:"What will have changed",q:"First question to answer",none:"Not decided yet"},apply:"How joining works",
+copy:"Copy",copied:"Copied",nocopy:"Copy is blocked here. The text is selected, so copy it by hand.",save:"Save this card",saved:"Saved on this device",cal:"Add the date to my calendar",
+open:"Open",mine:"My cards",mineN:"Saved cards appear here. Come back and say what happened, and you'll get the next question.",happen:"What happened?",o:{fixed:"It's fixed",quiet:"No answer",refused:"They said no",del:"Delete"},del2:"Tap again to delete",count:"Things fixed",wellT:"What worked",well:"One thing fixed",
+linkOff:"The link for your two people appears once this page has its own web address.",linkNote:"Anyone with the link can read the card, so leave out names.",
+friendT:"Someone would like your help with one thing",canT:"I can",can:{time:"Give an hour",know:"Explain how it works",name:"Find out who decides",seen:"Say I've seen it too",hands:"Bring hands or tools",no:"Not this time"},replyT:"Your reply",reply:"About",own:"Start one of my own",bad:"That link is incomplete. Ask for it again, or start your own card below.",
+whyT:"Why start with a question",
+why1:"We expect people to say no more often than they do. In a set of studies published in 2008, people underestimated by as much as half how likely others were to agree to a direct request for help. Most were small favours, so treat it as a nudge and not a promise.",why2:"In 2025, 141 countries and territories had a legal guarantee of access to information, says the United Nations. If a public office won't explain a decision, ask whether yours is one of them.",src1:"Flynn and Lake, 2008",src2:"United Nations, Information Access Day",
+limT:"What this page can't do",lim:"It doesn't know your country's offices or laws, and it isn't legal advice. It can't tell whether your request is fair, so ask someone who might disagree. Write about roles and places, and leave out private people's names. What you type stays in this browser unless you copy or send it.",
+trans:"English is the original. The French and Spanish were drafted by AI and need a native reader. Could you be one, or add your language? Tell us when you apply to Be.Gr8.pub."},
+fr:{name:"Français",loc:"fr-FR",
+h1:"Qui peut réparer ça ?",lede:"Venez avec un problème près de chez vous. Repartez avec la bonne question, la personne à qui la poser et deux personnes pour vous aider.",
+safe:"Si quelqu'un est en danger maintenant, appelez d'abord les secours de votre pays.",
+start:"Partir d'un exemple",blank:"Partir de zéro",
+what:"Qu'est-ce qui ne va pas ?",whatH:"Une phrase. Quelque chose que l'on peut photographier, compter ou aller voir.",
+where:"Où ?",fixed:"Que verriez-vous si c'était réparé ?",
+big:"C'est un vaste sujet, et il compte. Quel morceau pourriez-vous photographier, compter ou aller voir cette semaine ? Écrivez ce morceau ici.",
+power:"Qui pourrait changer ça ?",
+p:{me:["Moi","Je peux le faire, ou commencer"],us:["Moi et des gens que je connais","À quelques-uns, on peut y arriver"],job:["Quelqu'un dont c'est le travail","Propriétaire, école, mairie, magasin, employeur"],rule:["C'est une règle","Il faudrait changer la règle elle-même"],unk:["Je ne sais pas","Le savoir est la première étape"]},
+tried:"Avez-vous déjà demandé ?",t:{no:"Pas encore",quiet:"Oui, sans réponse",refused:"Oui, on m'a dit non"},
+need:"De quelle aide avez-vous besoin ?",n:{time:"Une heure du temps de quelqu'un",know:"Quelqu'un qui sait comment ça marche",hands:"Des bras ou des outils",seen:"D'autres personnes qui l'ont vu aussi",write:"De l'aide pour écrire ou traduire",before:"Quelqu'un qui a déjà réglé un cas pareil"},
+by:"Quand ferez-vous le point ?",
+risk:"Poser la question pourrait nous mettre en danger ou nous valoir des représailles, à moi ou à quelqu'un d'autre",
+riskT:"Alors n'envoyez rien pour l'instant",riskB:"Parlez-en d'abord à une ligne d'écoute confidentielle ou à un service spécialisé de votre pays, à un avocat ou à un syndicat. Choisissez quelqu'un sans lien avec les personnes concernées, même si un ami ou un responsable de votre communauté paraît plus accessible. Si quelqu'un surveille votre téléphone ou votre compte, utilisez-en un autre. Demandez : « Que peut-il m'arriver si j'en parle, et qui peut le faire à ma place ? » Les messages et vos cartes enregistrées sont masqués, et l'enregistrement est désactivé. Supprimez les cartes ci-dessous, effacez cette page de l'historique du navigateur et fermez-la quand vous aurez terminé.",
+wipe:"Supprimer tout ce qui est enregistré sur cette page",wiped:"Supprimé",card:"Votre carte",sep:" ; ",ex:"Carte d'exemple. Remplissez le formulaire et elle devient la vôtre.",
+move:{me:"C'est entre vos mains. Commencez plus petit que ce qui paraît utile.",us:"Pas besoin de permission. Il faut deux personnes et une date.",job:"C'est le travail de quelqu'un. Demandez un nom et une date.",rule:"Quelqu'un est chargé de cette règle. Cherchez qui, et quand elle sera revue.",unk:"Trouvez le responsable avant de défendre votre cause.",quiet:"Le silence n'est pas un non. Relancez par écrit, en signalant que vous n'avez pas eu de réponse.",refused:"Un non a une raison et un recours. Demandez les deux."},
+askT:"La question à poser",
+q:{me:"Que puis-je faire dans les dix prochaines minutes ?",us:"Peux-tu y consacrer une heure avec moi ?",job:"Qui décide, et à quelle date cela pourrait-il être fait ?",rule:"De quelle règle s'agit-il, qui peut la changer et quand sera-t-elle revue ?",unk:"Si cela s'aggravait demain, qui serait appelé ?",quiet:"Qui s'en occupe maintenant, et à quelle date aurai-je une réponse ?",refused:"Quelle est la raison, et comment demander un nouvel examen ?"},
+msgT:"Votre message",
+m:{hi:"Bonjour,",me:"Une note pour moi.",job:"Je vous écris au sujet d'un problème que vous pourrez, je l'espère, m'aider à résoudre.",quiet:"J'ai déjà posé la question et je n'ai pas encore reçu de réponse.",refused:"Je comprends que la réponse est non pour l'instant. J'aimerais savoir pourquoi.",unk:"Je cherche à savoir qui s'occupe de ceci.",us:"J'aimerais faire réparer quelque chose et j'ai pensé à toi.",see:"Ce que je vois",where:"Où",fixed:"Une fois réparé, on verrait",q:"Ma question",other:"Si ce n'est pas vous, pourriez-vous me dire qui c'est ?",free:"Tu peux tout à fait dire non.",done:"J'aimerais que ce soit fait avant le",first:"Je ferai le premier petit pas avant le",hear:"Pourriez-vous me répondre avant le",thanks:"Merci"},
+nextT:"Si cela ne marche pas",
+next:{me:["Coupez la tâche en deux et faites cette moitié.","Demandez à une personne de la faire à vos côtés.","Si le problème revient toujours, c'est peut-être le travail de quelqu'un. Changez la réponse plus haut."],us:["Demandez à une personne, par son nom. Dans un groupe, chacun peut compter sur les autres.","Proposez une tâche d'une heure, avec une date.","Il manque encore du monde ? Parlez-en à un groupe plus large."],job:["Pas de réponse à la date prévue : relancez et gardez une copie des deux messages.","Demandez par écrit comment déposer une réclamation.","Cherchez l'organisme extérieur qui les contrôle : médiateur, inspection, autorité, syndicat ou élu."],rule:["Demandez à voir la règle par écrit.","Trouvez deux autres personnes concernées et demandez ensemble.","Demandez quand le public peut donner son avis. Beaucoup de règles sont revues ou discutées en réunion publique."],unk:["Demandez à trois personnes qui sont là depuis plus longtemps que vous.","Cherchez un nom sur le panneau, la facture, le contrat ou le portail.","Demandez au bureau le plus proche : « Si ce n'est pas vous, qui est-ce ? »"],quiet:["Toujours rien ? Demandez par écrit comment déposer une réclamation et gardez des copies.","Demandez par téléphone ou sur place, et notez le nom et la date.","Cherchez l'organisme extérieur qui les contrôle : médiateur, inspection, autorité, syndicat ou élu."],refused:["Demandez par écrit la raison et la règle sur laquelle elle s'appuie.","Demandez comment faire un recours, et avant quelle date. Il y a souvent un délai.","Si le recours échoue, cherchez l'organisme extérieur qui les contrôle : médiateur, inspection, autorité, syndicat ou élu."]},
+twoT:"Amenez deux personnes",twoB:"Envoyez ceci à deux personnes, par leur nom. Elles peuvent répondre sans s'inscrire nulle part.",
+two:{hi:"Salut, j'essaie de faire réparer une chose et ton aide me serait utile.",help:"Ce qui aiderait",open:"Ouvre la carte et dis-moi ce que tu peux faire :",end:"Tu peux aussi dire non."},
+gT:"Apportez-la sur Be.Gr8.pub",gB:"Be.Gr8.pub est un petit réseau où les membres proposent de l'aide, en demandent et relèvent des défis ensemble. Il est en bêta fermée, en anglais, et l'adhésion prend du temps : deux membres qui vous connaissent se portent garants, puis il y a un court appel. Si vous êtes membre, collez ceci comme défi.",
+g:{o:"Objectif",s:"Compétences ou aide nécessaires",i:"Ce qui aura changé",q:"Première question à résoudre",none:"Pas encore décidé"},apply:"Comment adhérer",
+copy:"Copier",copied:"Copié",nocopy:"La copie est bloquée ici. Le texte est sélectionné, copiez-le à la main.",save:"Enregistrer cette carte",saved:"Enregistré sur cet appareil",cal:"Ajouter la date à mon agenda",
+open:"Ouvrir",mine:"Mes cartes",mineN:"Vos cartes enregistrées apparaissent ici. Revenez dire ce qui s'est passé et vous aurez la question suivante.",happen:"Que s'est-il passé ?",o:{fixed:"C'est réparé",quiet:"Pas de réponse",refused:"On m'a dit non",del:"Supprimer"},del2:"Touchez encore pour supprimer",count:"Choses réparées",wellT:"Ce qui a marché",well:"Une chose réparée",
+linkOff:"Le lien pour vos deux personnes apparaîtra quand cette page aura sa propre adresse.",linkNote:"Toute personne ayant le lien peut lire la carte : n'y mettez pas de noms.",
+friendT:"Quelqu'un aimerait votre aide pour une chose",canT:"Je peux",can:{time:"Donner une heure",know:"Expliquer comment ça marche",name:"Trouver qui décide",seen:"Dire que je l'ai vu aussi",hands:"Apporter des bras ou des outils",no:"Pas cette fois"},replyT:"Votre réponse",reply:"À propos de",own:"Créer ma propre carte",bad:"Ce lien est incomplet. Redemandez-le ou créez votre carte ci-dessous.",
+whyT:"Pourquoi commencer par une question",
+why1:"On s'attend à plus de refus qu'on n'en reçoit. Dans une série d'études publiée en 2008, les participants sous-estimaient, parfois de moitié, la probabilité que les autres acceptent une demande d'aide directe. C'étaient surtout de petits services : prenez-le comme un encouragement, sans garantie.",why2:"En 2025, 141 pays et territoires garantissaient par la loi l'accès à l'information, selon les Nations unies. Si une administration n'explique pas une décision, demandez si votre pays en fait partie.",src1:"Flynn et Lake, 2008",src2:"Nations unies, Journée de l'accès à l'information",
+limT:"Ce que cette page ne peut pas faire",lim:"Elle ne connaît ni les services ni les lois de votre pays, et ce n'est pas un conseil juridique. Elle ne sait pas si votre demande est juste : parlez-en à quelqu'un qui pourrait ne pas être d'accord. Parlez de fonctions et de lieux, sans nommer de particuliers. Ce que vous écrivez reste dans ce navigateur, sauf si vous le copiez ou l'envoyez.",
+trans:"L'anglais est l'original. Le français et l'espagnol ont été rédigés par une IA et doivent être relus. Pouvez-vous relire, ou ajouter votre langue ? Dites-le dans votre demande d'adhésion à Be.Gr8.pub."},
+es:{name:"Español",loc:"es",
+h1:"¿Quién puede arreglar esto?",lede:"Trae una cosa que no funciona cerca de ti. Llévate la pregunta adecuada, la persona a quien hacérsela y dos personas que te ayuden.",
+safe:"Si alguien está en peligro ahora, llama primero al número de emergencias de tu país.",
+start:"Empezar con un ejemplo",blank:"Empezar de cero",
+what:"¿Qué va mal?",whatH:"Una frase. Algo que se pueda fotografiar, contar o visitar.",
+where:"¿Dónde?",fixed:"¿Qué verías si estuviera arreglado?",
+big:"Es un tema enorme, e importa. ¿Qué parte podrías fotografiar, contar o visitar esta semana? Escribe esa parte aquí.",
+power:"¿Quién podría cambiarlo?",
+p:{me:["Yo","Puedo hacerlo, o empezarlo"],us:["Gente que conozco y yo","Entre unos pocos podemos"],job:["Alguien que tiene ese trabajo","Casero, escuela, ayuntamiento, tienda, empresa"],rule:["Es una norma","Habría que cambiar la propia norma"],unk:["No lo sé","Averiguarlo es lo primero"]},
+tried:"¿Ya has preguntado?",t:{no:"Todavía no",quiet:"Sí, sin respuesta",refused:"Sí, dijeron que no"},
+need:"¿Qué ayuda te vendría bien?",n:{time:"Una hora del tiempo de alguien",know:"Alguien que sepa cómo funciona",hands:"Manos o herramientas",seen:"Otras personas que también lo hayan visto",write:"Ayuda para escribir o traducir",before:"Alguien que ya haya arreglado algo así"},
+by:"¿Cuándo lo revisarás?",
+risk:"Preguntar podría causarnos daño o represalias, a mí o a otra persona",
+riskT:"Entonces no envíes nada todavía",riskB:"Habla primero con una línea de ayuda confidencial o un servicio especializado de tu país, con un abogado o con un sindicato. Elige a alguien sin relación con las personas implicadas, aunque un amigo o un líder de tu comunidad parezca más cercano. Si alguien revisa tu teléfono o tu cuenta, usa otro. Pregunta: «¿Qué me puede pasar si lo planteo, y quién puede plantearlo por mí?» Hemos ocultado los mensajes y tus tarjetas guardadas, y desactivado el guardado. Borra las tarjetas aquí abajo, quita esta página del historial del navegador y ciérrala cuando termines.",
+wipe:"Borrar todo lo guardado en esta página",wiped:"Borrado",card:"Tu tarjeta",sep:"; ",ex:"Tarjeta de ejemplo. Rellena el formulario y será la tuya.",
+move:{me:"Está en tus manos. Empieza por algo más pequeño de lo que parece útil.",us:"No hace falta permiso. Hacen falta dos personas y una fecha.",job:"Es el trabajo de alguien. Pide un nombre y una fecha.",rule:"Alguien se encarga de esta norma. Averigua quién, y cuándo se revisa.",unk:"Busca al responsable antes de defender tu caso.",quiet:"El silencio no es un no. Vuelve a preguntar, por escrito, y di que no te han contestado.",refused:"Un no tiene un motivo y una vía. Pide las dos cosas."},
+askT:"La pregunta que hay que hacer",
+q:{me:"¿Qué puedo hacer en los próximos diez minutos?",us:"¿Podrías dedicar una hora a esto conmigo?",job:"¿Quién decide esto y en qué fecha podría estar hecho?",rule:"¿Qué norma es, quién puede cambiarla y cuándo se revisa?",unk:"Si esto empeorara mañana, ¿a quién llamarían?",quiet:"¿Quién se ocupa de esto ahora y en qué fecha tendré respuesta?",refused:"¿Cuál fue el motivo y cómo pido que se vuelva a estudiar?"},
+msgT:"Tu mensaje",
+m:{hi:"Hola:",me:"Una nota para mí.",job:"Le escribo por algo en lo que espero que pueda ayudarme.",quiet:"Ya pregunté por esto y todavía no he recibido respuesta.",refused:"Entiendo que por ahora la respuesta es no. Me gustaría saber por qué.",unk:"Intento averiguar quién se ocupa de esto.",us:"Quiero que se arregle una cosa y he pensado en ti.",see:"Lo que veo",where:"Dónde",fixed:"Arreglado se vería así",q:"Mi pregunta",other:"Si no es usted, ¿podría decirme quién es?",free:"Puedes decir que no, sin problema.",done:"Me gustaría tenerlo hecho antes del",first:"Haré la primera parte pequeña antes del",hear:"¿Podría responderme antes del",thanks:"Gracias"},
+nextT:"Si eso no funciona",
+next:{me:["Divide la tarea en dos y haz esa mitad.","Pide a una persona que lo haga a tu lado.","Si el problema siempre vuelve, quizá sea el trabajo de alguien. Cambia la respuesta de arriba."],us:["Pídeselo a una persona por su nombre. En un grupo es fácil dejarlo para otro.","Ofrece una tarea de una hora, con fecha.","¿Aún falta gente? Plantéalo a un grupo más amplio."],job:["Si no hay respuesta en la fecha: vuelve a preguntar y guarda copia de los dos mensajes.","Pide por escrito la vía de reclamación.","Busca el organismo externo que los controla: defensor del pueblo, inspección, regulador, sindicato o representante electo."],rule:["Pide ver la norma por escrito.","Busca a otras dos personas afectadas y pregunta junto con ellas.","Pregunta cuándo se puede opinar. Muchas normas tienen una revisión o una reunión pública."],unk:["Pregunta a tres personas que lleven allí más tiempo que tú.","Busca un nombre en el cartel, la factura, el contrato o la puerta.","Pregunta en la oficina más cercana: «Si no es usted, ¿quién es?»"],quiet:["¿Sigue sin haber respuesta? Pide por escrito la vía de reclamación y guarda copias.","Pregunta por teléfono o en persona, y anota el nombre y la fecha.","Busca el organismo externo que los controla: defensor del pueblo, inspección, regulador, sindicato o representante electo."],refused:["Pide por escrito el motivo y la norma en que se basa.","Pregunta cómo recurrir y en qué plazo. Los recursos suelen tener fecha límite.","Si el recurso no prospera, busca el organismo externo que los controla: defensor del pueblo, inspección, regulador, sindicato o representante electo."]},
+twoT:"Trae a dos personas",twoB:"Envía esto a dos personas, por su nombre. Pueden responder sin apuntarse a nada.",
+two:{hi:"Hola, intento que se arregle una cosa y me vendría bien tu ayuda.",help:"Lo que ayudaría",open:"Abre la tarjeta y dime qué puedes hacer:",end:"También puedes decir que no."},
+gT:"Llévalo a Be.Gr8.pub",gB:"Be.Gr8.pub es una red pequeña donde los miembros ofrecen ayuda, la piden y asumen retos juntos. Está en beta cerrada, en inglés, y entrar lleva tiempo: dos miembros que te conocen responden por ti y luego hay una llamada corta. Si ya eres miembro, pega esto como reto.",
+g:{o:"Objetivo",s:"Habilidades o ayuda necesarias",i:"Lo que habrá cambiado",q:"Primera pregunta por resolver",none:"Sin decidir todavía"},apply:"Cómo entrar",
+copy:"Copiar",copied:"Copiado",nocopy:"Aquí no se puede copiar automáticamente. El texto está seleccionado: cópialo a mano.",save:"Guardar esta tarjeta",saved:"Guardada en este dispositivo",cal:"Añadir la fecha a mi calendario",
+open:"Abrir",mine:"Mis tarjetas",mineN:"Aquí aparecen las tarjetas guardadas. Vuelve, cuenta qué pasó y tendrás la siguiente pregunta.",happen:"¿Qué pasó?",o:{fixed:"Está arreglado",quiet:"Sin respuesta",refused:"Dijeron que no",del:"Borrar"},del2:"Toca otra vez para borrar",count:"Cosas arregladas",wellT:"Lo que funcionó",well:"Una cosa arreglada",
+linkOff:"El enlace para tus dos personas aparecerá cuando esta página tenga su propia dirección.",linkNote:"Cualquiera que tenga el enlace puede leer la tarjeta, así que no pongas nombres.",
+friendT:"Alguien quiere tu ayuda con una cosa",canT:"Puedo",can:{time:"Dar una hora",know:"Explicar cómo funciona",name:"Averiguar quién decide",seen:"Decir que yo también lo he visto",hands:"Aportar manos o herramientas",no:"Esta vez no"},replyT:"Tu respuesta",reply:"Sobre",own:"Crear mi propia tarjeta",bad:"Ese enlace está incompleto. Pídelo otra vez o crea tu tarjeta abajo.",
+whyT:"Por qué empezar con una pregunta",
+why1:"Esperamos más negativas de las que recibimos. En una serie de estudios publicada en 2008, la gente subestimaba, a veces hasta en la mitad, la probabilidad de que otros aceptaran una petición directa de ayuda. Eran sobre todo favores pequeños: tómalo como un empujón, sin garantías.",why2:"En 2025, 141 países y territorios tenían una garantía legal de acceso a la información, según las Naciones Unidas. Si una oficina pública no explica una decisión, pregunta si el tuyo es uno de ellos.",src1:"Flynn y Lake, 2008",src2:"Naciones Unidas, Día del Acceso a la Información",
+limT:"Lo que esta página no puede hacer",lim:"No conoce las oficinas ni las leyes de tu país, y no es asesoría legal. No sabe si tu petición es justa: habla con alguien que pueda no estar de acuerdo. Escribe sobre cargos y lugares, sin nombres de particulares. Lo que escribes se queda en este navegador, salvo que lo copies o lo envíes.",
+trans:"El original es el inglés. El francés y el español los redactó una IA y necesitan revisión. ¿Puedes revisarlos o añadir tu idioma? Dilo en tu solicitud a Be.Gr8.pub."}};
+const EX={
+en:[["The lift has been out of order for three weeks","Block C, main entrance","The lift works, and a notice says who to call","job","quiet",["seen","write"]],["Nobody has spoken to the new neighbour on our floor","Second floor","Three of us have had tea with her","us","no",["time"]],["The street light by the school crossing is dark","Corner by the school gate","Children cross under a working light","unk","no",["seen","know"]],["The clinic form exists in one language only","The clinic front desk","The form is there in the three languages people here speak","rule","no",["write","before"]],["The tap in the yard drips all day","The shared yard","The floor under the tap is dry","me","no",["hands"]]],
+fr:[["L'ascenseur est en panne depuis trois semaines","Bâtiment C, entrée principale","L'ascenseur marche et une affiche dit qui appeler","job","quiet",["seen","write"]],["Personne n'a parlé à la nouvelle voisine de l'étage","Deuxième étage","Trois d'entre nous ont pris le thé avec elle","us","no",["time"]],["Le lampadaire du passage piéton de l'école est éteint","À l'angle, devant le portail de l'école","Le passage est bien éclairé quand les enfants traversent","unk","no",["seen","know"]],["Le formulaire du centre de santé n'existe qu'en une langue","L'accueil du centre de santé","Le formulaire existe dans les trois langues parlées ici","rule","no",["write","before"]],["Le robinet de la cour goutte toute la journée","La cour commune","Le sol est sec sous le robinet","me","no",["hands"]]],
+es:[["El ascensor lleva tres semanas averiado","Bloque C, entrada principal","El ascensor funciona y un cartel dice a quién llamar","job","quiet",["seen","write"]],["Nadie ha hablado con la vecina nueva de la planta","Segunda planta","Tres de nosotros hemos tomado un té con ella","us","no",["time"]],["La farola del cruce de la escuela está apagada","La esquina junto a la puerta de la escuela","Los niños cruzan bajo una luz que funciona","unk","no",["seen","know"]],["El formulario del centro de salud está en un solo idioma","La recepción del centro de salud","El formulario está en los tres idiomas que se hablan aquí","rule","no",["write","before"]],["El grifo del patio gotea todo el día","El patio común","El suelo está seco bajo el grifo","me","no",["hands"]]]};
+// Every rule on the page lives here as a plain function with no page access.
+const POWER=['me','us','job','rule','unk'],TRIED=['no','quiet','refused'],NEED=['time','know','hands','seen','write','before'],LANGS=['en','fr','es'];
+const CAP={what:160,where:90,fixed:160};
+const tidy=(s,n)=>String(s??'').replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const pad=n=>String(n).padStart(2,'0');
+const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function dayOf(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3]);return isoOf(d)===s?d:null}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+// A date only counts when it is real and today or later.
+function goodDate(s,now){const d=dayOf(s);return d&&isoOf(d)>=isoOf(now)?d:null}
+function clean(c){c=c&&typeof c==='object'&&!Array.isArray(c)?c:{};return{what:tidy(c.what,CAP.what),where:tidy(c.where,CAP.where),fixed:tidy(c.fixed,CAP.fixed),power:POWER.includes(c.power)?c.power:'job',tried:TRIED.includes(c.tried)?c.tried:'no',need:NEED.filter(n=>Array.isArray(c.need)&&c.need.includes(n)),by:dayOf(c.by)?c.by:'',risk:c.risk===true}}
+// Asking before only matters where somebody else decides.
+const asks=p=>p==='job'||p==='rule';
+function route(c){return asks(c.power)&&c.tried!=='no'?c.tried:c.power}
+const BIG={en:/\b(the world|world peace|climate change|global warming|capitalism|society|humanity|the government|the economy|poverty|corruption|racism|inequality|politicians)\b/i,
+fr:/(^|[^\p{L}])(le monde|la paix dans le monde|le climat|le capitalisme|la société|l'humanité|le gouvernement|l'économie|la pauvreté|la corruption|le racisme|les inégalités|les politiciens)(?!\p{L})/iu,
+es:/(^|[^\p{L}])(el mundo|la paz mundial|el clima|el cambio climático|el capitalismo|la sociedad|la humanidad|el gobierno|la economía|la pobreza|la corrupción|el racismo|la desigualdad|los políticos)(?!\p{L})/iu};
+// Short and sweeping gets the nudge. "The government office lift is broken" is already a place you can visit.
+const tooBig=(t,l)=>{t=String(t).replace(/\u2019/g,"'").trim();return t.split(/\s+/).length<=5&&BIG[l].test(t)};
+const line=(k,v,l)=>v?k+(l==='fr'?' : ':': ')+v:'';
+const join=a=>a.filter(x=>x!==null).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+const nice=(d,T)=>d.toLocaleDateString(T.loc,{day:'numeric',month:'long',year:'numeric'});
+function message(c,T,l,now){const r=route(c),m=T.m,d=goodDate(c.by,now),facts=[line(m.see,c.what,l),line(m.where,c.where,l),line(m.fixed,c.fixed,l)].filter(Boolean).join('\n');
+if(r==='me')return join([m.me,'',facts,'',T.q.me,d?m.first+' '+nice(d,T)+'.':null]);
+if(r==='us')return join([m.hi,m.us,'',facts,'',T.q.us,d?m.done+' '+nice(d,T)+'.':null,m.free,'',m.thanks]);
+const open=r==='rule'?m.job:m[r];
+const hear=d?m.hear+' '+nice(d,T)+(l==='fr'?' ?':'?'):null;
+return join([m.hi,open,'',facts,'',line(m.q,T.q[r],l),r==='refused'?null:m.other,hear,'',m.thanks])}
+function invite(c,T,l,url){return join([T.two.hi,'',line(T.m.see,c.what,l),c.where?line(T.m.where,c.where,l):null,c.need.length?line(T.two.help,c.need.map(n=>T.n[n].toLocaleLowerCase(T.loc)).join(T.sep),l):null,'',url?T.two.open+'\n'+url:null,T.two.end])}
+function challenge(c,T,l){const g=T.g;return join([line(g.o,c.fixed||c.what,l),line(T.m.see,c.what,l),c.where?line(T.m.where,c.where,l):null,line(g.s,c.need.map(n=>T.n[n]).join(T.sep)||g.none,l),line(g.i,c.fixed||g.none,l),line(g.q,T.q[route(c)],l)])}
+// The shared card travels in the part of the link after #, which browsers do not send to the server.
+function pack(c,l){const a=[1,l,c.what,c.where,c.fixed,c.power,c.tried,c.need];const b=new TextEncoder().encode(JSON.stringify(a));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(h){try{if(typeof h!=='string'||h.length>4000)return null;const s=atob(h.replace(/-/g,'+').replace(/_/g,'/'));const a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,x=>x.charCodeAt(0))));if(!Array.isArray(a)||a[0]!==1||!LANGS.includes(a[1]))return null;const c=clean({what:a[2],where:a[3],fixed:a[4],power:a[5],tried:a[6],need:a[7]});return typeof a[2]==='string'&&c.what?{lang:a[1],card:c}:null}catch{return null}}
+function loadCards(raw){let a;try{a=JSON.parse(raw)}catch{return[]}return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&typeof x.id==='string').map(x=>({...clean(x),id:x.id.slice(0,40),done:x.done===true})).filter(x=>x.what&&!x.risk).slice(0,100):[]}
+function ics(c,T,l,now){const d=goodDate(c.by,now);if(!d)return null;const f=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&'),y=x=>isoOf(x).replace(/-/g,'');
+// Calendar lines may hold 75 bytes, so longer ones are folded without splitting a letter.
+const fold=s=>{let o='',n=0;for(const ch of s){const b=new TextEncoder().encode(ch).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b}return o};
+return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//gr8.pub//who can fix this//EN','BEGIN:VEVENT','UID:'+y(d)+'-'+now.getTime()+'@gr8.pub','DTSTAMP:'+now.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+y(d),'DTEND;VALUE=DATE:'+y(addDays(d,1)),'SUMMARY:'+f(T.h1+' '+c.what),'DESCRIPTION:'+f(T.q[route(c)]),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n')}
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const KEY='whocanfixthis1',framed=self!==top,web=!framed&&/^https?:$/.test(location.protocol),base=web?location.origin+location.pathname:'';
+let lang='en',friend=null,mem=null,tt;
+const T=()=>S[lang],now=()=>new Date();
+const get=()=>{if(mem)return mem;try{return loadCards(localStorage.getItem(KEY))}catch{return[]}};
+const put=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));mem=null}catch{mem=a}};
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3200)};
+const fresh=()=>isoOf(addDays(now(),14));
+const exCard=i=>{const e=EX[lang][i];return clean({what:e[0],where:e[1],fixed:e[2],power:e[3],tried:e[4],need:e[5],by:fresh()})};
+const val=n=>document.querySelector('input[name='+n+']:checked')?.value;
+const read=()=>clean({what:$('what').value,where:$('where').value,fixed:$('fixed').value,power:val('power'),tried:val('tried'),need:[...document.querySelectorAll('input[name=need]:checked')].map(x=>x.value),by:$('by').value,risk:$('risk').checked});
+function fill(c){for(const k of['what','where','fixed','by'])$(k).value=c[k];$('risk').checked=c.risk;for(const n of['power','tried'])document.querySelectorAll('input[name='+n+']').forEach(x=>x.checked=x.value===c[n]);document.querySelectorAll('input[name=need]').forEach(x=>x.checked=c.need.includes(x.value))}
+// Four rings: me, us, somebody's job, the rule. Dotted when nobody knows yet.
+function ring(i){const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');s.setAttribute('viewBox','0 0 44 44');s.setAttribute('aria-hidden','true');[20,14.5,9,3.5].forEach((r,k)=>{const c=document.createElementNS(N,'circle');c.setAttribute('cx',22);c.setAttribute('cy',22);c.setAttribute('r',r);const on=3-k===i;c.setAttribute('fill',on&&i===0?'var(--green)':'none');c.setAttribute('stroke',on?'var(--green)':'var(--rule)');c.setAttribute('stroke-width',on?4:1.5);if(i===4)c.setAttribute('stroke-dasharray','3 4');s.append(c)});return s}
+function pick(type,name,v,t,sub,on){const l=el('label','pick'),i=el('input');i.type=type;i.name=name;i.value=v;i.id=name+'-'+v;i.checked=!!on;const s=el('span','',t);if(sub)s.append(el('small','',sub));l.append(i,s);return l}
+function words(c){const t=T();document.documentElement.lang=lang;document.title=t.h1;$('lang').value=lang;$('out').setAttribute('aria-label',t.card);
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+$('power').replaceChildren(...POWER.map((p,i)=>{const l=pick('radio','power',p,...t.p[p]);l.append(ring(i));return l}));
+$('tried').replaceChildren(...TRIED.map(p=>pick('radio','tried',p,t.t[p])));
+$('need').replaceChildren(...NEED.map(p=>pick('checkbox','need',p,t.n[p])));
+$('exs').replaceChildren(...EX[lang].map((e,i)=>{const b=el('button','',e[0]);b.type='button';b.onclick=()=>{stash();fill(exCard(i));draw()};return b}));
+fill(c)}
+// Whatever is in the form is kept as a card before something else replaces it.
+function stash(){const c=read(),all=get();if(!c.what||c.risk||Object.values(EX).flat().some(e=>e[0]===c.what)||all.some(x=>x.what===c.what&&x.where===c.where))return;put([{...c,id:Date.now()+'-s',done:false},...all])}
+function draw(){const t=T(),mine=read(),blank=!mine.what,c=blank?exCard(0):mine,r=route(c),hot=mine.risk;
+$('triedbox').hidden=!asks(mine.power);
+$('big').hidden=!tooBig(mine.what,lang);$('exn').hidden=!blank||hot;$('danger').hidden=!hot;$('card').hidden=hot;
+$('card').classList.toggle('blank',blank);$('mine').hidden=hot;try{const k=KEY+'d';if(hot||blank)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(mine))}catch{}
+$('peek').disabled=blank||hot;peek();if(hot){for(const i of['msg','inv','chal'])$(i).textContent='';return}
+$('move').textContent=t.move[r];$('q').textContent=$('peekq').textContent=t.q[r];$('msg').textContent=message(c,t,lang,now());
+$('next').replaceChildren(...(t.next[r]||t.next[c.power]).map(x=>el('li','',x)));
+const url=base&&!blank?base+'#c-'+pack(c,lang):'';$('inv').textContent=invite(c,t,lang,url);$('lnote').textContent=base?t.linkNote:t.linkOff;
+$('chal').textContent=challenge(c,t,lang);$('save').hidden=blank;$('cal').hidden=framed||blank||!goodDate(c.by,now())}
+let seen=false;const peek=()=>{const k=$('peek');if(k)k.hidden=seen||k.disabled||!!friend};
+const watch=new IntersectionObserver(e=>{seen=e.some(x=>x.isIntersecting)?true:($('out')?.getBoundingClientRect().top<0);peek()},{rootMargin:'0px 0px -80px'});
+function list(){const t=T(),a=get(),n=a.filter(x=>x.done).length;$('none').hidden=a.length>0;$('count').hidden=!n;$('count').textContent=line(t.count,String(n),lang);
+$('list').replaceChildren(...a.map(c=>{const d=el('div','saved'),h=el('p');h.append(el('b','',c.what));d.append(h);
+const w=dayOf(c.by),meta=[c.where,!c.done&&w?w.toLocaleDateString(t.loc,{day:'numeric',month:'short',year:'numeric'}):'',c.done?t.o.fixed:''].filter(Boolean).join(', ');if(meta)d.append(el('p','note',meta));
+const row=el('div','row');if(!c.done){row.append(el('span','',t.happen));for(const o of asks(c.power)?['fixed','quiet','refused']:['fixed']){const b=el('button','b',t.o[o]);b.onclick=()=>{const all=get(),x=all.find(y=>y.id===c.id);if(!x)return list();
+if(o==='fixed'){x.done=true;put(all);list();toast(t.o.fixed);return}
+x.tried=o;x.by=fresh();put(all);stash();list();fill(x);draw();$('out').scrollIntoView({block:'start'});$('q').focus({preventScroll:true})};row.append(b)}
+const e=el('button','b',t.open);e.onclick=()=>{stash();list();fill(c);draw();$('what').focus({preventScroll:true});$('form').scrollIntoView({block:'start'})};row.append(e)}
+else{const b=el('button','b',t.copy+': '+t.wellT);b.onclick=()=>copy(line(t.well,c.what,lang)+(c.where?'\n'+line(t.m.where,c.where,lang):''));row.append(b)}
+const x=el('button','b',t.o.del);x.onclick=()=>{if(x.dataset.sure){put(get().filter(y=>y.id!==c.id));list()}else{x.dataset.sure=1;x.textContent=t.del2}};row.append(x);d.append(row);return d}))}
+async function copy(text,node){try{await navigator.clipboard.writeText(text);toast(T().copied)}catch{if(node)getSelection().selectAllChildren(node);toast(T().nocopy)}}
+function reply(){const c=friend.card,t=T(),v=[...document.querySelectorAll('input[name=can]:checked')].map(x=>x.value),low=s=>s.charAt(0).toLocaleLowerCase(t.loc)+s.slice(1);
+$('freply').textContent=line(t.reply,c.what,lang)+(v.includes('no')?'\n'+t.can.no+'.':v.length?'\n'+line(t.canT,v.map(k=>low(t.can[k])).join(t.sep),lang)+'.':'')}
+function showFriend(){$('friend').hidden=!friend;if(!friend)return;const t=T(),c=friend.card;$('fbad').hidden=!!c;$('fok').hidden=!c;if(!c)return;
+$('fwhat').textContent=c.what;$('fmore').textContent=[line(t.m.where,c.where,lang),line(t.m.fixed,c.fixed,lang),line(t.two.help,c.need.map(n=>t.n[n]).join(t.sep),lang)].filter(Boolean).join('. ');
+const was=[...document.querySelectorAll('input[name=can]:checked')].map(x=>x.value);
+$('fcan').replaceChildren(...Object.keys(t.can).map(k=>pick('checkbox','can',k,t.can[k],'',was.includes(k))));reply()}
+function openLink(){const h=location.hash;if(!h.startsWith('#c-'))return;const u=unpack(h.slice(3));if(u){friend=u;setLang(u.lang)}else{friend={};showFriend()}$('friend').scrollIntoView({block:'start'})}
+function setLang(l){const c=read();lang=LANGS.includes(l)?l:'en';words(c);draw();list();showFriend()}
+for(const l of LANGS)$('lang').add(new Option(S[l].name,l));
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem(KEY+'l',lang)}catch{}};
+$('form').oninput=draw;$('form').onsubmit=e=>{e.preventDefault();draw()};
+$('fcan').oninput=e=>{const n=$('can-no');if(e.target===n&&n.checked)document.querySelectorAll('input[name=can]').forEach(x=>{if(x!==n)x.checked=false});else if(e.target.checked)n.checked=false;reply()};
+$('fown').onclick=()=>{friend=null;if(web)history.replaceState(null,'',location.pathname);showFriend();peek();$('what').focus()};
+$('wipe').onclick=()=>{try{for(const k of['','l','d'])localStorage.removeItem(KEY+k)}catch{}mem=null;fill(clean({by:fresh(),risk:true}));draw();list();toast(T().wiped)};
+$('clear').onclick=()=>{stash();list();fill(clean({by:fresh()}));draw();$('what').focus()};
+$('save').onclick=()=>{const c=read();if(!c.what||c.risk)return;const all=get(),same=all.find(x=>!x.done&&x.what===c.what&&x.where===c.where);put([{...c,id:same?same.id:Date.now()+'-'+Math.random().toString(36).slice(2,8),done:false},...all.filter(x=>x!==same)]);list();toast(T().saved)};
+$('cal').onclick=()=>{const t=ics(read(),T(),lang,now());if(!t)return;const a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='who-can-fix-this.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy($(b.dataset.copy).textContent,$(b.dataset.copy))});
+addEventListener('hashchange',openLink);
+$('peek').onclick=()=>$('out').scrollIntoView({block:'start'});watch.observe($('out'));
+function start(d){let l=d&&d.lang;if(!l)try{l=localStorage.getItem(KEY+'l')}catch{}l=l||(navigator.language||'en').slice(0,2);lang=LANGS.includes(l)?l:'en';let c=d&&d.c;if(!c)try{c=JSON.parse(localStorage.getItem(KEY+'d'))}catch{}words(clean(c||{by:fresh()}));draw();list();openLink()}
+window.claude?.hot?.snapshot?.(()=>{const c=read();return c.risk?{lang}:{lang,c}});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
